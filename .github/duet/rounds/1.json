@@ -9,1588 +9,933 @@
 },
 {
 "do": "live",
-"name": "re",
+"name": "s1",
 "path": "can-artificial-minds-feel/c01-mirror-search.html",
 "has": "The Mirror Search",
-"settle": 1.4
+"settle": 1.4,
+"shot": true,
+"list": true
 },
 {
 "do": "tap",
 "name": "s",
 "label": "Start",
-"settle": 1.4
-},
-{
-"do": "spot",
-"name": "sp0",
-"as": "q0",
-"label": "Found it",
-"type": "button",
-"settle": 0
+"settle": 1.2,
+"shot": true,
+"list": true
 },
 {
 "do": "tap",
-"name": "x",
+"name": "s1-a1",
+"label": "Found it",
+"settle": 1.7,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s1-1-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "s1-1-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "s1-b1",
 "label": "Found it",
 "settle": 1.7
 },
 {
-"do": "spot",
-"name": "sp1",
-"as": "q1",
-"label": "Can’t find it",
-"type": "button",
-"settle": 0
+"do": "count",
+"name": "s1-b1-c",
+"settle": 0,
+"shot": false
 },
 {
 "do": "tap",
-"name": "x",
+"name": "s1-a2",
+"label": "Can’t find it",
+"settle": 1.7,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s1-2-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "s1-2-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "s1-b2",
 "label": "Can’t find it",
 "settle": 1.7
 },
 {
-"do": "spot",
-"name": "sp2",
-"as": "q2",
+"do": "count",
+"name": "s1-b2-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "s1-a3",
 "label": "I’m not sure",
-"type": "button",
-"settle": 0
+"settle": 1.7,
+"shot": true,
+"list": true
 },
 {
 "do": "tap",
-"name": "x",
+"name": "s1-3-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "s1-3-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "s1-b3",
 "label": "I’m not sure",
 "settle": 1.7
 },
 {
-"do": "spot",
-"name": "sp3",
-"as": "q3",
+"do": "count",
+"name": "s1-b3-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "s1-a4",
 "label": "Behind my eyes",
-"type": "button",
-"settle": 0
+"settle": 1.7,
+"shot": true,
+"list": true
 },
 {
 "do": "tap",
-"name": "x",
+"name": "s1-4-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "s1-4-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "s1-b4",
 "label": "Behind my eyes",
 "settle": 1.7
 },
 {
-"do": "spot",
-"name": "sp4",
-"as": "q4",
-"label": "Can’t find it",
-"type": "button",
-"settle": 0
+"do": "count",
+"name": "s1-b4-c",
+"settle": 0,
+"shot": false
 },
 {
 "do": "tap",
-"name": "x",
+"name": "s1-a5",
+"label": "Can’t find it",
+"settle": 1.7,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s1-5-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "s1-5-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "s1-b5",
 "label": "Can’t find it",
 "settle": 1.7
 },
 {
-"do": "spot",
-"name": "sp5",
-"as": "q5",
-"label": "A thought",
-"type": "button",
-"settle": 0
+"do": "count",
+"name": "s1-b5-c",
+"settle": 0,
+"shot": false
 },
 {
 "do": "tap",
-"name": "x",
+"name": "s1-a6",
+"label": "A thought",
+"settle": 1.7,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s1-6-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "s1-6-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "s1-b6",
 "label": "A thought",
 "settle": 1.7
 },
 {
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-160",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 1.6
-},
-{
-"spot": "q2",
-"at": 3.2
-},
-{
-"spot": "q3",
-"at": 4.800000000000001
-},
-{
-"spot": "q4",
-"at": 6.4
-},
-{
-"spot": "q5",
-"at": 8.0
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
 "do": "count",
-"name": "f-160-c",
+"name": "s1-b6-c",
 "settle": 0,
 "shot": false
 },
 {
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
 "do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-130",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 1.3
-},
-{
-"spot": "q2",
-"at": 2.6
-},
-{
-"spot": "q3",
-"at": 3.9000000000000004
-},
-{
-"spot": "q4",
-"at": 5.2
-},
-{
-"spot": "q5",
-"at": 6.5
-}
-],
-"settle": 1.8,
-"apart": true,
+"name": "s1-f",
+"type": "field",
+"settle": 1.2,
 "shot": true
 },
 {
-"do": "count",
-"name": "f-130-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
+"do": "type",
+"name": "s1-t",
+"text": "I found only words",
+"settle": 0.4
 },
 {
 "do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-115",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 1.15
-},
-{
-"spot": "q2",
-"at": 2.3
-},
-{
-"spot": "q3",
-"at": 3.4499999999999997
-},
-{
-"spot": "q4",
-"at": 4.6
-},
-{
-"spot": "q5",
-"at": 5.75
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "count",
-"name": "f-115-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-100",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 1.0
-},
-{
-"spot": "q2",
-"at": 2.0
-},
-{
-"spot": "q3",
-"at": 3.0
-},
-{
-"spot": "q4",
-"at": 4.0
-},
-{
-"spot": "q5",
-"at": 5.0
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "count",
-"name": "f-100-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-90",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 0.9
-},
-{
-"spot": "q2",
-"at": 1.8
-},
-{
-"spot": "q3",
-"at": 2.7
-},
-{
-"spot": "q4",
-"at": 3.6
-},
-{
-"spot": "q5",
-"at": 4.5
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "count",
-"name": "f-90-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-80",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 0.8
-},
-{
-"spot": "q2",
-"at": 1.6
-},
-{
-"spot": "q3",
-"at": 2.4000000000000004
-},
-{
-"spot": "q4",
-"at": 3.2
-},
-{
-"spot": "q5",
-"at": 4.0
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "count",
-"name": "f-80-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same85",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 0.85
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same85-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same90",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 0.9
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same90-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same95",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 0.95
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same95-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same100",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 1.0
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same100-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same105",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 1.05
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same105-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same110",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 1.1
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same110-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu30-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu30",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.3
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-menu30-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu40-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu40",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.4
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu40-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu50-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu50",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.5
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu50-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu60-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu60",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.6
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu60-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu70-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu70",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.7
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-menu70-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu80-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu80",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.8
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu80-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu100-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu100",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.0
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu100-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu120-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu120",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.2
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-menu120-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu140-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu140",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.4
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu140-u"
-},
-{
-"do": "live",
-"name": "l-end30-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": true
-},
-{
-"do": "seq",
-"name": "l-end30",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.3
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-end30-u"
-},
-{
-"do": "live",
-"name": "l-end40-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end40",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.4
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end40-u"
-},
-{
-"do": "live",
-"name": "l-end50-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end50",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.5
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end50-u"
-},
-{
-"do": "live",
-"name": "l-end60-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end60",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.6
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end60-u"
-},
-{
-"do": "live",
-"name": "l-end70-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end70",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.7
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-end70-u"
-},
-{
-"do": "live",
-"name": "l-end80-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end80",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.8
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end80-u"
-},
-{
-"do": "live",
-"name": "l-end100-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end100",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.0
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end100-u"
-},
-{
-"do": "live",
-"name": "l-end120-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end120",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.2
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-end120-u"
-},
-{
-"do": "live",
-"name": "l-end140-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end140",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.4
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end140-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "h-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "hold",
-"name": "h-menu-exp",
-"seconds": 1.1,
-"settle": 0.5,
+"name": "s1-both",
+"label": "See both lines",
+"settle": 1.4,
 "shot": true,
-"label": "Experiments",
-"type": "button",
-"zone": "Site"
+"list": true
 },
 {
-"do": "hold",
-"name": "h-menu-more",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"label": "Load more",
-"type": "button",
-"zone": "Site"
-},
-{
-"do": "shot",
-"name": "h-menu-after",
-"settle": 1,
+"do": "bar",
+"name": "s1-sback",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
 "shot": true
 },
 {
-"do": "live",
-"name": "h-p1",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
+"do": "count",
+"name": "s1-sb-c",
+"settle": 0,
+"shot": false
 },
 {
-"do": "list",
-"name": "h-l1",
+"do": "live",
+"name": "s2",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "card",
+"name": "s2-g1",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s2-n1",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "s2-back1",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "s2-back1-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "again",
+"label": "Next",
+"wait": 2,
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "card",
+"name": "s2-g2",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s2-n2",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "card",
+"name": "s2-g3",
+"want": "wrong",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "s2-n3",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "card",
+"name": "s2-g4",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "s2-n4",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "bar",
+"name": "s2-back4",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "s2-back4-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "again",
+"label": "Next",
+"wait": 2,
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "card",
+"name": "s2-g5",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "s2-n5",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "card",
+"name": "s2-g6",
+"want": "wrong",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "s2-n6",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "card",
+"name": "s2-g7",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "s2-n7",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "card",
+"name": "s2-g8",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "s2-n8",
+"label": "See results",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "s2-end-back",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "s2-eb-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "s3",
+"path": "can-artificial-minds-feel/c05-grammar-trap.html",
+"has": "The Grammar Trap",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s3-w0",
+"label": "Lift out “It”",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s3-w1",
+"label": "Lift out “The lightning”",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s3-w2",
+"label": "Lift out “I” from “I am reading this sentence”",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s3-w3",
+"label": "Lift out “I” from “I feel curious”",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s3-m",
+"label": "What does this mean?",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "s3-back",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "s3-b-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "s4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s4-hint",
+"label": "Give me a hint",
 "settle": 0
 },
 {
-"do": "hold",
-"name": "h-end-more",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"label": "Load more",
-"type": "button"
-},
-{
-"do": "hold",
-"name": "h-share",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Share this article",
-"nth": 1
-},
-{
-"do": "hold",
-"name": "h-share0",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Share this article"
-},
-{
 "do": "shot",
-"name": "h-share-after",
-"settle": 1,
-"shot": true
-},
-{
-"do": "live",
-"name": "h-p2",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#appendix",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "list",
-"name": "h-l2",
-"settle": 0
-},
-{
-"do": "hold",
-"name": "h-sources",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Sources",
-"type": "button"
-},
-{
-"do": "shot",
-"name": "h-sources-after",
-"settle": 1,
-"shot": true
-},
-{
-"do": "live",
-"name": "h-p3",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "list",
-"name": "h-l3",
+"name": "s4-hint-at-once",
 "settle": 0,
 "shot": true
 },
 {
-"do": "hold",
-"name": "h-map",
-"seconds": 1.1,
-"settle": 0.5,
+"do": "tap",
+"name": "s4-another",
+"label": "Another hint",
+"wait": 3,
+"settle": 1.3,
 "shot": true,
-"has": "California"
+"list": true
 },
 {
-"do": "hold",
-"name": "h-map2",
-"seconds": 1.1,
-"settle": 0.5,
+"do": "tap",
+"name": "s4-show0",
+"label": "Show me",
+"settle": 1.6,
 "shot": true,
-"label": "Texas"
+"list": true
 },
 {
-"do": "shot",
-"name": "h-map-after",
-"settle": 1,
+"do": "tap",
+"name": "s4-n0",
+"label": "Next picture",
+"settle": 2.2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s4-0-back",
+"label": "Back",
+"settle": 1.4,
 "shot": true
 },
 {
+"do": "count",
+"name": "s4-0-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "s4-on0",
+"label": "Next picture",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s4-show1",
+"label": "Show me",
+"settle": 1.6,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s4-n1",
+"label": "Next picture",
+"settle": 2.2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s4-1-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "s4-1-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "s4-on1",
+"label": "Next picture",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s4-show2",
+"label": "Show me",
+"settle": 1.6,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s4-n2",
+"label": "Go to part 2",
+"settle": 2.2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s4-2-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "s4-2-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "s4-on2",
+"label": "Go to part 2",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s4-gaps",
+"label": "Close all the gaps",
+"settle": 2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s4-m",
+"label": "What does this mean?",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "s4-back",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "s4-b-c",
+"settle": 0,
+"shot": false
+},
+{
 "do": "live",
-"name": "h-p4",
-"path": "did-ai-write-this/a-likely-story.html#humanizers",
-"has": "Artificial Minds, home",
-"settle": 2.2
+"name": "s5",
+"path": "can-artificial-minds-feel/c08-where-light-begins.html",
+"has": "Where the Light Begins",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "line",
+"name": "s5-b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"shot": true,
+"list": true
+},
+{
+"do": "line",
+"name": "s5-r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s5-m",
+"label": "What does this mean?",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "s5-back",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "s5-bb-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "host",
+"name": "motion-reduced",
+"ask": "motion reduced",
+"settle": 1.5
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1
 },
 {
 "do": "list",
-"name": "h-l4",
+"name": "q-l0",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "q-other",
+"label": "Show the other version",
+"wait": 4,
+"settle": 0
+},
+{
+"do": "shot",
+"name": "q-other-0",
 "settle": 0,
 "shot": true
 },
 {
-"do": "hold",
-"name": "h-humanize",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Humanize",
-"type": "button"
-},
-{
 "do": "shot",
-"name": "h-humanize-after",
-"settle": 1.5,
+"name": "q-other-1",
+"settle": 0.3,
 "shot": true
 },
 {
-"do": "live",
-"name": "h-p5",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
-"has": "Can artificial minds feel",
-"settle": 2.2
-},
-{
-"do": "drag",
-"name": "h-d",
-"x1": 0.5,
-"y1": 0.7,
-"x2": 0.5,
-"y2": 0.4,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9
-},
-{
-"do": "list",
-"name": "h-l5",
+"do": "tap",
+"name": "q-hint",
+"label": "Give me a hint",
 "settle": 0
 },
 {
-"do": "holdwords",
-"name": "h-words",
-"seconds": 1.1,
-"settle": 0.6,
+"do": "shot",
+"name": "q-hint-0",
+"settle": 0,
 "shot": true
+},
+{
+"do": "tap",
+"name": "q-hint2",
+"label": "Another hint",
+"wait": 3,
+"settle": 0.8,
+"shot": true
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "film",
+"name": "film-calm",
+"settle": 0.5
+},
+{
+"do": "seq",
+"name": "q-n0",
+"taps": [
+{
+"label": "Next picture",
+"at": 0
+}
+],
+"settle": 0,
+"apart": true
+},
+{
+"do": "shot",
+"name": "q-n0-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "q-o0",
+"label": "Show the other version",
+"wait": 4,
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "q-o0-1",
+"settle": 1,
+"shot": true
+},
+{
+"do": "shot",
+"name": "q-o0-2",
+"settle": 0.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"wait": 4,
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "seq",
+"name": "q-n1",
+"taps": [
+{
+"label": "Next picture",
+"at": 0
+}
+],
+"settle": 0,
+"apart": true
+},
+{
+"do": "shot",
+"name": "q-n1-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "q-o1",
+"label": "Show the other version",
+"wait": 4,
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "q-o1-1",
+"settle": 1,
+"shot": true
+},
+{
+"do": "shot",
+"name": "q-o1-2",
+"settle": 0.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"wait": 4,
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "cut",
+"name": "cut",
+"settle": 0.2
+},
+{
+"do": "host",
+"name": "motion-full",
+"ask": "motion full",
+"settle": 1.5
 }
 ],
 "duo": [
@@ -1603,1588 +948,933 @@
 },
 {
 "do": "live",
-"name": "re",
+"name": "d1",
 "path": "can-artificial-minds-feel/c01-mirror-search.html",
 "has": "The Mirror Search",
-"settle": 1.4
+"settle": 1.4,
+"shot": true,
+"list": true
 },
 {
 "do": "tap",
 "name": "s",
 "label": "Start",
-"settle": 1.4
-},
-{
-"do": "spot",
-"name": "sp0",
-"as": "q0",
-"label": "Found it",
-"type": "button",
-"settle": 0
+"settle": 1.2,
+"shot": true,
+"list": true
 },
 {
 "do": "tap",
-"name": "x",
+"name": "d1-a1",
+"label": "Found it",
+"settle": 1.7,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d1-1-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "d1-1-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d1-b1",
 "label": "Found it",
 "settle": 1.7
 },
 {
-"do": "spot",
-"name": "sp1",
-"as": "q1",
-"label": "Can’t find it",
-"type": "button",
-"settle": 0
+"do": "count",
+"name": "d1-b1-c",
+"settle": 0,
+"shot": false
 },
 {
 "do": "tap",
-"name": "x",
+"name": "d1-a2",
+"label": "Can’t find it",
+"settle": 1.7,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d1-2-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "d1-2-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d1-b2",
 "label": "Can’t find it",
 "settle": 1.7
 },
 {
-"do": "spot",
-"name": "sp2",
-"as": "q2",
+"do": "count",
+"name": "d1-b2-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d1-a3",
 "label": "I’m not sure",
-"type": "button",
-"settle": 0
+"settle": 1.7,
+"shot": true,
+"list": true
 },
 {
 "do": "tap",
-"name": "x",
+"name": "d1-3-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "d1-3-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d1-b3",
 "label": "I’m not sure",
 "settle": 1.7
 },
 {
-"do": "spot",
-"name": "sp3",
-"as": "q3",
+"do": "count",
+"name": "d1-b3-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d1-a4",
 "label": "Behind my eyes",
-"type": "button",
-"settle": 0
+"settle": 1.7,
+"shot": true,
+"list": true
 },
 {
 "do": "tap",
-"name": "x",
+"name": "d1-4-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "d1-4-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d1-b4",
 "label": "Behind my eyes",
 "settle": 1.7
 },
 {
-"do": "spot",
-"name": "sp4",
-"as": "q4",
-"label": "Can’t find it",
-"type": "button",
-"settle": 0
+"do": "count",
+"name": "d1-b4-c",
+"settle": 0,
+"shot": false
 },
 {
 "do": "tap",
-"name": "x",
+"name": "d1-a5",
+"label": "Can’t find it",
+"settle": 1.7,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d1-5-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "d1-5-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d1-b5",
 "label": "Can’t find it",
 "settle": 1.7
 },
 {
-"do": "spot",
-"name": "sp5",
-"as": "q5",
-"label": "A thought",
-"type": "button",
-"settle": 0
+"do": "count",
+"name": "d1-b5-c",
+"settle": 0,
+"shot": false
 },
 {
 "do": "tap",
-"name": "x",
+"name": "d1-a6",
+"label": "A thought",
+"settle": 1.7,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d1-6-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "d1-6-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d1-b6",
 "label": "A thought",
 "settle": 1.7
 },
 {
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-160",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 1.6
-},
-{
-"spot": "q2",
-"at": 3.2
-},
-{
-"spot": "q3",
-"at": 4.800000000000001
-},
-{
-"spot": "q4",
-"at": 6.4
-},
-{
-"spot": "q5",
-"at": 8.0
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
 "do": "count",
-"name": "f-160-c",
+"name": "d1-b6-c",
 "settle": 0,
 "shot": false
 },
 {
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
 "do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-130",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 1.3
-},
-{
-"spot": "q2",
-"at": 2.6
-},
-{
-"spot": "q3",
-"at": 3.9000000000000004
-},
-{
-"spot": "q4",
-"at": 5.2
-},
-{
-"spot": "q5",
-"at": 6.5
-}
-],
-"settle": 1.8,
-"apart": true,
+"name": "d1-f",
+"type": "field",
+"settle": 1.2,
 "shot": true
 },
 {
-"do": "count",
-"name": "f-130-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
+"do": "type",
+"name": "d1-t",
+"text": "I found only words",
+"settle": 0.4
 },
 {
 "do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-115",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 1.15
-},
-{
-"spot": "q2",
-"at": 2.3
-},
-{
-"spot": "q3",
-"at": 3.4499999999999997
-},
-{
-"spot": "q4",
-"at": 4.6
-},
-{
-"spot": "q5",
-"at": 5.75
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "count",
-"name": "f-115-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-100",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 1.0
-},
-{
-"spot": "q2",
-"at": 2.0
-},
-{
-"spot": "q3",
-"at": 3.0
-},
-{
-"spot": "q4",
-"at": 4.0
-},
-{
-"spot": "q5",
-"at": 5.0
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "count",
-"name": "f-100-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-90",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 0.9
-},
-{
-"spot": "q2",
-"at": 1.8
-},
-{
-"spot": "q3",
-"at": 2.7
-},
-{
-"spot": "q4",
-"at": 3.6
-},
-{
-"spot": "q5",
-"at": 4.5
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "count",
-"name": "f-90-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-80",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 0.8
-},
-{
-"spot": "q2",
-"at": 1.6
-},
-{
-"spot": "q3",
-"at": 2.4000000000000004
-},
-{
-"spot": "q4",
-"at": 3.2
-},
-{
-"spot": "q5",
-"at": 4.0
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "count",
-"name": "f-80-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same85",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 0.85
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same85-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same90",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 0.9
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same90-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same95",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 0.95
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same95-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same100",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 1.0
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same100-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same105",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 1.05
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same105-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same110",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 1.1
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same110-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu30-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu30",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.3
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-menu30-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu40-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu40",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.4
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu40-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu50-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu50",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.5
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu50-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu60-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu60",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.6
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu60-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu70-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu70",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.7
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-menu70-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu80-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu80",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.8
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu80-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu100-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu100",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.0
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu100-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu120-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu120",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.2
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-menu120-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu140-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu140",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.4
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu140-u"
-},
-{
-"do": "live",
-"name": "l-end30-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": true
-},
-{
-"do": "seq",
-"name": "l-end30",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.3
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-end30-u"
-},
-{
-"do": "live",
-"name": "l-end40-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end40",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.4
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end40-u"
-},
-{
-"do": "live",
-"name": "l-end50-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end50",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.5
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end50-u"
-},
-{
-"do": "live",
-"name": "l-end60-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end60",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.6
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end60-u"
-},
-{
-"do": "live",
-"name": "l-end70-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end70",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.7
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-end70-u"
-},
-{
-"do": "live",
-"name": "l-end80-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end80",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.8
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end80-u"
-},
-{
-"do": "live",
-"name": "l-end100-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end100",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.0
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end100-u"
-},
-{
-"do": "live",
-"name": "l-end120-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end120",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.2
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-end120-u"
-},
-{
-"do": "live",
-"name": "l-end140-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end140",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.4
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end140-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "h-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "hold",
-"name": "h-menu-exp",
-"seconds": 1.1,
-"settle": 0.5,
+"name": "d1-both",
+"label": "See both lines",
+"settle": 1.4,
 "shot": true,
-"label": "Experiments",
-"type": "button",
-"zone": "Site"
+"list": true
 },
 {
-"do": "hold",
-"name": "h-menu-more",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"label": "Load more",
-"type": "button",
-"zone": "Site"
-},
-{
-"do": "shot",
-"name": "h-menu-after",
-"settle": 1,
+"do": "bar",
+"name": "d1-sback",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
 "shot": true
 },
 {
-"do": "live",
-"name": "h-p1",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
+"do": "count",
+"name": "d1-sb-c",
+"settle": 0,
+"shot": false
 },
 {
-"do": "list",
-"name": "h-l1",
+"do": "live",
+"name": "d2",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "card",
+"name": "d2-g1",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d2-n1",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "d2-back1",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "d2-back1-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "again",
+"label": "Next",
+"wait": 2,
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "card",
+"name": "d2-g2",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d2-n2",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "card",
+"name": "d2-g3",
+"want": "wrong",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "d2-n3",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "card",
+"name": "d2-g4",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "d2-n4",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "bar",
+"name": "d2-back4",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "d2-back4-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "again",
+"label": "Next",
+"wait": 2,
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "card",
+"name": "d2-g5",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "d2-n5",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "card",
+"name": "d2-g6",
+"want": "wrong",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "d2-n6",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "card",
+"name": "d2-g7",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "d2-n7",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "card",
+"name": "d2-g8",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "d2-n8",
+"label": "See results",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "d2-end-back",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "d2-eb-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "d3",
+"path": "can-artificial-minds-feel/c05-grammar-trap.html",
+"has": "The Grammar Trap",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d3-w0",
+"label": "Lift out “It”",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d3-w1",
+"label": "Lift out “The lightning”",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d3-w2",
+"label": "Lift out “I” from “I am reading this sentence”",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d3-w3",
+"label": "Lift out “I” from “I feel curious”",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d3-m",
+"label": "What does this mean?",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "d3-back",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "d3-b-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "d4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d4-hint",
+"label": "Give me a hint",
 "settle": 0
 },
 {
-"do": "hold",
-"name": "h-end-more",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"label": "Load more",
-"type": "button"
-},
-{
-"do": "hold",
-"name": "h-share",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Share this article",
-"nth": 1
-},
-{
-"do": "hold",
-"name": "h-share0",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Share this article"
-},
-{
 "do": "shot",
-"name": "h-share-after",
-"settle": 1,
-"shot": true
-},
-{
-"do": "live",
-"name": "h-p2",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#appendix",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "list",
-"name": "h-l2",
-"settle": 0
-},
-{
-"do": "hold",
-"name": "h-sources",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Sources",
-"type": "button"
-},
-{
-"do": "shot",
-"name": "h-sources-after",
-"settle": 1,
-"shot": true
-},
-{
-"do": "live",
-"name": "h-p3",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "list",
-"name": "h-l3",
+"name": "d4-hint-at-once",
 "settle": 0,
 "shot": true
 },
 {
-"do": "hold",
-"name": "h-map",
-"seconds": 1.1,
-"settle": 0.5,
+"do": "tap",
+"name": "d4-another",
+"label": "Another hint",
+"wait": 3,
+"settle": 1.3,
 "shot": true,
-"has": "California"
+"list": true
 },
 {
-"do": "hold",
-"name": "h-map2",
-"seconds": 1.1,
-"settle": 0.5,
+"do": "tap",
+"name": "d4-show0",
+"label": "Show me",
+"settle": 1.6,
 "shot": true,
-"label": "Texas"
+"list": true
 },
 {
-"do": "shot",
-"name": "h-map-after",
-"settle": 1,
+"do": "tap",
+"name": "d4-n0",
+"label": "Next picture",
+"settle": 2.2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d4-0-back",
+"label": "Back",
+"settle": 1.4,
 "shot": true
 },
 {
+"do": "count",
+"name": "d4-0-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d4-on0",
+"label": "Next picture",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "d4-show1",
+"label": "Show me",
+"settle": 1.6,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d4-n1",
+"label": "Next picture",
+"settle": 2.2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d4-1-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "d4-1-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d4-on1",
+"label": "Next picture",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "d4-show2",
+"label": "Show me",
+"settle": 1.6,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d4-n2",
+"label": "Go to part 2",
+"settle": 2.2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d4-2-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "d4-2-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d4-on2",
+"label": "Go to part 2",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "d4-gaps",
+"label": "Close all the gaps",
+"settle": 2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d4-m",
+"label": "What does this mean?",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "d4-back",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "d4-b-c",
+"settle": 0,
+"shot": false
+},
+{
 "do": "live",
-"name": "h-p4",
-"path": "did-ai-write-this/a-likely-story.html#humanizers",
-"has": "Artificial Minds, home",
-"settle": 2.2
+"name": "d5",
+"path": "can-artificial-minds-feel/c08-where-light-begins.html",
+"has": "Where the Light Begins",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "line",
+"name": "d5-b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"shot": true,
+"list": true
+},
+{
+"do": "line",
+"name": "d5-r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d5-m",
+"label": "What does this mean?",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "d5-back",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "d5-bb-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "host",
+"name": "motion-reduced",
+"ask": "motion reduced",
+"settle": 1.5
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1
 },
 {
 "do": "list",
-"name": "h-l4",
+"name": "q-l0",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "q-other",
+"label": "Show the other version",
+"wait": 4,
+"settle": 0
+},
+{
+"do": "shot",
+"name": "q-other-0",
 "settle": 0,
 "shot": true
 },
 {
-"do": "hold",
-"name": "h-humanize",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Humanize",
-"type": "button"
-},
-{
 "do": "shot",
-"name": "h-humanize-after",
-"settle": 1.5,
+"name": "q-other-1",
+"settle": 0.3,
 "shot": true
 },
 {
-"do": "live",
-"name": "h-p5",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
-"has": "Can artificial minds feel",
-"settle": 2.2
-},
-{
-"do": "drag",
-"name": "h-d",
-"x1": 0.5,
-"y1": 0.7,
-"x2": 0.5,
-"y2": 0.4,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9
-},
-{
-"do": "list",
-"name": "h-l5",
+"do": "tap",
+"name": "q-hint",
+"label": "Give me a hint",
 "settle": 0
 },
 {
-"do": "holdwords",
-"name": "h-words",
-"seconds": 1.1,
-"settle": 0.6,
+"do": "shot",
+"name": "q-hint-0",
+"settle": 0,
 "shot": true
+},
+{
+"do": "tap",
+"name": "q-hint2",
+"label": "Another hint",
+"wait": 3,
+"settle": 0.8,
+"shot": true
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "film",
+"name": "film-calm",
+"settle": 0.5
+},
+{
+"do": "seq",
+"name": "q-n0",
+"taps": [
+{
+"label": "Next picture",
+"at": 0
+}
+],
+"settle": 0,
+"apart": true
+},
+{
+"do": "shot",
+"name": "q-n0-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "q-o0",
+"label": "Show the other version",
+"wait": 4,
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "q-o0-1",
+"settle": 1,
+"shot": true
+},
+{
+"do": "shot",
+"name": "q-o0-2",
+"settle": 0.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"wait": 4,
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "seq",
+"name": "q-n1",
+"taps": [
+{
+"label": "Next picture",
+"at": 0
+}
+],
+"settle": 0,
+"apart": true
+},
+{
+"do": "shot",
+"name": "q-n1-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "q-o1",
+"label": "Show the other version",
+"wait": 4,
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "q-o1-1",
+"settle": 1,
+"shot": true
+},
+{
+"do": "shot",
+"name": "q-o1-2",
+"settle": 0.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"wait": 4,
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "cut",
+"name": "cut",
+"settle": 0.2
+},
+{
+"do": "host",
+"name": "motion-full",
+"ask": "motion full",
+"settle": 1.5
 }
 ],
 "mini": [
@@ -3197,1588 +1887,933 @@
 },
 {
 "do": "live",
-"name": "re",
+"name": "m1",
 "path": "can-artificial-minds-feel/c01-mirror-search.html",
 "has": "The Mirror Search",
-"settle": 1.4
+"settle": 1.4,
+"shot": true,
+"list": true
 },
 {
 "do": "tap",
 "name": "s",
 "label": "Start",
-"settle": 1.4
-},
-{
-"do": "spot",
-"name": "sp0",
-"as": "q0",
-"label": "Found it",
-"type": "button",
-"settle": 0
+"settle": 1.2,
+"shot": true,
+"list": true
 },
 {
 "do": "tap",
-"name": "x",
+"name": "m1-a1",
+"label": "Found it",
+"settle": 1.7,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m1-1-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "m1-1-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m1-b1",
 "label": "Found it",
 "settle": 1.7
 },
 {
-"do": "spot",
-"name": "sp1",
-"as": "q1",
-"label": "Can’t find it",
-"type": "button",
-"settle": 0
+"do": "count",
+"name": "m1-b1-c",
+"settle": 0,
+"shot": false
 },
 {
 "do": "tap",
-"name": "x",
+"name": "m1-a2",
+"label": "Can’t find it",
+"settle": 1.7,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m1-2-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "m1-2-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m1-b2",
 "label": "Can’t find it",
 "settle": 1.7
 },
 {
-"do": "spot",
-"name": "sp2",
-"as": "q2",
+"do": "count",
+"name": "m1-b2-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m1-a3",
 "label": "I’m not sure",
-"type": "button",
-"settle": 0
+"settle": 1.7,
+"shot": true,
+"list": true
 },
 {
 "do": "tap",
-"name": "x",
+"name": "m1-3-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "m1-3-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m1-b3",
 "label": "I’m not sure",
 "settle": 1.7
 },
 {
-"do": "spot",
-"name": "sp3",
-"as": "q3",
+"do": "count",
+"name": "m1-b3-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m1-a4",
 "label": "Behind my eyes",
-"type": "button",
-"settle": 0
+"settle": 1.7,
+"shot": true,
+"list": true
 },
 {
 "do": "tap",
-"name": "x",
+"name": "m1-4-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "m1-4-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m1-b4",
 "label": "Behind my eyes",
 "settle": 1.7
 },
 {
-"do": "spot",
-"name": "sp4",
-"as": "q4",
-"label": "Can’t find it",
-"type": "button",
-"settle": 0
+"do": "count",
+"name": "m1-b4-c",
+"settle": 0,
+"shot": false
 },
 {
 "do": "tap",
-"name": "x",
+"name": "m1-a5",
+"label": "Can’t find it",
+"settle": 1.7,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m1-5-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "m1-5-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m1-b5",
 "label": "Can’t find it",
 "settle": 1.7
 },
 {
-"do": "spot",
-"name": "sp5",
-"as": "q5",
-"label": "A thought",
-"type": "button",
-"settle": 0
+"do": "count",
+"name": "m1-b5-c",
+"settle": 0,
+"shot": false
 },
 {
 "do": "tap",
-"name": "x",
+"name": "m1-a6",
+"label": "A thought",
+"settle": 1.7,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m1-6-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "m1-6-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m1-b6",
 "label": "A thought",
 "settle": 1.7
 },
 {
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-160",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 1.6
-},
-{
-"spot": "q2",
-"at": 3.2
-},
-{
-"spot": "q3",
-"at": 4.800000000000001
-},
-{
-"spot": "q4",
-"at": 6.4
-},
-{
-"spot": "q5",
-"at": 8.0
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
 "do": "count",
-"name": "f-160-c",
+"name": "m1-b6-c",
 "settle": 0,
 "shot": false
 },
 {
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
 "do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-130",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 1.3
-},
-{
-"spot": "q2",
-"at": 2.6
-},
-{
-"spot": "q3",
-"at": 3.9000000000000004
-},
-{
-"spot": "q4",
-"at": 5.2
-},
-{
-"spot": "q5",
-"at": 6.5
-}
-],
-"settle": 1.8,
-"apart": true,
+"name": "m1-f",
+"type": "field",
+"settle": 1.2,
 "shot": true
 },
 {
-"do": "count",
-"name": "f-130-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
+"do": "type",
+"name": "m1-t",
+"text": "I found only words",
+"settle": 0.4
 },
 {
 "do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-115",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 1.15
-},
-{
-"spot": "q2",
-"at": 2.3
-},
-{
-"spot": "q3",
-"at": 3.4499999999999997
-},
-{
-"spot": "q4",
-"at": 4.6
-},
-{
-"spot": "q5",
-"at": 5.75
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "count",
-"name": "f-115-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-100",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 1.0
-},
-{
-"spot": "q2",
-"at": 2.0
-},
-{
-"spot": "q3",
-"at": 3.0
-},
-{
-"spot": "q4",
-"at": 4.0
-},
-{
-"spot": "q5",
-"at": 5.0
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "count",
-"name": "f-100-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-90",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 0.9
-},
-{
-"spot": "q2",
-"at": 1.8
-},
-{
-"spot": "q3",
-"at": 2.7
-},
-{
-"spot": "q4",
-"at": 3.6
-},
-{
-"spot": "q5",
-"at": 4.5
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "count",
-"name": "f-90-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.5
-},
-{
-"do": "seq",
-"name": "f-80",
-"taps": [
-{
-"spot": "q0",
-"at": 0.0
-},
-{
-"spot": "q1",
-"at": 0.8
-},
-{
-"spot": "q2",
-"at": 1.6
-},
-{
-"spot": "q3",
-"at": 2.4000000000000004
-},
-{
-"spot": "q4",
-"at": 3.2
-},
-{
-"spot": "q5",
-"at": 4.0
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "count",
-"name": "f-80-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same85",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 0.85
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same85-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same90",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 0.9
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same90-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same95",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 0.95
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same95-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same100",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 1.0
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same100-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same105",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 1.05
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same105-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "re",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1.4
-},
-{
-"do": "seq",
-"name": "f-same110",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 1.1
-}
-],
-"settle": 1.6,
-"apart": true,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-same110-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu30-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu30",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.3
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-menu30-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu40-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu40",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.4
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu40-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu50-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu50",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.5
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu50-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu60-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu60",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.6
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu60-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu70-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu70",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.7
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-menu70-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu80-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu80",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.8
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu80-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu100-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu100",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.0
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu100-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu120-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu120",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.2
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-menu120-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "l-menu140-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"zone": "Site"
-},
-{
-"do": "seq",
-"name": "l-menu140",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.4
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-menu140-u"
-},
-{
-"do": "live",
-"name": "l-end30-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": true
-},
-{
-"do": "seq",
-"name": "l-end30",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.3
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-end30-u"
-},
-{
-"do": "live",
-"name": "l-end40-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end40",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.4
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end40-u"
-},
-{
-"do": "live",
-"name": "l-end50-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end50",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.5
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end50-u"
-},
-{
-"do": "live",
-"name": "l-end60-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end60",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.6
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end60-u"
-},
-{
-"do": "live",
-"name": "l-end70-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end70",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.7
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-end70-u"
-},
-{
-"do": "live",
-"name": "l-end80-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end80",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.8
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end80-u"
-},
-{
-"do": "live",
-"name": "l-end100-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end100",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.0
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end100-u"
-},
-{
-"do": "live",
-"name": "l-end120-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end120",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.2
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": true
-},
-{
-"do": "url",
-"name": "l-end120-u"
-},
-{
-"do": "live",
-"name": "l-end140-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spot",
-"name": "spot-more",
-"as": "more",
-"label": "Load more",
-"type": "button",
-"settle": 0,
-"shot": false
-},
-{
-"do": "seq",
-"name": "l-end140",
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.4
-}
-],
-"settle": 2.4,
-"apart": true,
-"shot": false
-},
-{
-"do": "url",
-"name": "l-end140-u"
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "burger",
-"name": "h-o",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "hold",
-"name": "h-menu-exp",
-"seconds": 1.1,
-"settle": 0.5,
+"name": "m1-both",
+"label": "See both lines",
+"settle": 1.4,
 "shot": true,
-"label": "Experiments",
-"type": "button",
-"zone": "Site"
+"list": true
 },
 {
-"do": "hold",
-"name": "h-menu-more",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"label": "Load more",
-"type": "button",
-"zone": "Site"
-},
-{
-"do": "shot",
-"name": "h-menu-after",
-"settle": 1,
+"do": "bar",
+"name": "m1-sback",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
 "shot": true
 },
 {
-"do": "live",
-"name": "h-p1",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
-"has": "Artificial Minds, home",
-"settle": 2.2
+"do": "count",
+"name": "m1-sb-c",
+"settle": 0,
+"shot": false
 },
 {
-"do": "list",
-"name": "h-l1",
+"do": "live",
+"name": "m2",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "card",
+"name": "m2-g1",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m2-n1",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "m2-back1",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "m2-back1-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "again",
+"label": "Next",
+"wait": 2,
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "card",
+"name": "m2-g2",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m2-n2",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "card",
+"name": "m2-g3",
+"want": "wrong",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "m2-n3",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "card",
+"name": "m2-g4",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "m2-n4",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "bar",
+"name": "m2-back4",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "m2-back4-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "again",
+"label": "Next",
+"wait": 2,
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "card",
+"name": "m2-g5",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "m2-n5",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "card",
+"name": "m2-g6",
+"want": "wrong",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "m2-n6",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "card",
+"name": "m2-g7",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "m2-n7",
+"label": "Next",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "card",
+"name": "m2-g8",
+"want": "right",
+"settle": 1.3,
+"shot": true,
+"list": false
+},
+{
+"do": "tap",
+"name": "m2-n8",
+"label": "See results",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "m2-end-back",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "m2-eb-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "m3",
+"path": "can-artificial-minds-feel/c05-grammar-trap.html",
+"has": "The Grammar Trap",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m3-w0",
+"label": "Lift out “It”",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m3-w1",
+"label": "Lift out “The lightning”",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m3-w2",
+"label": "Lift out “I” from “I am reading this sentence”",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m3-w3",
+"label": "Lift out “I” from “I feel curious”",
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m3-m",
+"label": "What does this mean?",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "m3-back",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "m3-b-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "m4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m4-hint",
+"label": "Give me a hint",
 "settle": 0
 },
 {
-"do": "hold",
-"name": "h-end-more",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"label": "Load more",
-"type": "button"
-},
-{
-"do": "hold",
-"name": "h-share",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Share this article",
-"nth": 1
-},
-{
-"do": "hold",
-"name": "h-share0",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Share this article"
-},
-{
 "do": "shot",
-"name": "h-share-after",
-"settle": 1,
-"shot": true
-},
-{
-"do": "live",
-"name": "h-p2",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#appendix",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "list",
-"name": "h-l2",
-"settle": 0
-},
-{
-"do": "hold",
-"name": "h-sources",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Sources",
-"type": "button"
-},
-{
-"do": "shot",
-"name": "h-sources-after",
-"settle": 1,
-"shot": true
-},
-{
-"do": "live",
-"name": "h-p3",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "list",
-"name": "h-l3",
+"name": "m4-hint-at-once",
 "settle": 0,
 "shot": true
 },
 {
-"do": "hold",
-"name": "h-map",
-"seconds": 1.1,
-"settle": 0.5,
+"do": "tap",
+"name": "m4-another",
+"label": "Another hint",
+"wait": 3,
+"settle": 1.3,
 "shot": true,
-"has": "California"
+"list": true
 },
 {
-"do": "hold",
-"name": "h-map2",
-"seconds": 1.1,
-"settle": 0.5,
+"do": "tap",
+"name": "m4-show0",
+"label": "Show me",
+"settle": 1.6,
 "shot": true,
-"label": "Texas"
+"list": true
 },
 {
-"do": "shot",
-"name": "h-map-after",
-"settle": 1,
+"do": "tap",
+"name": "m4-n0",
+"label": "Next picture",
+"settle": 2.2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m4-0-back",
+"label": "Back",
+"settle": 1.4,
 "shot": true
 },
 {
+"do": "count",
+"name": "m4-0-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m4-on0",
+"label": "Next picture",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "m4-show1",
+"label": "Show me",
+"settle": 1.6,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m4-n1",
+"label": "Next picture",
+"settle": 2.2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m4-1-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "m4-1-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m4-on1",
+"label": "Next picture",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "m4-show2",
+"label": "Show me",
+"settle": 1.6,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m4-n2",
+"label": "Go to part 2",
+"settle": 2.2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m4-2-back",
+"label": "Back",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "count",
+"name": "m4-2-back-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m4-on2",
+"label": "Go to part 2",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "m4-gaps",
+"label": "Close all the gaps",
+"settle": 2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m4-m",
+"label": "What does this mean?",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "m4-back",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "m4-b-c",
+"settle": 0,
+"shot": false
+},
+{
 "do": "live",
-"name": "h-p4",
-"path": "did-ai-write-this/a-likely-story.html#humanizers",
-"has": "Artificial Minds, home",
-"settle": 2.2
+"name": "m5",
+"path": "can-artificial-minds-feel/c08-where-light-begins.html",
+"has": "Where the Light Begins",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "line",
+"name": "m5-b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"shot": true,
+"list": true
+},
+{
+"do": "line",
+"name": "m5-r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "m5-m",
+"label": "What does this mean?",
+"settle": 1.4,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "m5-back",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "m5-bb-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "host",
+"name": "motion-reduced",
+"ask": "motion reduced",
+"settle": 1.5
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1
 },
 {
 "do": "list",
-"name": "h-l4",
+"name": "q-l0",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "q-other",
+"label": "Show the other version",
+"wait": 4,
+"settle": 0
+},
+{
+"do": "shot",
+"name": "q-other-0",
 "settle": 0,
 "shot": true
 },
 {
-"do": "hold",
-"name": "h-humanize",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Humanize",
-"type": "button"
-},
-{
 "do": "shot",
-"name": "h-humanize-after",
-"settle": 1.5,
+"name": "q-other-1",
+"settle": 0.3,
 "shot": true
 },
 {
-"do": "live",
-"name": "h-p5",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
-"has": "Can artificial minds feel",
-"settle": 2.2
-},
-{
-"do": "drag",
-"name": "h-d",
-"x1": 0.5,
-"y1": 0.7,
-"x2": 0.5,
-"y2": 0.4,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9
-},
-{
-"do": "list",
-"name": "h-l5",
+"do": "tap",
+"name": "q-hint",
+"label": "Give me a hint",
 "settle": 0
 },
 {
-"do": "holdwords",
-"name": "h-words",
-"seconds": 1.1,
-"settle": 0.6,
+"do": "shot",
+"name": "q-hint-0",
+"settle": 0,
 "shot": true
+},
+{
+"do": "tap",
+"name": "q-hint2",
+"label": "Another hint",
+"wait": 3,
+"settle": 0.8,
+"shot": true
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "film",
+"name": "film-calm",
+"settle": 0.5
+},
+{
+"do": "seq",
+"name": "q-n0",
+"taps": [
+{
+"label": "Next picture",
+"at": 0
+}
+],
+"settle": 0,
+"apart": true
+},
+{
+"do": "shot",
+"name": "q-n0-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "q-o0",
+"label": "Show the other version",
+"wait": 4,
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "q-o0-1",
+"settle": 1,
+"shot": true
+},
+{
+"do": "shot",
+"name": "q-o0-2",
+"settle": 0.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"wait": 4,
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "seq",
+"name": "q-n1",
+"taps": [
+{
+"label": "Next picture",
+"at": 0
+}
+],
+"settle": 0,
+"apart": true
+},
+{
+"do": "shot",
+"name": "q-n1-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "q-o1",
+"label": "Show the other version",
+"wait": 4,
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "q-o1-1",
+"settle": 1,
+"shot": true
+},
+{
+"do": "shot",
+"name": "q-o1-2",
+"settle": 0.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"wait": 4,
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "cut",
+"name": "cut",
+"settle": 0.2
+},
+{
+"do": "host",
+"name": "motion-full",
+"ask": "motion full",
+"settle": 1.5
 }
 ]
 }
