@@ -11,6 +11,11 @@ class H(http.server.SimpleHTTPRequestHandler):
         self.state = w if re.fullmatch(r"[a-z0-9]+", w) else "site"
         d = os.path.join(os.path.dirname(site), self.state) if self.state in ("site", "site2") else os.path.join(os.path.dirname(site), "st", self.state)
         super().__init__(*a, directory=d if os.path.isdir(d) else site, **k)
+    def do_POST(self):   # what the small script in the copy's four pages saw (spy.js): one line a fact, no name in it
+        b = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        if self.path == "/__spy":
+            with open(walk + "/spy.log", "ab") as f: f.write(b + b"\n")
+        self.send_response(204); self.send_header("Content-Length", "0"); self.end_headers()
     def net(self):
         try: return open(walk + "/net").read().strip()
         except OSError: return "fast"

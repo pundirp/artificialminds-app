@@ -1,13 +1,13 @@
-# Duet's walks for brief 19 (Coordination/duet/): the live site's pages in the simulator's Safari on the owner's Mac.
-# Runs only on a push to duet/walk19 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no certificate, nothing
+# Duet's walks for brief 21 (Coordination/duet/): the live site's pages in the simulator's Safari on the owner's Mac.
+# Runs only on a push to duet/walk21 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no certificate, nothing
 # goes to Apple. Pattern of duet-walk13: a quiet fetch, every printed line through a filter, everything inside the job's workspace, simulators
 # named am-ci-<run id>-<key>, only those deleted. The pages are the live site's own, or its public copy at the commit in run.txt, served on
 # 127.0.0.1 alone. The site's visit counter is told to skip these browsers. Pictures and lists go out sealed, and are looked at before any is shown.
-name: duet-walk19
+name: duet-walk21
 
 on:
   push:
-    branches: ['duet/walk19']
+    branches: ['duet/walk21']
     paths: ['.github/duet/run.txt']
   workflow_dispatch:
 
@@ -27,7 +27,7 @@ jobs:
       - id: p
         run: |
           git init -q src && cd src && git fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
-          if grep -q '^where: hosted' .github/duet/run.txt; then { echo "where=hosted19-$GITHUB_RUN_ID"; echo 'on="xcode-27"'; echo 'minutes=95'; }; else { echo 'where=mac'; echo 'on=["self-hosted","pundir-mac"]'; echo 'minutes=30'; }; fi | tee -a "$GITHUB_OUTPUT"
+          if grep -q '^where: hosted' .github/duet/run.txt; then { echo "where=hosted21-$GITHUB_RUN_ID"; echo 'on="xcode-27"'; echo 'minutes=95'; }; else { echo 'where=mac'; echo 'on=["self-hosted","pundir-mac"]'; echo 'minutes=30'; }; fi | tee -a "$GITHUB_OUTPUT"
 
   walk:
     name: Walk
@@ -66,8 +66,10 @@ jobs:
           mkdir -p .duet duet-out; rm -f .duet/over   # a run that was cancelled leaves its mark
           SITE="$(grep '^site:' .github/duet/run.txt | cut -d' ' -f2)"
           ( git init -q .duet/site && cd .duet/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE" && git checkout -q FETCH_HEAD && rm -rf .git ) > /dev/null 2>&1 || { echo "DUET no copy of the site"; exit 1; }
-          for f in index.html stillpoint/collection.html did-ai-write-this/a-likely-story.html AI-future-canon/ai-future-canon.html A-Salon-of-Witnesses/who-killed-aldous-finch.html artificial-mind-of-your-own/a-talking-machine-of-your-own.html about/about.html can-artificial-minds-feel/can-artificial-minds-feel.html can-artificial-minds-feel/c0{1-mirror-search,3-two-reports,5-grammar-trap,9-stitched-movie,8-where-light-begins}.html artificial-minds-and-the-law/artificial-minds-and-the-law.html feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html; do
+          for f in index.html site-map/site-map.html stillpoint/collection.html did-ai-write-this/a-likely-story.html AI-future-canon/ai-future-canon.html A-Salon-of-Witnesses/who-killed-aldous-finch.html artificial-mind-of-your-own/a-talking-machine-of-your-own.html about/about.html can-artificial-minds-feel/can-artificial-minds-feel.html can-artificial-minds-feel/c0{1-mirror-search,3-two-reports,5-grammar-trap,9-stitched-movie,8-where-light-begins}.html artificial-minds-and-the-law/artificial-minds-and-the-law.html feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html; do
             curl -sL --max-time 20 "https://artificial-minds.org/$f" | cmp -s - ".duet/site/$f" && echo "DUET live = $SITE: $f" || echo "DUET LIVE DIFFERS: $f"; done
+          cp .github/duet/spy.js .duet/site/spy.js   # after the comparison: the copy's own four pages tell this machine what they do; the live pages stay as they are
+          for f in A-Salon-of-Witnesses/who-killed-aldous-finch.html artificial-mind-of-your-own/a-talking-machine-of-your-own.html stillpoint/collection.html AI-future-canon/ai-future-canon.html; do perl -0pi -e 's#(<head[^>]*>)#$1<script src="/spy.js"></script>#' ".duet/site/$f"; done
           cp Duet14/diag.html .duet/site/duet-diag.html; cp Duet14/long.html .duet/site/duet-long.html
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
           echo "DUET_WAIT=$(grep '^wait:' .github/duet/run.txt | cut -d' ' -f2)" >> "$GITHUB_ENV"

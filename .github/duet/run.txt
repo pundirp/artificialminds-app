@@ -1,8 +1,8 @@
-Brief 19, job 5: Load more and Share at the end of an article, held
+Brief 21: the cards of Aldous Finch, read, stopped at, by finger and live
 app: artificial-minds.org, live
-devices: se duo
-site: 4792923b55847a1e6d7919b7707739ca18294eba
-wait: 5
+devices: se max duo mini
+site: 6239efff2ba05d7d1c8c45ef1b21ae3c1c6dcacf
+wait: 420
 where: mac
 also-publish: 
-try: 154256
+try: 193334

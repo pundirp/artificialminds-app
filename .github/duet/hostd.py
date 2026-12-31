@@ -6,7 +6,7 @@ import json, os, re, signal, subprocess, sys, time
 udid, d, port = sys.argv[1], sys.argv[2], sys.argv[3]
 SIZES = {"extra-small", "small", "medium", "large", "extra-large", "extra-extra-large", "extra-extra-extra-large", "accessibility-medium",
          "accessibility-large", "accessibility-extra-large", "accessibility-extra-extra-large", "accessibility-extra-extra-extra-large"}
-film, told, disk = None, 0, None
+film, told, disk, spied = None, 0, None, 0
 BUNDLE, T0 = "org.artificial-minds.app", time.time()
 def asked(word):   # the switches of one start: always the copy of the site on this machine
     base = ["-uiTestingSiteAt", port]
@@ -199,6 +199,18 @@ while not os.path.exists(d + "/host.stop"):
             open(i, "w").write(json.dumps(v, ensure_ascii=False)); open(g + "/widget-first-day.txt", "w").write("2026-12-01"); ok = True
     elif len(ask) == 2 and ask[0] == "media" and re.fullmatch(r"[a-z]+", ask[1]):   # a made picture for the wallpaper
         ok = subprocess.run(["xcrun", "simctl", "addmedia", udid, f"{d}/../../.github/duet/wall/{ask[1]}.jpg"], capture_output=True, timeout=60).returncode == 0
+    elif ask == ["where"]:   # where the page and its nine cards stand, by the page's own word
+        try: rows = [json.loads(l) for l in open(d + "/spy.log", errors="replace").read().splitlines()[-400:] if l.startswith("[")]
+        except OSError: rows = []
+        v = next((r for r in reversed(rows) if r[2] == "at"), None)
+        if v: ok = True; more = f" {v[5]} {v[6]} {v[7]} {v[4]} {v[8]} " + (";".join(f"{a},{b},{c}" for a, b, c in v[10]) or "none")
+    elif len(ask) == 2 and ask[0] == "spy" and re.fullmatch(r"[a-z0-9-]+", ask[1]):   # what the page said since the last time
+        import glob
+        try:
+            with open(d + "/spy.log", errors="replace") as f: f.seek(spied); new = f.read(); spied = f.tell()
+        except OSError: new = ""
+        with open(sorted(glob.glob(d + "/out/*"), key=lambda v: int(os.path.basename(v)))[-1] + f"/kept-spy-{ask[1]}.txt", "w") as f: f.write(new)
+        ok = True; more = f" {len(new.splitlines())} lines"
     elif ask[:1] == ["cut"]:
         ok = stop()
     with open(d + "/host.tmp", "w") as f: f.write("ok" + more if ok else "refused")

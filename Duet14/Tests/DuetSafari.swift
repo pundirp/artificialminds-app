@@ -158,6 +158,25 @@ final class DuetSafari: XCTestCase {
         return (it, words)
     }
 
+    // MARK: brief 21, the cards by the page's own word (spy.js on the copy)
+    private func cardsNow() -> (inner: Double, band: Double, y: Double, scale: Double, cards: [(top: Double, high: Double, state: String)])? {
+        for _ in 0..<12 {
+            let a = host("where").split(separator: " ").map(String.init)
+            if a.count >= 7, a[0] == "ok", let wide = Double(a[1]), let inner = Double(a[2]), let band = Double(a[3]), let y = Double(a[4]) {
+                let list: [(top: Double, high: Double, state: String)] = a[6].split(separator: ";").compactMap { t in let v = t.split(separator: ",").map(String.init); guard v.count == 3, let x = Double(v[0]), let h = Double(v[1]) else { return nil }; return (top: x, high: h, state: v[2]) }
+                if !list.isEmpty { return (inner: inner, band: band, y: y, scale: Double(window.width) / max(1, wide), cards: list) }
+            }
+            nap(0.3)
+        }
+        return nil
+    }
+    private func pull(_ dy: Double, secs: Double, hold: Double, wait: Bool = true) {   // points; below 0 the page goes up
+        let w = window, h = Double(w.height), most = h * 0.62, d = max(-most, min(most, dy))
+        let a = CGPoint(x: w.midX, y: w.minY + CGFloat(h * (d < 0 ? 0.8 : 0.2))), b = CGPoint(x: a.x, y: a.y + CGFloat(d))
+        if duoOpen || XCUIDevice.shared.orientation.isLandscape { point(a).press(forDuration: 0.03, thenDragTo: point(b), withVelocity: XCUIGestureVelocity(rawValue: max(80, abs(d) / max(0.05, secs))), thenHoldForDuration: hold); return }
+        _ = fingers([path(a, b, start: 0, rest: 0, secs: secs, hold: hold)]); if wait { nap(secs + hold + 0.15) }
+    }
+
     // MARK: steps
     private func run(_ s: [String: Any]) {
         let verb = s["do"] as? String ?? "shot", name = s["name"] as? String ?? verb
@@ -416,6 +435,55 @@ final class DuetSafari: XCTestCase {
             guard let i = match(["label": h ? "Human" : "Machine"], p).first else { return "NOT FOUND the buttons" }
             let words = p.first { $0.kind == .staticText && $0.label.count > 50 }?.label.prefix(34) ?? "?"
             point(CGPoint(x: i.frame.midX, y: i.frame.midY)).tap(); return "'\(words)' is \(human ? "human" : "machine"), guessed \(h ? "human" : "machine"): \(h == human ? "RIGHT" : "WRONG")"
+        // Brief 21: the nine cards of Aldous Finch
+        case "where": return host("where")
+        case "spy": return host("spy \(name)")
+        case "middle":  // what stands in the middle of the window, and how far the page's first words are above it
+            let w = window, p = page().filter { $0.frame.width > 1 && $0.frame.height > 1 && $0.frame.height < w.height * 1.2 && !$0.label.isEmpty && [.staticText, .image, .link, .button].contains($0.kind) && $0.zone != "Site" }
+            var words = ""
+            for k in [0.35, 0.5, 0.65] {
+                let y = w.minY + w.height * k
+                func off(_ i: Item) -> CGFloat { i.frame.minY <= y && i.frame.maxY >= y ? 0 : min(abs(i.frame.minY - y), abs(i.frame.maxY - y)) }
+                if let i = p.min(by: { (off($0), $0.frame.height) < (off($1), $1.frame.height) }) { words += " | \(k): '\(i.label.prefix(56))' at \(Int(i.frame.minY))" }
+            }
+            return "MIDDLE page top at \(Int(p.first?.frame.minY ?? 0)), its end at \(Int(p.map(\.frame.maxY).max() ?? 0))\(words)"
+        case "pull": pull(num(s, "dy", -300), secs: num(s, "secs", 0.5), hold: num(s, "hold", 0.25)); return "pulled \(Int(num(s, "dy", -300)))"
+        case "park":    // card n (0 to 8) with a part of it in sight at the foot or at the top of the window; "act": brings it on quickly and does something so many seconds after the finger was sent
+            let k = Int(num(s, "card", 0)), foot = (s["edge"] as? String ?? "foot") == "foot", part = num(s, "part", 0.5); var lost = 10.0
+            for _ in 0..<26 {
+                guard let c = cardsNow(), c.cards.count > k else { return "NO CARDS: \(host("where"))" }
+                let me = c.cards[k], goal = foot ? c.inner - part * me.high : -(1 - part) * me.high, left = goal - me.top   // below 0: the page goes up
+                let short = part * me.high + 46, most = c.inner * (foot ? 0.5 : 0.45)
+                if abs(left) > short + 24 && abs(left) > 60 {   // on the way: the last stop has the card still out of sight
+                    let step = min(most, max(30, abs(left) - short)) * (left < 0 ? -1 : 1)
+                    if abs(left) > c.inner * 4 { pull(left < 0 ? -c.inner * 0.55 * c.scale : c.inner * 0.55 * c.scale, secs: 0.12, hold: 0); nap(abs(left) > c.inner * 7 ? 0.5 : 1.5); nap(0.5); continue }
+                    pull((step + (step < 0 ? -lost : lost)) * c.scale, secs: 0.4, hold: 0.2); nap(0.45)
+                    if let z = cardsNow(), z.cards.count > k { let went = z.cards[k].top - me.top; let was = abs(step) + lost - abs(went); if was > -5 && was < 45 { lost = was } }
+                    continue
+                }
+                let dy = (left + (left < 0 ? -lost : lost)) * c.scale
+                if let act = s["act"] as? String {
+                    let more = (left < 0 ? -1.0 : 1.0) * (0.75 - part) * me.high * c.scale, t0 = Date()
+                    pull(dy + more, secs: 0.22, hold: 0, wait: false); nap(num(s, "after", 0.35) - Date().timeIntervalSince(t0)); let a = Date().timeIntervalSince(t0)
+                    switch act { case "home": XCUIDevice.shared.press(.home); case "app": XCUIApplication(bundleIdentifier: "com.apple.Preferences").activate(); default: XCUIDevice.shared.orientation = ["left": .landscapeLeft, "right": .landscapeRight][act] ?? .portrait }
+                    return "card \(k) brought on, \(act) from \(String(format: "%.2f to %.2f", a, Date().timeIntervalSince(t0))) s"
+                }
+                pull(dy, secs: num(s, "secs", 0.45), hold: 0.3)
+                let bursts = Int(num(s, "watch", 0)); if bursts > 0 { for j in 0..<bursts { shot(name + String(format: "-w%02d", j)) } } else { nap(0.5) }
+                guard let z = cardsNow(), z.cards.count > k else { return "parked, no word" }
+                let q = z.cards[k], seen = max(0, min(z.inner, q.top + q.high) - max(0, q.top)) / q.high
+                return "card \(k) \(me.state) high \(Int(q.high)), wanted \(part) at the \(foot ? "foot" : "top"): in sight \(String(format: "%.2f", seen)), top \(Int(q.top)) of \(Int(z.inner)), band \(Int(z.band)), lost \(Int(lost))"
+            }
+            return "NOT PARKED \(host("where"))"
+        case "readon":  // reads on at a steady pace until the last card is above the window: step in windows, a pause after each
+            var n = 0
+            while n < Int(num(s, "most", 60)) {
+                guard let c = cardsNow(), let l = c.cards.last else { return "NO CARDS" }
+                if l.top + l.high < 40 { break }
+                n += 1; pull(-num(s, "step", 0.55) * c.inner * c.scale, secs: num(s, "secs", 0.45), hold: num(s, "hold", 0.12)); nap(num(s, "pause", 1.2))
+                if let z = cardsNow(), z.cards.contains(where: { $0.top < z.inner && $0.top + $0.high > 0 }), yes(s, "pics") { shot(name + String(format: "-%02d", n)) }
+            }
+            return "\(n) pulls, now \(host("where"))"
         case "url": let c = chrome(); return "address '\(c.first { $0.id == "TabBarItemTitle" }?.value ?? "?")' back \(c.first { $0.id == "BackButton" }?.on ?? false)"
 
         // The Stitched Movie
