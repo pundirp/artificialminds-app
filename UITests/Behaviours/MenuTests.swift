@@ -164,6 +164,20 @@ final class MenuTests: FingerCase {
     /// goes, and the next time the Menu starts again with that first view. Each card has its drawing on pink, its number and its whole
     /// title, and is as large as those beside it. The open article's has a folded corner, and a tap on it opens no second copy.
     func testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest() {
+        for times in [2, 3, 4, 5, 6] {
+            launch(.fresh)
+            let list = openMenu(), more = app.buttons["menu-more"].firstMatch
+            bring(more, "Load more", in: list)
+            let began = Date()
+            tapQuickly(more, "Load more", times: times)
+            let took = Date().timeIntervalSince(began)
+            usleep(2_500_000)
+            say("LOOK \(times) taps, \(took) s: article \(app.readerLogo.exists), cards \(articles().count)")
+        }
+        XCTFail("a look")
+    }
+
+    func old() {
         launch()
         let columns = isPad ? 3 : 2, few = isPad ? 3 : 4
         func numbers() -> [Int] { articles().compactMap { Int($0.label.prefix { $0 != "," }) } }
