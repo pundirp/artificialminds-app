@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 
 /// The five experiments by the parts of their pages, and never by their words: the website may change those with any publish. The page itself says
@@ -122,8 +123,9 @@ extension FingerCase {
     static let experimentIDs = ["mirror-search", "human-or-machine", "grammar-trap", "stitched-movie", "where-the-light-begins"]
 
     /// The five cards, open, in their order and `n` in a row, each with its number, its drawing on the pale pink ground and its name, which
-    /// VoiceOver says. A tap on each opens its own experiment. `again` shows the cards once more after Close.
-    func experimentCards(_ prefix: String, inARow n: Int, in list: CGRect, margins: ClosedRange<CGFloat>, again: () -> Void, file: StaticString = #filePath, line: UInt = #line) {
+    /// VoiceOver says. A tap on each opens its own experiment. `again` shows the cards once more after Close. With the size of its `letters` each name
+    /// is looked at too: it is whole.
+    func experimentCards(_ prefix: String, inARow n: Int, in list: CGRect, margins: ClosedRange<CGFloat>, letters: UIFont? = nil, again: () -> Void, file: StaticString = #filePath, line: UInt = #line) {
         bring(app.buttons[prefix + (Self.experimentIDs.last ?? "")].firstMatch, "the last card of an experiment", in: list, file: file, line: line)
         let cards = Self.experimentIDs.map { app.buttons[prefix + $0].firstMatch }, places = cards.map { atRest($0) }
         say("the cards stand at \(places) in \(list)")
@@ -143,6 +145,8 @@ extension FingerCase {
                 XCTAssertEqual(f.minY, left.minY, accuracy: 1, "\(name) stands level with the card beside it", file: file, line: line)
                 XCTAssertEqual(f.height, left.height, accuracy: 1, "\(name) is as tall as its row", file: file, line: line)
             }
+            // 6 points round the drawing, which is four to three, 2 more at the sides of the words, and the number over the name.
+            if let letters { wholeWords(name, letters, room: f.width - 16, height: f.height - 16 - (f.width - 12) * 0.75 - letters.lineHeight, name, file: file, line: line) }
             guard list.contains(f) else { continue }
             let part = f.insetBy(dx: 7, dy: 7).divided(atDistance: (f.width - 14) * 0.75, from: .minYEdge)
             XCTAssertGreaterThan(look(part.slice).ink, 0.005, "\(name): its drawing", file: file, line: line)
@@ -150,6 +154,38 @@ extension FingerCase {
             XCTAssertGreaterThan(look(part.remainder).ink, 0.02, "\(name): its number and name", file: file, line: line)
         }
         XCTAssertTrue(places.last.map { list.contains($0) } == true, "the last card is in sight", file: file, line: line)
+        eachOpens(prefix, in: list, again: again, file: file, line: line)
+    }
+
+    /// The same at an accessibility size: a plain row for each, over the whole width and under each other, with its number and no drawing. `letters`
+    /// is the size of a row's words.
+    func experimentRows(_ prefix: String, in list: CGRect, letters: UIFont, again: () -> Void, file: StaticString = #filePath, line: UInt = #line) {
+        bring(app.buttons[prefix + (Self.experimentIDs.last ?? "")].firstMatch, "the last row of an experiment", in: list, file: file, line: line)
+        let rows = Self.experimentIDs.map { app.buttons[prefix + $0].firstMatch }, places = rows.map { atRest($0) }
+        say("the rows stand at \(places) in \(list)")
+        XCTAssertEqual(rows.map { $0.value as? String ?? "" }, ["1", "2", "3", "4", "5"], "the numbers of the experiments", file: file, line: line)
+        for (k, f) in places.enumerated() {
+            let name = rows[k].label
+            XCTAssertEqual(f.minX, list.minX, accuracy: 1, "\(name) starts on the margin", file: file, line: line)
+            XCTAssertEqual(f.width, list.width, accuracy: 1, "\(name) has the whole width", file: file, line: line)
+            if k > 0 { XCTAssertGreaterThanOrEqual(f.minY, places[k - 1].maxY - 1, "\(name) stands under the row before it", file: file, line: line) }
+            wholeWords("\(k + 1)  \(name)", letters, room: f.width, height: f.height, name, file: file, line: line)
+            if list.contains(f) {
+                XCTAssertLessThan(share(of: f) { r, g, b in r > 249 && (241...249).contains(g) && (239...247).contains(b) }, 0.01, "\(name): a plain row", file: file, line: line)
+            }
+        }
+        eachOpens(prefix, in: list, again: again, file: file, line: line)
+    }
+
+    /// No word is wider than its room, and there is room for all the lines.
+    func wholeWords(_ words: String, _ font: UIFont, room: CGFloat, height: CGFloat, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        let widest = words.split(separator: " ").map { (String($0) as NSString).size(withAttributes: [.font: font]).width }.max() ?? .infinity
+        let high = (words as NSString).boundingRect(with: CGSize(width: room, height: 9_000), options: .usesLineFragmentOrigin, attributes: [.font: font], context: nil).height
+        XCTAssertLessThanOrEqual(widest, room, "\(what): no word is broken", file: file, line: line)
+        XCTAssertGreaterThanOrEqual(height, high, "\(what): there is room for all its lines", file: file, line: line)
+    }
+
+    private func eachOpens(_ prefix: String, in list: CGRect, again: () -> Void, file: StaticString, line: UInt) {
         for (k, id) in Self.experimentIDs.enumerated() {
             if k > 0 { again() }
             let card = app.buttons[prefix + id].firstMatch, name = card.label, titles = app.webViews.staticTexts.matching(NSPredicate(format: "label == %@", name))

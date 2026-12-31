@@ -114,7 +114,7 @@ final class LargestTextTests: FingerCase {
     }
 
     /// At no text size is a title on Home broken inside a word: the app says what the longest word of each needs and what it has. Nor is the longest one
-    /// in the Menu. A title of one line stands level with its picture.
+    /// in the Menu, and the names of the experiments are whole there. A title of one line stands level with its picture.
     func testNoTitleIsBrokenInsideAWord() {
         for size in ["L", "XXXL", "AccessibilityXL"] {
             launch(textSize: size)
@@ -140,12 +140,13 @@ final class LargestTextTests: FingerCase {
             turn(.portrait)
         }
         launch(textSize: "XXXL")
-        openMenu()
+        let list = openMenu()
         // The room for the words is the card's width less its margins and the number.
         let size = UIFontMetrics(forTextStyle: .subheadline).scaledValue(for: 15, compatibleWith: UITraitCollection(preferredContentSizeCategory: .extraExtraExtraLarge))
         let font = UIFont(name: "Iowan Old Style", size: size) ?? .systemFont(ofSize: size)
         func wide(_ s: String) -> CGFloat { (s as NSString).size(withAttributes: [.font: font]).width }
         XCTAssertGreaterThan(app.buttons["tile-1"].firstMatch.frame.width - 16 - wide("12") - 7, wide("Transformer"), "the longest word of a title fits in the Menu's card")
+        experimentCards("menu-", inARow: 3, in: list, margins: list.minX...list.maxX, letters: font) { _ = openMenu() }
     }
 
     /// On an iPad the four tabs stay in the bar at every text size, while the screens keep the reader's size.
