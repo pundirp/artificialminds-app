@@ -1,4 +1,4 @@
-**Not finished yet: jobs 1 to 5 of six are nearly through. Nothing that I found so far holds build 66, but step 7 of the notes for Apple has to change (fault 1).** The first line says yes or no when all six jobs are done.
+**Yes.** This build may go to Apple once the known things are fixed. Before the notes for the reviewer go with it, step 7 needs another word than "thermostat" (fault 1), and step 9 speaks of a marker that is gone.
 
 # WALK-18: the whole app, build 66 (`e26bbc9c`)
 
@@ -29,7 +29,7 @@ I built the app from that commit and walked it in the Simulator with iOS 27.3: i
 
 | What the brief asks | How often | What I saw |
 |---|---|---|
-| Careful, first screen to last | All five on 4 devices, and on the open Duo and the iPad mini on its side | Every screen says what to do, no word is cut, every button is in reach |
+| Careful, first screen to last | All five on 4 devices, on the open Duo and the iPad mini on its side, and once on iPad Pro 13-inch upright and on its side | Every screen says what to do, no word is cut, every button is in reach |
 | Fast and careless | 27 kinds of clumsy finger on each of 4 devices | Two quick taps count once. A scroll that begins on a button presses nothing. Two fingers zoom the page and bring it back |
 | Turned in the middle and at the end | 14 turns on each of 4 devices | Every page keeps its step and its answers |
 | Another app, the lock, the Home Screen | 15 times on each of 4 devices | Every experiment stands as it was left. [The Stitched Movie pauses by itself](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/left-and-back.jpg) and waits for a tap |
@@ -37,13 +37,13 @@ I built the app from that commit and walked it in the Simulator with iOS 27.3: i
 | The system ends the app | 9 times on 3 devices | The same experiment is open again, at its first screen |
 | No connection from the start | All five on iPhone SE and the Duo | All open and run to the end |
 | Connection lost in the middle | Twice on the Duo | They go on |
-| Back, the X, the edge swipe, Escape | 11 ways out on each of 4 devices | Back shows the earlier step with the old answer in its red ring. Each way out leads to [the essay at the same line](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/ways-back.jpg), or to the list of the tab |
+| Back, the X, the edge swipe, Escape | 11 ways out on each of 4 devices, 14 on iPad Pro 13-inch | Back shows the earlier step with the old answer in its red ring. Each way out leads to [the essay at the same line](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/ways-back.jpg), or to the list of the tab |
 | The movements on iPhone SE | Filmed: 6 answers, 3 cards | [They run at 60 pictures a second](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/moves-se.jpg) |
 | The keyboard on step 7 | 5 lines each on iPhone SE, Pro Max and iPad mini | [One line, four lines and emoji](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/keyboard-se.jpg) stay in sight, and the box stops at 140 letters. Faults 2 and 3 are the exceptions |
 | The Stitched Movie | iPhone 17 Pro Max and iPad mini | Pause holds the picture and the clock. The blinks are 0.53 seconds apart and even, also on iPhone SE |
 | Larger text | xxxLarge and the largest accessibility size on iPhone SE, a middle accessibility size on Pro Max | [Every word is whole and every button can be reached](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/large-text-se.jpg). In Human or Machine? the two answers then stand under the edge of iPhone SE's screen, one scroll away |
 
-### Job 2: the experiment cards (VoiceOver on iPad still to come)
+### Job 2: the experiment cards
 
 | What the brief asks | How often | What I saw |
 |---|---|---|
@@ -55,7 +55,7 @@ I built the app from that commit and walked it in the Simulator with iOS 27.3: i
 | The way back | The X, the swipe and Escape | Each leads to the place where I had been, at the same line |
 | Larger text | xxxLarge, a middle and the largest accessibility size, on 2 phones and iPad Pro 13-inch | Cards up to xxxLarge, plain rows above it, every name whole |
 | Clumsy taps | Two quick taps, two cards at once, a scroll that begins on a card, a finger that slides off | One experiment opens, or none |
-| VoiceOver | Contents and the Menu on Pro Max, the Menu on iPad Pro 13-inch | It finds name and number of all five |
+| VoiceOver | Contents and the Menu on Pro Max and iPad Pro 13-inch | It finds name and number of all five. On iPad I read them at the largest text size |
 
 ### Job 3: the soft press and the widget
 
@@ -68,7 +68,7 @@ I built the app from that commit and walked it in the Simulator with iOS 27.3: i
 | "Send" | Not tried | "Send a message" opens the form on the website in Safari, and the brief says that nothing may be sent |
 | The widget on its first day | iPhone SE in 2 sizes, iPhone 17 Pro Max in 3, iPad mini in 4 | "Before It Falls" in all nine, [six of them cut out](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/widget-first-day.jpg). Each tap opens that picture, and the Gallery shows the same one |
 
-### Job 4: the whole app once more (under way)
+### Job 4: the whole app once more
 
 | What the brief asks | How often | What I saw |
 |---|---|---|
@@ -77,7 +77,7 @@ I built the app from that commit and walked it in the Simulator with iOS 27.3: i
 | Search | Eight words and names, one that does not exist, a question of 200 letters | Titles, words of the articles and of each experiment's first lines are found, and a tap opens the right place. Words from inside the experiments are fault 1. For the long question it says that nothing has all these words and shows the articles that have the most of them |
 | The gallery | Swipe, the marker to both ends and beyond, zoom, a turn, the note, Copy link, Share, on the same four | Right. Picture 1 and picture 99 are the ends, and the gallery stands where the picture is |
 | Settings | Text size at its smallest and largest, then an article and an experiment, on iPhone SE and iPad Pro 13-inch | The size reaches the articles and the experiments at once, and stays |
-| Keep the gallery offline | Switched on, waited 20 seconds, then the app closed and opened with no connection | Pictures open from the first to the last. Switched off, the size stands there again |
+| Keep the gallery offline | Switched on, waited 20 seconds, then the app closed and opened with no connection | Every row of the gallery shows its pictures, and the pictures I opened were there, 89 and 99 among them. Switched off, the size stands there again |
 | The first start with no connection | iPhone 17 Pro Max and iPad mini, right after installing | Home, Latest, the experiments, the gallery with its pictures, an article and an experiment open. The line "No connection. What is kept still opens." is true |
 | Share | From an article, an experiment and a picture, Copy link and More options, on iPhone SE and iPad mini, a tab on iPhone 17 Pro Max | Each names the right thing, "Link copied" shows, the system's own sheet opens |
 | Windows on iPad Pro 13-inch and iPad mini | Half, a third and a small window: every tab, an article, Contents, a picture with its note, Search, Settings. Three experiments while the window changes its size | Nothing cut, nothing lost |
@@ -100,7 +100,7 @@ I followed the eleven steps of `Submission/REVIEW-NOTES.md` after a fresh instal
 | 5. Menu | holds | holds | |
 | 6. Settings | holds | holds | I left "Send a message" alone |
 | 7. Search | **fails** | **fails** | Fault 1. "Nothing on Artificial Minds has this word." With "octopus" the step holds |
-| 8. Gallery | holds | holds | The question about Photos comes once, then "Saved to Photos" shows |
+| 8. Gallery | holds | holds | The question about Photos comes, then "Saved to Photos" shows |
 | 9. Experiments | **half true** | **half true** | The red handle moves its line. There is no marker to drag any more |
 | 10. Widget | holds | holds | |
 | 11. Spotlight | holds | holds | On the iPhone the article stands below the websites, as the note says |
@@ -119,7 +119,7 @@ Everything else in both texts agreed with what I saw. I counted the covers in Th
 
 ### Job 6: an hour without a plan
 
-I wandered through the app on iPhone SE, iPhone 17 Pro Max and iPad mini: up and down on Home, a card, another card, an article, back, Search, a picture zoomed with two taps, the Menu, Share, Settings. Then I went through the five experiments by their own buttons, "Next experiment" and "Back to the essay", and opened every folded part under them. Nothing broke, nothing stood empty and nothing was lost.
+I wandered through the app on iPhone SE, iPhone 17 Pro Max and iPad mini: up and down on Home, a card, another card, an article, back, Search, a picture zoomed with two taps, the Menu, Share, Settings. Then I went from the first experiment to the fourth by the black buttons at their feet, took "Back to the essay", and played three of them again from the essay. I opened "Your exact steps and answers" and the Sources under The Mirror Search and under Where the Light Begins. Nothing broke, nothing stood empty and nothing was lost.
 
 What made me stop, wait or wonder:
 
