@@ -217,6 +217,25 @@ final class OpeningTests: FingerCase {
     }
 
     func testWhateverTheReaderDoesEndsItAtOnce() throws {
+        // Scratch: does a trackpad scroll move Home at all, with and without an opening before it?
+        if isPad {
+            for side in [UIDeviceOrientation.landscapeLeft, .portrait] {
+                for opening in [false, true] {
+                    turn(side)
+                    launch(.fresh, opening ? Self.slowly : [])
+                    let b = any("band-1"), r = atRest(b)
+                    if opening { scrollByTrackpad(-120, in: r.intersection(window)); sleep(2) }
+                    for (dy, name, part) in [(-120.0, "band", r.intersection(window)), (-400, "band", r.intersection(window)), (-120, "readable", readable), (-400, "readable", readable), (-400, "right", CGRect(x: window.maxX - 300, y: window.midY, width: 200, height: 200))] {
+                        let was = b.frame.midY
+                        scrollByTrackpad(CGFloat(dy), in: part); sleep(2)
+                        say("SCRATCH side \(side.rawValue) opening \(opening) scroll \(dy) in \(name) at \(part.midX),\(part.midY): \(was) to \(b.frame.midY), window \(window), \(any("app-trace-opening").label)")
+                    }
+                    flick(); sleep(2)
+                    say("SCRATCH after a finger's flick: \(b.frame.midY)")
+                }
+            }
+            return
+        }
         ToolWaits.off()                      // else the tool waits for the slow opening to end before it taps, which a reader does not
         launch()
         let still = latest("with no opening")
