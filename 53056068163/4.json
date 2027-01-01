@@ -1,0 +1,953 @@
+{
+"se": [
+{
+"do": "open",
+"name": "u-still-o",
+"path": "stillpoint/collection.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "u-still88-goto",
+"part": 0.88,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still88-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still88-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still88-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-rp",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spy",
+"name": "u-still88",
+"settle": 0
+},
+{
+"do": "goto",
+"name": "u-still50-goto",
+"part": 0.5,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still50-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still50-1l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still50-1p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still50-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still50-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still50-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still50-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still50-rp",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spy",
+"name": "u-still50",
+"settle": 0
+},
+{
+"do": "live",
+"name": "u-still-o",
+"path": "stillpoint/collection.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "u-still88-goto",
+"part": 0.88,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still88-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still88-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still88-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-rp",
+"settle": 0,
+"shot": true
+}
+],
+"duo": [
+{
+"do": "open",
+"name": "u-still-o",
+"path": "stillpoint/collection.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "u-still88-goto",
+"part": 0.88,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still88-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still88-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still88-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-rp",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spy",
+"name": "u-still88",
+"settle": 0
+},
+{
+"do": "goto",
+"name": "u-still50-goto",
+"part": 0.5,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still50-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still50-1l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still50-1p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still50-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still50-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still50-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still50-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still50-rp",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spy",
+"name": "u-still50",
+"settle": 0
+},
+{
+"do": "live",
+"name": "u-still-o",
+"path": "stillpoint/collection.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "u-still88-goto",
+"part": 0.88,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still88-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still88-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still88-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-rp",
+"settle": 0,
+"shot": true
+}
+],
+"mini": [
+{
+"do": "open",
+"name": "u-still-o",
+"path": "stillpoint/collection.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "u-still88-goto",
+"part": 0.88,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still88-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still88-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still88-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-rp",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spy",
+"name": "u-still88",
+"settle": 0
+},
+{
+"do": "goto",
+"name": "u-still50-goto",
+"part": 0.5,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still50-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still50-1l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still50-1p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still50-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still50-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still50-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still50-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still50-rp",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spy",
+"name": "u-still50",
+"settle": 0
+},
+{
+"do": "live",
+"name": "u-still-o",
+"path": "stillpoint/collection.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "u-still88-goto",
+"part": 0.88,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still88-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still88-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still88-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-rp",
+"settle": 0,
+"shot": true
+}
+]
+}
