@@ -1,11 +1,34 @@
 {
 "se": [
-{"do": "h-flicks", "name": "flicks", "n": 3, "k": 10}
-],
-"duo": [
-{"do": "h-flicks", "name": "likely", "title": "A Likely Story", "n": 3, "k": 10}
+{"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
+{"do": "launch", "name": "a-open", "args": [], "settle": 3},
+{"do": "o-ready", "name": "ready"},
+{"do": "o-go", "name": "go", "n": 3},
+{"do": "o-mid", "name": "tap", "how": "tap", "times": [1.2, 2.6]},
+{"do": "o-mid", "name": "leave", "how": "leave", "times": [2.0]}
 ],
 "max": [
-{"do": "h-flicks", "name": "flicks", "n": 3, "k": 10}
+{"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
+{"do": "launch", "name": "a-open", "args": [], "settle": 3},
+{"do": "o-ready", "name": "ready"},
+{"do": "o-go", "name": "go", "n": 3},
+{"do": "o-mid", "name": "tap", "how": "tap", "times": [1.2, 2.6]},
+{"do": "o-mid", "name": "leave", "how": "leave", "times": [2.0]}
+],
+"duo": [
+{"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
+{"do": "launch", "name": "a-open", "args": [], "settle": 3},
+{"do": "o-ready", "name": "ready"},
+{"do": "o-go", "name": "go", "n": 3},
+{"do": "o-mid", "name": "tap", "how": "tap", "times": [1.2, 2.6]},
+{"do": "o-mid", "name": "leave", "how": "leave", "times": [2.0]}
+],
+"mini": [
+{"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
+{"do": "launch", "name": "a-open", "args": [], "settle": 3},
+{"do": "o-ready", "name": "ready"},
+{"do": "o-go", "name": "go", "n": 3},
+{"do": "o-mid", "name": "tap", "how": "tap", "times": [1.2, 2.6]},
+{"do": "o-mid", "name": "leave", "how": "leave", "times": [2.0]}
 ]
 }

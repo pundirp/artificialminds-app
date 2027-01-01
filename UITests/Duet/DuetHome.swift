@@ -1,6 +1,6 @@
 import XCTest
 
-/// duet/app22, brief 22, job 1: Home's list under a finger. The unchanged app is started with a small library beside it (.github/duet/probe.m) that
+/// duet/app23, brief 23, job 1: Home's list under a finger. The unchanged app is started with a small library beside it (.github/duet/probe.m) that
 /// writes down where each list stands at each picture of the screen, and when a finger comes down. Here the fingers are sent, and the lines are read.
 final class DuetHome {
     struct S { var t = 0.0, id = 0, y = 0.0, h = 0.0, bh = 0.0, top = 0.0, bot = 0.0, w = 0.0, flags = "", on = false, cls = "", x = 0.0 }
@@ -248,6 +248,29 @@ final class DuetHome {
                 if verb == "h-fold" { break }
             }
             return "done"
+        case "h-open":  // a low card open and nothing moving, then a turn or a fold and the way back: is the card still there, and where (brief 23)
+            func card() -> (text: String, f: CGRect?) {
+                let t = things().filter { $0.id.hasPrefix("open-card") }; guard !t.isEmpty else { return ("NO OPEN CARD", nil) }
+                let r = t.reduce(CGRect.null) { $0.union($1.f) }, head = t.first { $0.label.count > 3 }?.label.prefix(36) ?? ""
+                return ("'\(head)' \(box(r))\(r.maxY < 60 || r.minY > high - 60 || r.maxX < 10 || r.minX > wide - 10 ? " OUT OF SIGHT" : "")", r)
+            }
+            var bad = 0; let fold = (s["fold"] as? Bool) ?? false
+            func move(_ k: Int) {
+                if fold { let to: Double = duoOpen ? 0 : 180; (NSClassFromString("AMDuetPose") as? NSObject.Type)?.perform(NSSelectorFromString("pose:"), with: NSNumber(value: to)); nap(2.5); duoOpen = to > 90 }
+                else { XCUIDevice.shared.orientation = k == 0 ? .portrait : k % 2 == 1 ? .landscapeLeft : .landscapeRight; nap(1.8) }
+                middle = 0; read(); _ = places(things()); still(0.5)
+            }
+            for i in 1...n {
+                toTop(); guard toFoot() != nil else { return "NO LIST" }
+                let c = more.isEmpty ? low : more[(more.count - 1 - (i % 2)) % more.count]; tap(c); nap(1.2); still(0.5); read()
+                let a = card(), y = list().map { Int($0.y + $0.top) } ?? -1; if i <= 2 { shot("\(name)-\(i)-a") }
+                move(i); let b = card(), yb = list().map { Int($0.y + $0.top) } ?? -1, size = "\(Int(wide))x\(Int(high))"; shot("\(name)-\(i)-b")
+                move(0); let d = card(), yd = list().map { Int($0.y + $0.top) } ?? -1; shot("\(name)-\(i)-c")
+                let lost = [a, b, d].contains { $0.f == nil || $0.text.contains("OUT OF SIGHT") }; if lost { bad += 1 }
+                say("      open \(i): \(lost ? "LOST " : "")before \(a.text) list at \(y); \(fold ? "folded" : "turned") \(size): \(b.text) list at \(yb); back: \(d.text) list at \(yd)\(abs(yd - y) > 2 ? " MOVED BY \(yd - y)" : "")")
+                raw = raw && !fold
+            }
+            return "\(n) times, the card lost \(bad)"
         case "h-quit":  // the logo or the tab, then the end of the app, then a new start
             for i in 0..<n {
                 toTop(); guard toFoot() != nil else { return "NO LIST" }

@@ -56,6 +56,7 @@ for k in $KEYS; do
     [ -f "$f" ] || continue
     b="$(basename "$f" .mp4)"; "$W/shift" "$f" "$OUT/$k/${b#private-}-moves" | sed "s/^/$k ${b#private-}: /"; rm -f "$f"
   done
+  for f in "$OUT/$k/"op-*.mp4; do [ -f "$f" ] && { b="$(basename "$f" .mp4)"; "$W/frames" "$f" "$OUT/$k/s-$b" | sed "s/^/$k $b: /"; rm -f "$f"; }; done
   for f in "$OUT/$k/"still-*.mp4; do [ -f "$f" ] && { b="$(basename "$f" .mp4)"; "$W/shift" "$f" "$OUT/$k/$b-moves" | sed "s/^/$k $b: /"; }; done
   [ -f "$OUT/$k/log.txt" ] && { python3 -I .github/duet/scrub.py "$OUT/$k/log.txt" > "$W/tmp.txt"; mv "$W/tmp.txt" "$OUT/$k/log.txt"; }
   # The files of a round can be downloaded from the run: no person's name leaves the Mac in them.

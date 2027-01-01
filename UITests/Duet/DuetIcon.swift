@@ -1,6 +1,6 @@
 import XCTest
 
-/// duet/app22, brief 22, job 5: the app's icon wherever the system shows it. After the look of 31 December (UITests/M54IconProbe.swift on
+/// duet/app23, brief 23, job 5: the app's icon wherever the system shows it. After the look of 31 December (UITests/M54IconProbe.swift on
 /// fable/gloss-icon-1231-m54-look). Pictures alone, whole and close.
 final class DuetIcon {
     private let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")

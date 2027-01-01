@@ -94,7 +94,7 @@ while not os.path.exists(d + "/host.stop"):
         folder = d + ("/private" if ask[2].startswith("private-") else "/out/" + ask[1])
         os.makedirs(folder, exist_ok=True)
         log = d + "/film.log"
-        film = subprocess.Popen(["xcrun", "simctl", "io", udid, "recordVideo", "--codec=h264", "--force", f"{folder}/{ask[2]}.mp4"],
+        film = subprocess.Popen(["xcrun", "simctl", "io", udid, "recordVideo", "--codec=h264", "--force"] + (["--display=" + open(d + "/display").read().strip()] if os.path.exists(d + "/display") else []) + [f"{folder}/{ask[2]}.mp4"],
                                 stdout=open(log, "w"), stderr=subprocess.STDOUT)
         for _ in range(100):
             if "Recording started" in open(log).read(): ok = True; break
@@ -199,6 +199,35 @@ while not os.path.exists(d + "/host.stop"):
             open(i, "w").write(json.dumps(v, ensure_ascii=False)); open(g + "/widget-first-day.txt", "w").write("2026-12-01"); ok = True
     elif len(ask) == 2 and ask[0] == "media" and re.fullmatch(r"[a-z]+", ask[1]):   # a made picture for the wallpaper
         ok = subprocess.run(["xcrun", "simctl", "addmedia", udid, f"{d}/../../.github/duet/wall/{ask[1]}.jpg"], capture_output=True, timeout=60).returncode == 0
+    elif ask == ["inject", "on"]:   # from now on the app gets its switches also when it is started by its icon (start.m); tried on Settings first
+        base = os.path.dirname(d)
+        subprocess.run(["xcrun", "simctl", "spawn", udid, "launchctl", "setenv", "DYLD_INSERT_LIBRARIES", base + "/start.dylib"], capture_output=True, timeout=20)
+        seen = lambda: open(f"{base}/started-{udid}.txt").read() if os.path.exists(f"{base}/started-{udid}.txt") else ""
+        was = len(seen())
+        subprocess.run(["xcrun", "simctl", "launch", "--terminate-running-process", udid, "com.apple.Preferences"], capture_output=True, timeout=30)
+        for _ in range(60):
+            if len(seen()) > was: ok = True; break
+            time.sleep(0.1)
+        subprocess.run(["xcrun", "simctl", "terminate", udid, "com.apple.Preferences"], capture_output=True, timeout=20)
+        if not ok: subprocess.run(["xcrun", "simctl", "spawn", udid, "launchctl", "unsetenv", "DYLD_INSERT_LIBRARIES"], capture_output=True, timeout=20)
+        more = " " + seen()[was:].strip()[:80]
+    elif ask[:1] == ["switches"] and all(re.fullmatch(r"[A-Za-z0-9,:-]+", x) for x in ask[1:]):   # what a start by the icon gets; "switches plain" for the site's copy alone; "probe" last puts probe.m beside the app
+        base = os.path.dirname(d); words = [x for x in ask[1:] if x not in ("plain", "probe")]
+        with open(f"{base}/args-{udid}.txt", "w") as f: f.write(" ".join(["-uiTestingSiteAt", port] + words) + "\n" + (d + "/probe.txt" if "probe" in ask else "") + "\n")
+        ok = True
+    elif ask == ["started"]:
+        f = f"{os.path.dirname(d)}/started-{udid}.txt"; rows = open(f).read().splitlines() if os.path.exists(f) else []
+        ok = True; more = f" {len(rows)} " + (rows[-1] if rows else "none")
+    elif ask == ["displays"]:
+        r = subprocess.run(["xcrun", "simctl", "io", udid, "enumerate"], capture_output=True, text=True, timeout=30)
+        ok = r.returncode == 0; more = " " + " | ".join(l.strip() for l in r.stdout.splitlines() if re.search(r"Port|Class|Display class|Default width|Default height|Power state|Screen ID|UUID|Name", l))[:3000]
+        more = re.sub(r"[0-9A-F]{8}-[0-9A-F-]{27}", "#", more)
+    elif len(ask) == 2 and ask[0] == "display" and re.fullmatch(r"[a-z0-9]+", ask[1]):   # which of the Duo's two screens a film takes
+        if ask[1] == "any": os.path.exists(d + "/display") and os.remove(d + "/display")
+        else: open(d + "/display", "w").write(ask[1])
+        ok = True
+    elif ask == ["end", "app"]:
+        ok = subprocess.run(["xcrun", "simctl", "terminate", udid, BUNDLE], capture_output=True, timeout=30).returncode == 0
     elif ask[:1] == ["cut"]:
         ok = stop()
     with open(d + "/host.tmp", "w") as f: f.write("ok" + more if ok else "refused")

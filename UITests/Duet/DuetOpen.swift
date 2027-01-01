@@ -1,0 +1,135 @@
+import XCTest
+
+/// duet/app23, brief 23, part 1: the app's opening as a reader meets it. The app is ended, its icon on the Home Screen is tapped, and the simulator's
+/// own film runs from before the tap until Home stands. In the middle of it a finger, a turn or the Home button, when a step asks for one.
+/// A start by the icon gets its switches from .github/duet/start.m, so it asks this machine's copy of the site.
+final class DuetOpen {
+    private let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    var app: XCUIApplication!, duoOpen = false
+    private let say: (String) -> Void, shot: (String) -> Void, host: (String) -> String, film: (String) -> String, start: ([String]) -> Void
+    init(say: @escaping (String) -> Void, shot: @escaping (String) -> Void, host: @escaping (String) -> String, film: @escaping (String) -> String, start: @escaping ([String]) -> Void) {
+        self.say = say; self.shot = shot; self.host = host; self.film = film; self.start = start
+    }
+    private func nap(_ t: Double) { if t > 0 { Thread.sleep(forTimeInterval: t) } }
+    private func num(_ s: [String: Any], _ k: String, _ d: Double) -> Double { (s[k] as? NSNumber)?.doubleValue ?? d }
+    private var clock: Double { CACurrentMediaTime() }
+    private var ours: XCUIApplication { XCUIApplication(bundleIdentifier: "org.artificial-minds.app") }
+    private func at(_ x: Double, _ y: Double) -> XCUICoordinate { board.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
+    private var byTool = false
+    private var words = "plain"
+
+    private func homeScreen() { XCUIDevice.shared.press(.home); nap(0.9); if ours.state == .runningForeground { board.activate(); nap(1.2) } }
+    private func there() -> XCUIElement? {
+        let i = board.icons["Artificial Minds"].firstMatch
+        return i.exists && i.isHittable && i.frame.minX >= 0 && i.frame.maxX <= board.frame.width + 1 ? i : nil
+    }
+    private func icon() -> XCUIElement? {
+        if let i = there() { return i }
+        homeScreen(); if let i = there() { return i }
+        homeScreen()
+        for _ in 0..<5 { if let i = there() { return i }; at(0.9, 0.7).press(forDuration: 0.05, thenDragTo: at(0.1, 0.7)); nap(1.5) }
+        return nil
+    }
+    private func end() { if ours.state != .notRunning { ours.terminate(); nap(0.5) } }
+    /// What stands on the screen of the app, in a few words.
+    private func state() -> String {
+        let a = ours; guard a.state == .runningForeground else { return "NOT IN FRONT \(a.state.rawValue)" }
+        let bar = a.buttons["bar-title"].firstMatch, home = bar.exists
+        var t = home ? "Home's bar [\(Int(bar.frame.minX)),\(Int(bar.frame.minY)) \(Int(bar.frame.width))x\(Int(bar.frame.height))]\(bar.isHittable ? "" : " NOT HITTABLE")" : "NO BAR"
+        if a.buttons["open-card-read"].firstMatch.exists { t += ", a card open" }
+        if a.buttons["reader-home"].firstMatch.exists { t += ", an article" }
+        return t
+    }
+
+    /// Ends the app, films, taps the icon. Returns the moment of the tap.
+    private func begin(_ name: String) -> Double? {
+        end(); guard let i = icon() else { shot(name + "-noicon"); return nil }
+        nap(0.5); let got = film(name); nap(0.5)
+        if !got.hasPrefix("ok") { say("      \(name): NO FILM \(got)") }
+        let t = clock
+        if byTool { _ = host("startnow \(words)") } else { i.tap() }
+        return t
+    }
+    private func wait(_ t0: Double, _ t: Double) { nap(t - (clock - t0)) }
+
+    func perform(_ verb: String, _ s: [String: Any], _ name: String) -> String {
+        let n = Int(num(s, "n", 5)), secs = num(s, "secs", 6.5)
+        switch verb {
+        case "o-ready":   // the switches for a start by the icon; whether they arrive; where the icon is
+            words = s["tool"] as? String ?? "plain"
+            let sw = host("switches " + (s["switches"] as? String ?? "plain")), inj = host("inject on")
+            byTool = !inj.hasPrefix("ok"); end()
+            let i = icon(); shot(name); var t = "switches \(sw), injection \(inj), displays \(host("displays")), icon \(i.map { "\($0.frame)" } ?? "ON NO PAGE")"
+            if !byTool, let i {
+                let was = host("started"); i.tap(); nap(5); let now = host("started")
+                if now == was || !now.contains("switches in") || ours.state != .runningForeground { byTool = true; t += ", THE ICON DID NOT DO IT (\(now), state \(ours.state.rawValue))" } else { t += ", the icon starts it: \(now)" }
+                end()
+            }
+            return t + (byTool ? ", from now on by the system's own tool" : "")
+        case "o-switches": words = s["tool"] as? String ?? "plain"; return host("switches " + (s["to"] as? String ?? "plain"))
+        case "o-tool": byTool = (s["on"] as? Bool) ?? true; return "by the \(byTool ? "tool" : "icon")"
+        case "o-go":      // n cold starts, with nothing done in them
+            var bad = 0
+            for k in 1...n {
+                let id = "op-\(name)-\(k < 10 ? "0" : "")\(k)"
+                guard let t = begin(id) else { return "NO ICON after \(k - 1)" }
+                let back = clock - t; wait(t, secs); _ = host("cut"); let st = state(); if !st.hasPrefix("Home's bar") || st.contains(",") && st.contains("open") { bad += 1 }
+                if k <= 2 || !st.hasPrefix("Home's bar") { shot("\(name)-\(k)-end") }
+                say("      start \(k): the tap took \(String(format: "%.2f", back)) s, at the end \(st)")
+            }
+            return "\(n) starts, \(bad) not on Home; \(host("started"))"
+        case "o-mid":     // a finger, a turn or a way out in the middle, each at its own second after the tap on the icon
+            let times = (s["times"] as? [NSNumber] ?? [1.0, 2.0, 3.0]).map(\.doubleValue), how = s["how"] as? String ?? "tap", away = num(s, "away", 1.5)
+            for (k, d) in times.enumerated() {
+                let id = "op-\(name)-\(k + 1 < 10 ? "0" : "")\(k + 1)"
+                guard let t = begin(id) else { return "NO ICON after \(k)" }
+                wait(t, d); let a = clock - t; var note = ""
+                switch how {
+                case "tap": at(num(s, "x", 0.5), num(s, "y", 0.47)).tap()
+                case "swipe": at(0.5, 0.7).press(forDuration: 0.01, thenDragTo: at(0.5, 0.3), withVelocity: 1800, thenHoldForDuration: 0)
+                case "turn": XCUIDevice.shared.orientation = k % 2 == 0 ? .landscapeLeft : .landscapeRight
+                case "turnback": XCUIDevice.shared.orientation = .landscapeLeft; nap(0.7); XCUIDevice.shared.orientation = .portrait
+                case "fold": (NSClassFromString("AMDuetPose") as? NSObject.Type)?.perform(NSSelectorFromString("pose:"), with: NSNumber(value: num(s, "to", 180)))
+                case "leave":
+                    XCUIDevice.shared.press(.home); nap(away); if ours.state == .runningForeground { note = "STILL IN FRONT after the button, "; board.activate(); nap(1) }
+                    if byTool { _ = host("resume") } else if let i = there() { i.tap() } else { _ = host("resume"); note += "back by the tool, " }
+                default: break
+                }
+                let b = clock - t; wait(t, max(secs, b + 2.5)); _ = host("cut")
+                var st = state(); shot("\(name)-\(k + 1)-end")
+                if how == "turn" { XCUIDevice.shared.orientation = .portrait; nap(1.6); st += "; upright again: " + state(); shot("\(name)-\(k + 1)-up") }
+                if (s["use"] as? Bool) ?? true, how != "tap" {   // is Home of use: a card opens under the finger
+                    let c = ours.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND NOT identifier BEGINSWITH 'band-title'")).allElementsBoundByIndex.filter { $0.isHittable && $0.frame.minY > 120 }.prefix(3)
+                    if let e = c.dropFirst().first ?? c.first { e.tap(); nap(1.3); st += "; then a tap on \(e.identifier): \(state())" } else { st += "; no card to tap" }
+                }
+                say("      \(how) \(k + 1) at \(d) s (\(String(format: "%.2f to %.2f", a, b))): \(note)\(st)")
+            }
+            return "\(times.count) times; \(host("started"))"
+        case "o-tree":    // what VoiceOver could find while the opening plays
+            guard let t = begin("op-\(name)") else { return "NO ICON" }
+            var out: [String] = []
+            for d in (s["times"] as? [NSNumber] ?? [1.5, 3.0, 6.0]).map(\.doubleValue) {
+                wait(t, d); let a = clock - t; var k: [String] = []
+                if let snap = try? ours.snapshot() { func go(_ e: XCUIElementSnapshot) { if !e.label.isEmpty || !e.identifier.isEmpty { k.append("\(e.elementType.rawValue) \(e.identifier) '\(e.label.prefix(40))'") }; e.children.forEach(go) }; go(snap) }
+                out.append(String(format: "%.1f to %.1f s: %d things: ", a, clock - t, k.count) + k.prefix(14).joined(separator: "; "))
+            }
+            _ = host("cut"); for o in out { say("      " + o) }
+            return "looked"
+        case "o-link":    // the app is ended and started for an address
+            for (k, u) in (s["urls"] as? [String] ?? []).enumerated() {
+                guard let url = URL(string: u), u.hasPrefix("https://artificial-minds.org/"), !u.contains("about") else { return "REFUSED" }
+                let id = "op-\(name)-0\(k + 1)"; end(); homeScreen(); nap(0.4); _ = film(id); nap(0.4); let t = clock
+                let a = ours; a.launchArguments = app.launchArguments; a.open(url); let b = clock - t; wait(t, secs); _ = host("cut"); shot("\(name)-\(k + 1)-end")
+                say("      link \(k + 1), came back after \(String(format: "%.2f", b)) s: \(state())")
+            }
+            return "done"
+        case "o-two":     // the Home button twice: the App Switcher of a phone with a button; then the card is thrown up
+            let t = clock, said = (NSClassFromString("AMDuetButton") as? NSObject.Type)?.perform(NSSelectorFromString("twice"))?.takeUnretainedValue() as? String ?? "no button"
+            let a = clock - t; nap(num(s, "rest", 0.7)); if (s["see"] as? Bool) ?? true { shot(name + "-cards") }
+            at(0.5, 0.5).press(forDuration: 0.01, thenDragTo: at(0.5, 0.02), withVelocity: 3000, thenHoldForDuration: 0); let b = clock - t; nap(1.2)
+            let st = ours.state.rawValue; shot(name + "-gone"); homeScreen()
+            return String(format: "button %@ in %.2f s, card thrown by %.2f s, ", said, a, b) + "the app's state after it \(st)\(st == 1 ? "" : " STILL THERE")"
+        default: return "UNKNOWN VERB"
+        }
+    }
+}

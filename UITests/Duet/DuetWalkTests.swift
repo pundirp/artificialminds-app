@@ -1,6 +1,6 @@
 import XCTest
 
-/// duet/app22: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF-22.md).
+/// duet/app23: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF-23.md).
 ///
 /// One long test. It waits for DUET_DIR/in/<n>.json (a list of steps), performs each step with real taps, swipes and
 /// typing, saves a picture after each to DUET_DIR/out/<n>/, and writes DUET_DIR/out/<n>/DONE. It ends when
@@ -20,6 +20,8 @@ final class DuetWalkTests: XCTestCase {
     }
     private var probed = true
     private lazy var icon = DuetIcon(say: { [unowned self] in say($0) }, shot: { [unowned self] in shot($0) }, close: { [unowned self] in full($0, $1) })
+    private lazy var open = DuetOpen(say: { [unowned self] in say($0) }, shot: { [unowned self] in shot($0) }, host: { [unowned self] in host($0) }, film: { [unowned self] in host("film \((dir as NSString).lastPathComponent) \($0)") }, start: { [unowned self] more in
+        if app.state != .notRunning { app.terminate() }; app = own(); app.launchArguments = ["-uiTestingSiteAt", port] + more; swapped = true; app.launch(); open.app = app })
     private lazy var home = DuetHome(root: root, say: { [unowned self] in say($0) }, shot: { [unowned self] in shot($0) }, host: { [unowned self] in host($0) })
     private var swapped = false   // whether the app was started once in this test
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -105,10 +107,15 @@ final class DuetWalkTests: XCTestCase {
             say(String(format: "%03d", count) + " \(verb) [\(name)] \(ms) ms: \(text)"); return
         }
         if verb == "probe22" { probed = (s["on"] as? Bool) ?? true; say("the probe is \(probed ? "on" : "off") from the next start on"); return }
-        if verb.hasPrefix("i-") {   // the icon, brief 22: the Home Screen, not the app
+        if verb.hasPrefix("o-") {   // the opening, brief 23: starts by the icon on the Home Screen, filmed
+            open.app = app; open.duoOpen = duoOpen; onBoard = true
+            let text = open.perform(verb, s, name)
+            say(String(format: "%03d", count) + " \(verb) [\(name)] \(Int(Date().timeIntervalSince(t0) * 1000)) ms: \(text)"); return
+        }
+        if verb.hasPrefix("i-") {   // the icon, brief 23: the Home Screen, not the app
             onBoard = true; let text = icon.perform(verb, s, name); say(String(format: "%03d", count) + " \(verb) [\(name)]: \(text)"); return
         }
-        if verb.hasPrefix("h-") {   // Home's list, brief 22
+        if verb.hasPrefix("h-") {   // Home's list, brief 23
             home.app = app; home.duoOpen = duoOpen; home.dir = dir; home.start = { [unowned self] more in
                 if app.state != .notRunning { app.terminate() }
                 app = own(); app.launchArguments = ["-uiTestingSiteAt", port] + more; swapped = true; app.launch(); home.app = app }
