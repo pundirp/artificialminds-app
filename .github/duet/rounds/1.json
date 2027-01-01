@@ -1,11 +1,1418 @@
 {
 "se": [
-{"do": "h-flicks", "name": "flicks", "n": 3, "k": 10}
+{
+"do": "launch",
+"name": "a0-open",
+"args": [],
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-7",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-7",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "a0-in-open",
+"id": "tile-7",
+"settle": 2.5,
+"need": true,
+"group": "a0-in",
+"hit": true,
+"shot": false
+},
+{
+"do": "wait",
+"seconds": 8,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "launch",
+"name": "a1-open",
+"args": [],
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-7",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-7",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "a1-in-open",
+"id": "tile-7",
+"settle": 2.5,
+"need": true,
+"group": "a1-in",
+"hit": true,
+"shot": true
+},
+{
+"do": "wait",
+"seconds": 3,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "reach",
+"name": "army-to",
+"has": "Open details for Army of None",
+"web": true,
+"settle": 2,
+"shot": false
+},
+{
+"do": "shot",
+"name": "army-0",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "army-t1l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-1l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "army-t1p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-1p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "army-t2l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-2l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "army-t2p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-2p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "army-t3l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-3l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "army-t3p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-3p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "army-t4l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-4l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "army-t4p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-4p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "army-quick",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "army-quickback",
+"settle": 2.8
+},
+{
+"do": "shot",
+"name": "army-q",
+"settle": 0
+},
+{
+"do": "reach",
+"name": "robots-to",
+"has": "Open details for Rise of the Robots",
+"web": true,
+"settle": 2,
+"shot": false
+},
+{
+"do": "shot",
+"name": "robots-0",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "robots-t1l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-1l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "robots-t1p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-1p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "robots-t2l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-2l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "robots-t2p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-2p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "robots-t3l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-3l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "robots-t3p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-3p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "robots-t4l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-4l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "robots-t4p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-4p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "robots-quick",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "robots-quickback",
+"settle": 2.8
+},
+{
+"do": "shot",
+"name": "robots-q",
+"settle": 0
+},
+{
+"do": "reach",
+"name": "techno-to",
+"has": "Open details for Technofeudalism",
+"web": true,
+"settle": 2,
+"shot": false
+},
+{
+"do": "shot",
+"name": "techno-0",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "techno-t1l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-1l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "techno-t1p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-1p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "techno-t2l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-2l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "techno-t2p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-2p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "techno-t3l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-3l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "techno-t3p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-3p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "techno-t4l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-4l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "techno-t4p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-4p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "techno-quick",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "techno-quickback",
+"settle": 2.8
+},
+{
+"do": "shot",
+"name": "techno-q",
+"settle": 0
+}
 ],
 "duo": [
-{"do": "h-flicks", "name": "likely", "title": "A Likely Story", "n": 3, "k": 10}
+{
+"do": "launch",
+"name": "a0-open",
+"args": [],
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-7",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-7",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "a0-in-open",
+"id": "tile-7",
+"settle": 2.5,
+"need": true,
+"group": "a0-in",
+"hit": true,
+"shot": false
+},
+{
+"do": "wait",
+"seconds": 8,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "launch",
+"name": "a1-open",
+"args": [],
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-7",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-7",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "a1-in-open",
+"id": "tile-7",
+"settle": 2.5,
+"need": true,
+"group": "a1-in",
+"hit": true,
+"shot": true
+},
+{
+"do": "wait",
+"seconds": 3,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "reach",
+"name": "army-to",
+"has": "Open details for Army of None",
+"web": true,
+"settle": 2,
+"shot": false
+},
+{
+"do": "shot",
+"name": "army-0",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "army-t1l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-1l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "army-t1p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-1p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "army-t2l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-2l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "army-t2p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-2p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "army-t3l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-3l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "army-t3p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-3p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "army-t4l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-4l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "army-t4p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-4p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "army-quick",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "army-quickback",
+"settle": 2.8
+},
+{
+"do": "shot",
+"name": "army-q",
+"settle": 0
+},
+{
+"do": "reach",
+"name": "robots-to",
+"has": "Open details for Rise of the Robots",
+"web": true,
+"settle": 2,
+"shot": false
+},
+{
+"do": "shot",
+"name": "robots-0",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "robots-t1l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-1l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "robots-t1p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-1p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "robots-t2l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-2l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "robots-t2p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-2p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "robots-t3l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-3l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "robots-t3p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-3p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "robots-t4l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-4l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "robots-t4p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-4p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "robots-quick",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "robots-quickback",
+"settle": 2.8
+},
+{
+"do": "shot",
+"name": "robots-q",
+"settle": 0
+},
+{
+"do": "reach",
+"name": "techno-to",
+"has": "Open details for Technofeudalism",
+"web": true,
+"settle": 2,
+"shot": false
+},
+{
+"do": "shot",
+"name": "techno-0",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "techno-t1l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-1l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "techno-t1p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-1p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "techno-t2l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-2l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "techno-t2p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-2p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "techno-t3l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-3l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "techno-t3p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-3p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "techno-t4l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-4l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "techno-t4p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-4p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "techno-quick",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "techno-quickback",
+"settle": 2.8
+},
+{
+"do": "shot",
+"name": "techno-q",
+"settle": 0
+}
 ],
-"max": [
-{"do": "h-flicks", "name": "flicks", "n": 3, "k": 10}
+"mini": [
+{
+"do": "launch",
+"name": "a0-open",
+"args": [],
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-7",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-7",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "a0-in-open",
+"id": "tile-7",
+"settle": 2.5,
+"need": true,
+"group": "a0-in",
+"hit": true,
+"shot": false
+},
+{
+"do": "wait",
+"seconds": 8,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "launch",
+"name": "a1-open",
+"args": [],
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-7",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-7",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "a1-in-open",
+"id": "tile-7",
+"settle": 2.5,
+"need": true,
+"group": "a1-in",
+"hit": true,
+"shot": true
+},
+{
+"do": "wait",
+"seconds": 3,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "reach",
+"name": "army-to",
+"has": "Open details for Army of None",
+"web": true,
+"settle": 2,
+"shot": false
+},
+{
+"do": "shot",
+"name": "army-0",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "army-t1l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-1l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "army-t1p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-1p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "army-t2l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-2l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "army-t2p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-2p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "army-t3l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-3l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "army-t3p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-3p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "army-t4l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-4l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "army-t4p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "army-4p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "army-quick",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "army-quickback",
+"settle": 2.8
+},
+{
+"do": "shot",
+"name": "army-q",
+"settle": 0
+},
+{
+"do": "reach",
+"name": "robots-to",
+"has": "Open details for Rise of the Robots",
+"web": true,
+"settle": 2,
+"shot": false
+},
+{
+"do": "shot",
+"name": "robots-0",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "robots-t1l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-1l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "robots-t1p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-1p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "robots-t2l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-2l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "robots-t2p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-2p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "robots-t3l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-3l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "robots-t3p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-3p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "robots-t4l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-4l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "robots-t4p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "robots-4p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "robots-quick",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "robots-quickback",
+"settle": 2.8
+},
+{
+"do": "shot",
+"name": "robots-q",
+"settle": 0
+},
+{
+"do": "reach",
+"name": "techno-to",
+"has": "Open details for Technofeudalism",
+"web": true,
+"settle": 2,
+"shot": false
+},
+{
+"do": "shot",
+"name": "techno-0",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "techno-t1l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-1l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "techno-t1p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-1p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "techno-t2l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-2l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "techno-t2p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-2p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "techno-t3l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-3l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "techno-t3p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-3p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "techno-t4l",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-4l",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "techno-t4p",
+"settle": 2.6
+},
+{
+"do": "shot",
+"name": "techno-4p",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "techno-quick",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "techno-quickback",
+"settle": 2.8
+},
+{
+"do": "shot",
+"name": "techno-q",
+"settle": 0
+}
 ]
 }
