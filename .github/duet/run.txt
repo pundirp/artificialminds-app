@@ -1,8 +1,8 @@
-Brief 23: the Duo in quick pictures, the glide on iPhone SE, turns and taps on white, the widget
+Brief 23, parts 2, 3, 5 and 6: the Duo's turns, the App Switcher, no network, the icon
 app: 984a6a0
 devices: se max duo mini
 commit: 984a6a0454de3d2f1eed98864e3f64074ea05453
 site: 4eb11f324f234fb903644d9e7c7226aa665d9ca1
 wait: 120
 where: mac
-try: 191309
+try: 192752

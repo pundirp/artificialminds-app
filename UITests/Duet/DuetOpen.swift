@@ -182,6 +182,8 @@ final class DuetOpen {
             if how == "home" { XCUIDevice.shared.press(.home); a = clock - t; nap(num(s, "rest", 0.4)) }
             let was = ours.state.rawValue, e = host("end app"), b = clock - t; nap(0.8)
             return String(format: "\(how), the button took %.2f s, ended by %.2f s, ", a, b) + "state before \(was), \(e), after \(ours.state.rawValue)"
+        case "o-front":   // brings the app that runs to the front again, as it is
+            ours.activate(); nap(num(s, "settle", 1.5)); return "in front: state \(ours.state.rawValue), \(state())"
         case "o-two":     // the Home button twice: the App Switcher of a phone with a button; then the card is thrown up
             let t = clock, said = (NSClassFromString("AMDuetButton") as? NSObject.Type)?.perform(NSSelectorFromString("twice"))?.takeUnretainedValue() as? String ?? "no button"
             let a = clock - t; nap(num(s, "rest", 0.7)); if (s["see"] as? Bool) ?? true { shot(name + "-cards") }
