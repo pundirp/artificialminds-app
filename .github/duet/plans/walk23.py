@@ -86,6 +86,14 @@ P["mixb"]=[{"duo":[w.FRESH]+home2(),"mini":pad_(glide(False,x1=.76,y1=.33)),"max
  {"duo":[w.FRESH]+home2(True)+[DUO(0)],"mini":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+icons(),"max":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+icons(),"se":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+icons()},
  {"duo":[],"mini":[READY()]+pad_(plane()),"max":[READY()]+plane(),"se":home2()}]
 P["pagesm"]=[{"se":A_+ESSAYS(("2a","2b","3","4","5","6a")),"mini":pad_(A_+ESSAYS(("6b","7","8","9","10"))),"max":A_+FIVE("x"),"duo":A_+ESSAYS(("7","8","9","10"))},{"se":FIVE("x"),"mini":pad_(FIVE("x")),"max":ESSAYS(("2a","6a","9")),"duo":FIVE("x")}]
+# ---- part 7, two screens for the store pictures ----
+PNG=lambda n: [w.WAIT(1.2),HOST("png",n),w.S(n)]
+L=lambda n,c,to: conv([y.LQ("st-"+n,c,to)])
+def store(): return [w.FRESH,HOST("bar","store")]+A_+z.XP(5,"st")+[w.WAIT(4)]+PNG("rest")+L("b6","black",6)+PNG("b6")+L("r4","red",4)+PNG("b6r4")+L("r3","red",3)+PNG("b6r3")+L("b5","black",5)+L("b6b","black",6)+PNG("b6r3black")+L("r4b","red",4)+L("b5b","black",5)+L("b6c","black",6)+PNG("b6r4black")+[w.ROOT]
+FILMS=lambda a=20,b=20: HM()+[HOST("display","1"),GO("filma",a),DUO(180),HOST("display","3"),GO("filmb",b),DUO(0),HOST("display","any")]
+P["store"]=[{"pro":store()+FIVE("x")+ESSAYS(("2a","2b","3")),"ipad":store()+pad_(FIVE("x")+ESSAYS(("2a","2b"))),"duo":FILMS(20,12),"se":A_+ESSAYS(("2a","2b","3","4","5","6a"))},
+ {"pro":ESSAYS(("6b","7","8","9","10")),"ipad":pad_(ESSAYS(("3","4","5","6a"))),"duo":A_+FIVE("x"),"se":ESSAYS(("6b","7","8","9","10"))},
+ {"pro":ESSAYS(("4","5","6a")),"ipad":pad_(ESSAYS(("6b","7","8","9","10"))),"duo":ESSAYS(("2a","9","10")),"se":FIVE("x")}]
 def write(rounds,out):
     os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

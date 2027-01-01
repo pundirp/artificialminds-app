@@ -227,6 +227,13 @@ while not os.path.exists(d + "/host.stop"):
         if ask[1] == "any": os.path.exists(d + "/display") and os.remove(d + "/display")
         else: open(d + "/display", "w").write(ask[1])
         ok = True
+    elif ask == ["bar", "store"]:   # the status bar as the store shows it: 9:41, a full battery with no charging sign, full signal
+        ok = subprocess.run(["xcrun", "simctl", "status_bar", udid, "override", "--time", "9:41", "--batteryState", "discharging", "--batteryLevel", "100", "--dataNetwork", "wifi", "--wifiMode", "active", "--wifiBars", "3", "--cellularMode", "active", "--cellularBars", "4"], capture_output=True, timeout=40).returncode == 0
+    elif len(ask) == 2 and ask[0] == "png" and re.fullmatch(r"[a-z0-9-]+", ask[1]):   # the whole screen at its full size, with no mask for the corners
+        import glob
+        to = sorted(glob.glob(d + "/out/*"), key=lambda v: int(os.path.basename(v)))[-1] + "/" + ask[1] + ".png"
+        r = subprocess.run(["xcrun", "simctl", "io", udid, "screenshot", "--type=png", "--mask=ignored", to], capture_output=True, text=True, timeout=40); ok = r.returncode == 0
+        if ok: more = " " + " ".join(subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", "-g", "hasAlpha", to], capture_output=True, text=True).stdout.split()[-6:])
     elif ask == ["end", "app"]:
         ok = subprocess.run(["xcrun", "simctl", "terminate", udid, BUNDLE], capture_output=True, timeout=30).returncode == 0
     elif ask[:1] == ["cut"]:

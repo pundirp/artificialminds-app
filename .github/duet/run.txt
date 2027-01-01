@@ -1,8 +1,8 @@
-Brief 23, parts 2, 3, 5 and 6: the Duo's turns, the App Switcher, no network, the icon
+Brief 23, parts 4 and 7: each essay, the five experiments, two screens for the store, the Duo on film
 app: 984a6a0
-devices: se max duo mini
+devices: pro ipad duo se
 commit: 984a6a0454de3d2f1eed98864e3f64074ea05453
 site: 4eb11f324f234fb903644d9e7c7226aa665d9ca1
 wait: 120
 where: mac
-try: 192752
+try: 195231
