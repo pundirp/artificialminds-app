@@ -8,7 +8,7 @@
 //     iPad, when the update has reworded the very words the reader was at: less than two screens away, and less than one
 //     for the places in OLD, whose words stand elsewhere on the page too.
 //   A page that is busy for longer than a reader's scroll counts as theirs, and then stands still (STILL): the place comes all the
-//     same. A scroll is told once. A place the app put back does not come back as the reader's own at their first touch, and after a
+//     same. A scroll is told once, and one that goes on is told on the way too. A place the app put back does not come back as the reader's own at their first touch, and after a
 //     tap alone the page's own movement is not theirs.
 //   A page whose drawings move as they come into sight (PINS) is read once with motion on, as most readers have it. Every other look at a page is
 //     with Reduce Motion, where that script does nothing. When all has moved, no paragraph, card or picture stands elsewhere than without motion, and a place comes back to it.
@@ -162,6 +162,19 @@ export async function still(o, p) {
   for (let k = 0; k < 2; k++) if (!await told('busy', 1500)) wrong.push('the place is lost when the page is busy after a scroll and then stands still');
   if (!await told('wheel', 1500)) wrong.push('the place is lost when the page is busy after a wheel and then stands still');
   const once = await told('scroll', 1500), tap = await told('tap', 1500), back = await told('put back', 1500);
+  const way = await o.page.evaluate(async () => {
+    const rest = (ms) => new Promise((f) => setTimeout(f, ms)), places = (moving) => window.__am.filter((x) => x.type === 'place' && !!x.moving === moving).length;
+    await rest(3000);
+    window.__am.length = 0;
+    ['touchstart', 'touchmove'].forEach((t) => dispatchEvent(new Event(t)));
+    const down = scrollY < 9000 ? 40 : -40;
+    for (let k = 0; k < 40; k++) { scrollBy({ top: down, behavior: 'instant' }); await rest(40); }
+    const moving = places(true);
+    await rest(600);
+    return [moving, places(false)];
+  });
+  if (way[0] < 2) wrong.push(`a page that moves for a second and a half tells its place ${way[0]} times on the way`);
+  if (way[1] !== 1) wrong.push(`and ${way[1]} times once it stands`);
   if (once !== 1) wrong.push(`one scroll is told ${once} times`);
   if (tap) wrong.push('after a tap alone the page has moved by itself, and the place is sent as the reader\'s own');
   if (back) wrong.push('a touch sends the place that the app had put back, as if the reader had scrolled there');
@@ -170,7 +183,7 @@ export async function still(o, p) {
 
 // The page of PINS with motion on: what stays over a card, what moved a box or a word, and a place that does not come back.
 export async function pins(browser, s, target, place) {
-  const wrong = [], watch = `window.__over = 0; new MutationObserver((r) => r.forEach((x) => x.addedNodes.forEach((n) => { if (n.matches && n.matches('${PINS.over}')) window.__over++; }))).observe(document, { childList: true, subtree: true });`;
+  const wrong = [], watch = `window.__over = 0; window.__acts = new Map(); const animate = Element.prototype.animate; Element.prototype.animate = function () { const c = this.closest('${PINS.card}'); if (c) window.__acts.set(c, (window.__acts.get(c) || 0) + 1); return animate.apply(this, arguments); }; new MutationObserver((r) => r.forEach((x) => x.addedNodes.forEach((n) => { if (n.matches && n.matches('${PINS.over}')) window.__over++; }))).observe(document, { childList: true, subtree: true });`;
   const watched = { newContext: async (o) => { const c = await browser.newContext(o); await c.addInitScript({ content: watch }); return c; } };
   const all = await Promise.all(['reduce', 'no-preference'].map((motion) => open(watched, s, { ...target, kind: 'page' }, window_, 1, motion)));
   const [calm, moves] = await Promise.all(all.map(async (o) => ({
@@ -181,12 +194,17 @@ export async function pins(browser, s, target, place) {
         for (let t = 0; t < 60 && (c.querySelector(over) || c.matches(waits)); t++) await new Promise((f) => setTimeout(f, 50));
         if (c.querySelector(over) || c.matches(waits)) left.push(i + 1);
       }
-      return { left, cards: cards.length, over: window.__over, grew: document.documentElement.scrollHeight - tall };
+      const acts = () => cards.map((c) => window.__acts.get(c) || 0), once = acts();
+      for (const c of [...cards].reverse()) { scrollTo({ top: scrollY + c.getBoundingClientRect().top - innerHeight / 3, behavior: 'instant' }); await new Promise((f) => setTimeout(f, 100)); }
+      return { left, cards: cards.length, over: window.__over, grew: document.documentElement.scrollHeight - tall, once, twice: acts() };
     }, PINS),
     boxes: await o.page.evaluate(() => [...document.querySelectorAll('h1, h2, h3, p, li, figure, img, div')].map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width, r.height].map(Math.round).join(' '); })),
     back: await comeBack(o, place, true), notes: o.notes,
   })));
   if (moves.left.over !== moves.left.cards || !moves.left.cards) wrong.push(`${moves.left.over} of ${moves.left.cards} cards got a pin`);
+  const none = moves.left.once.map((n, i) => (n ? 0 : i + 1)).filter(Boolean), again = moves.left.once.map((n, i) => (moves.left.twice[i] > n ? i + 1 : 0)).filter(Boolean);
+  if (none.length) wrong.push(`the pin of card ${none.join(', ')} came and went without moving`);
+  if (again.length) wrong.push(`the pin of card ${again.join(', ')} moves again when the reader comes back`);
   if (calm.left.over) wrong.push(`with Reduce Motion ${calm.left.over} cards got a pin`);
   if (moves.left.left.length) wrong.push(`the pin still lies over card ${moves.left.left.join(', ')} after 3 seconds in sight`);
   if (moves.left.grew) wrong.push(`the page got ${moves.left.grew} points longer as the pins moved`);

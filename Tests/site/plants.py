@@ -100,8 +100,8 @@ def _(s): s.sub(COL,'if(scrubbing) e.preventDefault();','')
 @p('Dec31: The picture share card loses its source','site-gallery-finger',COL)
 def _(s): s.sub(COL,'<span>Still Point Gallery<i>,</i></span> <span>artificial-minds.org</span>','<span>Artist</span>')
 
-@p('Dec31: The pin waits for half the card','site-moving-drawings',FINCH)
-def _(s): s.sub(FINCH,'if(place(r))start(c);else rest(c,part(r));','if(r.top+r.height*.5<=innerHeight)start(c);else rest(c,part(r));')
+@p('Dec31: The pin waits for a third of the card','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,'if(place(r))start(c);else rest(c,part(r));','if(r.top+r.height*.33<=innerHeight)start(c);else rest(c,part(r));')
 
 @p('Dec31: Text pulls the pin out of shape','site-moving-drawings',FINCH)
 def _(s): s.sub(FINCH,'border-width:calc(var(--w)*.11) 0 calc(var(--w)*.083333);','border-width:4rem 0 3rem;')

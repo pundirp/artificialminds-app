@@ -457,11 +457,26 @@ async function pins(t) {
   const ends = await t.p.evaluate(() => [window.siteTestPins.pin, window.siteTestPins.pencil]); await t.expect(ends[0] < ends[1], ends.every(Number.isFinite) ? `the pencil on Ellen's card starts ${Math.round(ends[0] - ends[1])} thousandths of a second before the pin is done` : "on Ellen's card the pin or the pencil never moves", { key: 'ORDER' });
   await t.p.setViewportSize({ width: 375, height: 667 });
   await t.p.evaluate(() => { const root = document.documentElement; root.style.fontSize = 2 * parseFloat(getComputedStyle(root).fontSize) + 'px'; });
-  const shape = await t.p.evaluate(q => [...document.querySelectorAll(q)].every(c => {
-    const r = c.getBoundingClientRect(), paper = getComputedStyle(c, '::before');
-    return r.width > 0 && Math.abs(parseFloat(paper.borderTopWidth) - .11 * r.width) < 2 && paper.borderImageSource !== 'none';
-  }), CARDS);
-  await t.expect(shape, 'The printed pin stretches with the text instead of keeping its proportions');
+  // Measure the printed ink itself. Do not infer its shape from a computed
+  // border width during a change of viewport and root type.
+  await t.pause(350);
+  await t.p.locator(CARDS).nth(5).evaluate(e => {
+    scrollTo({ top: scrollY + e.getBoundingClientRect().top - 90, behavior: 'instant' });
+  });
+  await t.pause(1800);
+  const hide = await t.p.addStyleTag({ content: '.placard { color: transparent !important }' });
+  const foot = await t.p.evaluate(async png => {
+    const i = new Image(); i.src = 'data:image/png;base64,' + png; await i.decode();
+    const c = document.createElement('canvas'); c.width = i.width; c.height = i.height;
+    const g = c.getContext('2d'); g.drawImage(i, 0, 0);
+    const w = Math.floor(i.width * .24), h = Math.min(i.height, Math.floor(i.width * .5));
+    const data = g.getImageData(Math.floor(i.width * .36), 0, w, h).data;
+    for (let k = w * h - 1; k >= 0; k--)
+      if (data[k*4] + data[k*4+1] + data[k*4+2] < 270) return Math.floor(k / w) / i.width;
+    return -1;
+  }, await shot(5));
+  await hide.evaluate(e => e.remove());
+  await t.expect(foot > 0 && foot < .105, 'Printed pin ends at ' + foot + ' of the width at double text, or the page draws it in another way now');
   // High contrast, and a browser that cannot move things: the script stays out, and the paper has its pin and the wrong time its line.
   const crossed = () => t.p.evaluate(([q, i]) => getComputedStyle(document.querySelectorAll(q)[i].querySelector('s')).textDecorationLine.includes('line-through'), [CARDS, STRUCK]);
   for (const [says, before] of [['in high contrast', null], ['in a browser that cannot move things', '(' + PINS + ')(); delete Element.prototype.animate;']]) {

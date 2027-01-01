@@ -547,6 +547,17 @@ extension FingerCase {
         keepTheWindowWhole("after a turn", file: file, line: line)
     }
 
+    /// Turns the device and looks where a thing stands in the seconds after it, as often as the tool can.
+    func turnAndWatch(_ to: UIDeviceOrientation, _ e: XCUIElement, for seconds: Double) -> [CGRect] {
+        ToolWaits.off()
+        XCUIDevice.shared.orientation = to
+        var stood: [CGRect] = []
+        let end = Date().addingTimeInterval(seconds)
+        while Date() < end { if e.exists { stood.append(e.frame) } }
+        knownWindow = nil
+        return stood
+    }
+
     /// Every test but one needs the app in the whole of an iPad's screen: the pictures are measured by it. The system can bring a small
     /// window back long after the test that made it had filled the screen again: seven tests later, as another test turned the iPad (runs
     /// 52429257681, 52468682670 and 52487873359). Then the screen is filled anew. A window that is small though no test on this

@@ -650,10 +650,10 @@ struct HomeBands: View {
                 .watchesDrags(drag)
                 .knownTo(list)
             }
-            .modifier(NoteHomeTop(cards: cards))
+            .modifier(NoteHomeTop(cards: cards, list: list))
             .onAppear {
                 // Back to the band that was at the top before the layout changed (a turn of the phone, a relaunch).
-                if let top = model.homeTopCard { DispatchQueue.main.async { proxy.scrollTo(top, anchor: .top) } }
+                if let top = model.homeTopCard { DispatchQueue.main.async { if model.homeTopCard == top { proxy.scrollTo(top, anchor: .top) } } }
             }
             .onChange(of: model.backToTop) { _, r in
                 guard r.tab == .home else { return }
@@ -772,14 +772,15 @@ struct HomeSplit: View {
                 .padding(.bottom, 24)
                 .knownTo(list)
             }
-            .modifier(NoteHomeTop(cards: cards))
-            .onAppear { if let top = model.homeTopCard { DispatchQueue.main.async { proxy.scrollTo(top, anchor: .top) } } }
+            .modifier(NoteHomeTop(cards: cards, list: list))
+            .onAppear { if let top = model.homeTopCard { DispatchQueue.main.async { if model.homeTopCard == top { proxy.scrollTo(top, anchor: .top) } } } }
             .onChange(of: model.backToTop) { _, r in
                 // The logo: no card chosen, the introduction beside the list, both at their tops.
-                guard r.tab == .home, r.collapse else { return }
-                withAnimation(reduceMotion ? nil : Theme.change()) { open = nil; closed += 1 }
-                list.go(to: .top, reduceMotion ? .atOnce : .withACard) { model.homeTopCard = nil }
+                // Reselecting Home scrolls the list but leaves the chosen card open.
+                guard r.tab == .home else { return }
+                if r.collapse { withAnimation(reduceMotion ? nil : Theme.change()) { open = nil; closed += 1 } }
                 model.homeTopCard = nil
+                list.go(to: .top, reduceMotion ? .atOnce : r.collapse ? .withACard : .usual) { model.homeTopCard = nil }
             }
             }
             .frame(width: listWidth)
@@ -893,6 +894,7 @@ struct OpenBand: View {
 struct NoteHomeTop: ViewModifier {
     @Environment(AppModel.self) private var model
     var cards: [HomeCard]
+    var list: ListHandle
     /// What is noted is a move that somebody made: a finger, the clock, VoiceOver, a key, a card that a tap opened. What comes into view
     /// because the layout changed is not: a turn of the phone, which gives the list a new height a moment before the other layout
     /// takes over, or that layout putting the place back. Noted, each turn moved Home by one card and the next start opened there
@@ -933,7 +935,7 @@ struct NoteHomeTop: ViewModifier {
     }
 
     private func note() {
-        guard let first = rest.first else { return }
+        guard !list.returningToTop, let first = rest.first else { return }
         let top = first == cards.first?.id ? nil : first
         if model.homeTopCard != top { model.homeTopCard = top }
     }

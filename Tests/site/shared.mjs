@@ -45,7 +45,7 @@ test('site-bar', { pages: THREE, on: [COMPUTER, PHONE, 'firefox 1280'], later: t
     for (let i = 0; i < 8; i++) { await t.p.evaluate(() => scrollBy({ top: 70, behavior: 'instant' })); await t.pause(40); }
     await t.expect(async () => await t.until(() => document.querySelector('.am-band').getBoundingClientRect().bottom <= 2, null, 2500), 'the bar at the top stays over the words while the reader scrolls down');
     await t.expect(() => t.p.evaluate(() => +getComputedStyle(document.querySelector('.am-band')).opacity === 0),
-      'The hidden bar still paints behind the clock');
+      'The hidden bar still paints behind the clock or the page draws it in another way now');
     await t.band();
   }
   if (t.page === 'index.html' && t.engine === 'chromium') { await largeBar(t); await t.open(); }

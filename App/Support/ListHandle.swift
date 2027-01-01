@@ -81,7 +81,7 @@ final class ListHandle {
         if pace == .atOnce, wait == 0 { put(view, to: goal, left: 0, from: 0); return there() }
         let begins = CACurrentMediaTime() + wait
         var from: CGFloat?, late = false
-        way = Ticker { [weak self, weak view] now in
+        way = Ticker(goal) { [weak self, weak view] now in
             guard let self, let view else { return false }
             guard view.window != nil else { late = true; return now < begins + 3 }
             if case .row(let id) = goal, self.rows[id] == nil { return false }       // it is no longer in the list
@@ -98,6 +98,10 @@ final class ListHandle {
     }
 
     private var way: Ticker?
+
+    /// A turn may replace the list before the final frame. Keep the destination as
+    /// the saved place throughout the trip, but let an interrupted drag take over.
+    var returningToTop: Bool { way?.returningToTop == true }
 
     /// So much of the way still to go, and no further than the list is long. Whether it is too short for the goal.
     @discardableResult
@@ -135,7 +139,14 @@ final class ListHandle {
         private var link: CADisplayLink?
         private var step: ((CFTimeInterval) -> Bool)?
 
-        init(_ step: @escaping (CFTimeInterval) -> Bool) {
+        private let goal: Goal
+        var returningToTop: Bool {
+            if case .top = goal { return step != nil }
+            return false
+        }
+
+        init(_ goal: Goal, _ step: @escaping (CFTimeInterval) -> Bool) {
+            self.goal = goal
             self.step = step
             super.init()
             link = CADisplayLink(target: self, selector: #selector(tick))

@@ -31,9 +31,15 @@ plant('uncarved-drawing-on-a-card', 'card-drawings', 'The card of article 2 has 
 plant('place-lost-under-picture-script', 'reader-place', 'The place is lost where a picture stands at the top: the fault of build 17',
       ('Contract/reader.js', 'Math.min(1, (readingLine - r.top) / r.height)', 'Math.min(1, Math.max(0, (readingLine - r.top) / r.height))'),
       says='FAIL')
+plant('place-told-at-rest-alone', 'kept-places', 'A page that goes on moving does not tell its place on the way',
+      ('Contract/reader.js', 'if (now - movingSince < 400 ||', 'if (now ||'),
+      says='tells its place 0 times on the way')
 plant('pin-stays-on-the-card', 'kept-places', "The pin that moves on a witness card is never taken away, and lies over the card's own",
       ('Pages/939ec25399a6ffa0ef99.html', 'pin.remove();if(!stroke)', 'if(!stroke)'),
       says='the pin still lies over card')
+plant('pin-comes-without-moving', 'kept-places', 'The pin of a witness card is taken away and has not moved',
+      ('Pages/939ec25399a6ffa0ef99.html', 'try{fasten(c)}', "try{c.querySelector('.thread-pin').remove()}"),
+      says='came and went without moving')
 plant('path-is-second-guessed', 'kept-places', 'On a page that did not change the kept path is not followed where a picture without words stands: the first cure of 24 December',
       ('Contract/reader.js', 'el = byPath(s.path); }', 'el = byPath(s.path); if (el && !quote(el.textContent)) el = null; }'),
       says='kept-places .* left at')

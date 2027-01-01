@@ -187,8 +187,7 @@ final class GoingBackTests: FingerCase {
         goes(app.readerLogo, "the article, by the same drag once the drawing is at its start")
     }
 
-    /// A tap on the tab that is chosen goes to the top of its list, however far down it was, and a turn afterwards stays there. A tap on the clock,
-    /// the system's own way with no finger on the list, does the same for each list, also after something in it was opened, and at the next start.
+    /// A tap on the tab that is chosen goes to the top of its list, however far down it was, and a turn afterwards stays there.
     func testATapOnTheChosenTabGoesToTheTop() {
         launch()
         goTo("Latest")
@@ -206,8 +205,13 @@ final class GoingBackTests: FingerCase {
         turn(.landscapeLeft)
         until("the Gallery is still at its top after a turn") { isInReach(today) }
         turn(.portrait)
+    }
 
+    /// A tap on the clock, the system's own way with no finger on the list, does the same for each list, also after something in it was opened, and
+    /// at the next start.
+    func testATapOnTheClockGoesToTheTop() {
         launch(.keeping, [Self.namedPictures])
+        let first = app.buttons["latest-" + Essay.law.id].firstMatch, today = app.buttons["gallery-today"].firstMatch
         var tops: [(name: String, top: XCUIElement, y: CGFloat)] = []
         func atItsTop(_ list: (name: String, top: XCUIElement, y: CGFloat), _ when: String, line: UInt = #line) {
             until("\(list.name) is at its top \(when), its first thing at \(list.top.exists ? list.top.frame.minY : -1) and not \(list.y)", line: line) { list.top.exists && abs(list.top.frame.minY - list.y) <= 3 }
