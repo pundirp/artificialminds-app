@@ -1,918 +1,458 @@
 {
-"se": [
+"mini": [
 {
 "do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "hold",
-"name": "l1-law",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Search the site"
-},
-{
-"do": "shot",
-"name": "l1-law-later",
-"settle": 6,
-"shot": true
-},
-{
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "go-canon",
+"name": "u-canonL-o",
 "path": "AI-future-canon/ai-future-canon.html",
 "has": "Artificial Minds, home",
-"settle": 1.6
+"settle": 2.5
 },
 {
-"do": "hold",
-"name": "l1-canon",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Search the site"
+"do": "goto",
+"name": "u-canonL35-goto",
+"part": 0.35,
+"settle": 1.5
 },
 {
-"do": "shot",
-"name": "l1-canon-later",
-"settle": 6,
+"do": "middle",
+"name": "u-canonL35-0",
+"settle": 0,
 "shot": true
 },
 {
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
 },
 {
-"do": "live",
-"name": "go-story",
-"path": "did-ai-write-this/a-likely-story.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "hold",
-"name": "l1-story",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Search the site"
-},
-{
-"do": "shot",
-"name": "l1-story-later",
-"settle": 6,
+"do": "middle",
+"name": "u-canonL35-1l",
+"settle": 0,
 "shot": true
 },
 {
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
 },
 {
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "hold",
-"name": "l2-law",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Search the site"
-},
-{
-"do": "shot",
-"name": "l2-law-later",
-"settle": 6,
+"do": "middle",
+"name": "u-canonL35-1p",
+"settle": 0,
 "shot": true
 },
 {
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
 },
 {
-"do": "live",
-"name": "go-canon",
+"do": "middle",
+"name": "u-canonL35-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canonL35-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canonL35-3l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canonL35-3p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canonL35-4l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canonL35-4p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-canonL35-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-canonL35-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canonL35-rp",
+"settle": 0,
+"shot": true
+},
+{
+"do": "goto",
+"name": "u-canonL88-goto",
+"part": 0.88,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-canonL88-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canonL88-1l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canonL88-1p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canonL88-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canonL88-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canonL88-3l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canonL88-3p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canonL88-4l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canonL88-4p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-canonL88-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-canonL88-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canonL88-rp",
+"settle": 0,
+"shot": true
+},
+{
+"do": "open",
+"name": "u-canon-o",
 "path": "AI-future-canon/ai-future-canon.html",
 "has": "Artificial Minds, home",
-"settle": 1.6
+"settle": 2.5
 },
 {
-"do": "hold",
-"name": "l2-canon",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Search the site"
+"do": "goto",
+"name": "u-canon60-goto",
+"part": 0.6,
+"settle": 1.5
 },
 {
-"do": "shot",
-"name": "l2-canon-later",
-"settle": 6,
-"shot": true
-},
-{
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "go-story",
-"path": "did-ai-write-this/a-likely-story.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "hold",
-"name": "l2-story",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Search the site"
-},
-{
-"do": "shot",
-"name": "l2-story-later",
-"settle": 6,
-"shot": true
-},
-{
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "y-m20-p",
-"path": "did-ai-write-this/a-likely-story.html#humanizers",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "drag",
-"name": "y-m20-pull1",
-"x1": 0.5,
-"y1": 0.8,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "drag",
-"name": "y-m20-pull2",
-"x1": 0.5,
-"y1": 0.8,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "spot",
-"name": "spot-l",
-"as": "l",
-"type": "button",
-"bring": false,
+"do": "middle",
+"name": "u-canon60-0",
 "settle": 0,
-"has": "Humanize the mixed"
-},
-{
-"do": "shot",
-"name": "y-m20-before",
-"settle": 0.3,
 "shot": true
 },
 {
-"do": "seq",
-"name": "y-m20",
-"taps": [
-{
-"spot": "l",
-"at": 0
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
 },
 {
-"spot": "l",
-"at": 0.2
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "y-m35-p",
-"path": "did-ai-write-this/a-likely-story.html#humanizers",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "drag",
-"name": "y-m35-pull1",
-"x1": 0.5,
-"y1": 0.8,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "drag",
-"name": "y-m35-pull2",
-"x1": 0.5,
-"y1": 0.8,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "spot",
-"name": "spot-l",
-"as": "l",
-"type": "button",
-"bring": false,
+"do": "middle",
+"name": "u-canon60-1l",
 "settle": 0,
-"has": "Humanize the mixed"
-},
-{
-"do": "shot",
-"name": "y-m35-before",
-"settle": 0.3,
 "shot": true
 },
 {
-"do": "seq",
-"name": "y-m35",
-"taps": [
-{
-"spot": "l",
-"at": 0
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
 },
 {
-"spot": "l",
-"at": 0.35
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "y-m50-p",
-"path": "did-ai-write-this/a-likely-story.html#humanizers",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "drag",
-"name": "y-m50-pull1",
-"x1": 0.5,
-"y1": 0.8,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "drag",
-"name": "y-m50-pull2",
-"x1": 0.5,
-"y1": 0.8,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "spot",
-"name": "spot-l",
-"as": "l",
-"type": "button",
-"bring": false,
+"do": "middle",
+"name": "u-canon60-1p",
 "settle": 0,
-"has": "Humanize the mixed"
-},
-{
-"do": "shot",
-"name": "y-m50-before",
-"settle": 0.3,
 "shot": true
 },
 {
-"do": "seq",
-"name": "y-m50",
-"taps": [
-{
-"spot": "l",
-"at": 0
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
 },
 {
-"spot": "l",
-"at": 0.5
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "y-m80-p",
-"path": "did-ai-write-this/a-likely-story.html#humanizers",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "drag",
-"name": "y-m80-pull1",
-"x1": 0.5,
-"y1": 0.8,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "drag",
-"name": "y-m80-pull2",
-"x1": 0.5,
-"y1": 0.8,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "spot",
-"name": "spot-l",
-"as": "l",
-"type": "button",
-"bring": false,
+"do": "middle",
+"name": "u-canon60-2l",
 "settle": 0,
-"has": "Humanize the mixed"
-},
-{
-"do": "shot",
-"name": "y-m80-before",
-"settle": 0.3,
 "shot": true
 },
 {
-"do": "seq",
-"name": "y-m80",
-"taps": [
-{
-"spot": "l",
-"at": 0
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
 },
 {
-"spot": "l",
-"at": 0.8
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-}
-],
-"duo": [
-{
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "hold",
-"name": "l1-law",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Search the site"
-},
-{
-"do": "shot",
-"name": "l1-law-later",
-"settle": 6,
-"shot": true
-},
-{
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "go-canon",
-"path": "AI-future-canon/ai-future-canon.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "hold",
-"name": "l1-canon",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Search the site"
-},
-{
-"do": "shot",
-"name": "l1-canon-later",
-"settle": 6,
-"shot": true
-},
-{
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "go-story",
-"path": "did-ai-write-this/a-likely-story.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "hold",
-"name": "l1-story",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Search the site"
-},
-{
-"do": "shot",
-"name": "l1-story-later",
-"settle": 6,
-"shot": true
-},
-{
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "hold",
-"name": "l2-law",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Search the site"
-},
-{
-"do": "shot",
-"name": "l2-law-later",
-"settle": 6,
-"shot": true
-},
-{
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "go-canon",
-"path": "AI-future-canon/ai-future-canon.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "hold",
-"name": "l2-canon",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Search the site"
-},
-{
-"do": "shot",
-"name": "l2-canon-later",
-"settle": 6,
-"shot": true
-},
-{
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "go-story",
-"path": "did-ai-write-this/a-likely-story.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "hold",
-"name": "l2-story",
-"seconds": 1.1,
-"settle": 0.5,
-"shot": true,
-"has": "Search the site"
-},
-{
-"do": "shot",
-"name": "l2-story-later",
-"settle": 6,
-"shot": true
-},
-{
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "y-m20-p",
-"path": "did-ai-write-this/a-likely-story.html#humanizers",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "drag",
-"name": "y-m20-pull1",
-"x1": 0.5,
-"y1": 0.8,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "drag",
-"name": "y-m20-pull2",
-"x1": 0.5,
-"y1": 0.8,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "spot",
-"name": "spot-l",
-"as": "l",
-"type": "button",
-"bring": false,
+"do": "middle",
+"name": "u-canon60-2p",
 "settle": 0,
-"has": "Humanize the mixed"
-},
-{
-"do": "shot",
-"name": "y-m20-before",
-"settle": 0.3,
 "shot": true
 },
 {
-"do": "seq",
-"name": "y-m20",
-"taps": [
-{
-"spot": "l",
-"at": 0
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
 },
 {
-"spot": "l",
-"at": 0.2
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "y-m35-p",
-"path": "did-ai-write-this/a-likely-story.html#humanizers",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "drag",
-"name": "y-m35-pull1",
-"x1": 0.5,
-"y1": 0.8,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "drag",
-"name": "y-m35-pull2",
-"x1": 0.5,
-"y1": 0.8,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "spot",
-"name": "spot-l",
-"as": "l",
-"type": "button",
-"bring": false,
+"do": "middle",
+"name": "u-canon60-3l",
 "settle": 0,
-"has": "Humanize the mixed"
-},
-{
-"do": "shot",
-"name": "y-m35-before",
-"settle": 0.3,
 "shot": true
 },
 {
-"do": "seq",
-"name": "y-m35",
-"taps": [
-{
-"spot": "l",
-"at": 0
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
 },
 {
-"spot": "l",
-"at": 0.35
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "y-m50-p",
-"path": "did-ai-write-this/a-likely-story.html#humanizers",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "drag",
-"name": "y-m50-pull1",
-"x1": 0.5,
-"y1": 0.8,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "drag",
-"name": "y-m50-pull2",
-"x1": 0.5,
-"y1": 0.8,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "spot",
-"name": "spot-l",
-"as": "l",
-"type": "button",
-"bring": false,
+"do": "middle",
+"name": "u-canon60-3p",
 "settle": 0,
-"has": "Humanize the mixed"
-},
-{
-"do": "shot",
-"name": "y-m50-before",
-"settle": 0.3,
 "shot": true
 },
 {
-"do": "seq",
-"name": "y-m50",
-"taps": [
-{
-"spot": "l",
-"at": 0
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
 },
 {
-"spot": "l",
-"at": 0.5
-}
-],
-"settle": 1.8,
-"apart": true,
-"shot": true
-},
-{
-"do": "live",
-"name": "home",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.8
-},
-{
-"do": "live",
-"name": "y-m80-p",
-"path": "did-ai-write-this/a-likely-story.html#humanizers",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "drag",
-"name": "y-m80-pull1",
-"x1": 0.5,
-"y1": 0.8,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "drag",
-"name": "y-m80-pull2",
-"x1": 0.5,
-"y1": 0.8,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "spot",
-"name": "spot-l",
-"as": "l",
-"type": "button",
-"bring": false,
+"do": "middle",
+"name": "u-canon60-4l",
 "settle": 0,
-"has": "Humanize the mixed"
-},
-{
-"do": "shot",
-"name": "y-m80-before",
-"settle": 0.3,
 "shot": true
 },
 {
-"do": "seq",
-"name": "y-m80",
-"taps": [
-{
-"spot": "l",
-"at": 0
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
 },
 {
-"spot": "l",
-"at": 0.8
-}
-],
-"settle": 1.8,
-"apart": true,
+"do": "middle",
+"name": "u-canon60-4p",
+"settle": 0,
 "shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-canon60-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-canon60-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon60-rp",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spy",
+"name": "u-canon60",
+"settle": 0
 }
 ]
 }
