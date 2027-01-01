@@ -362,16 +362,20 @@ final class DuetHome {
         if !brief { say("      \(say2): \(n) of \(list.count) compared (all by \(String(format: "%.1f", base))), page at \(Int(y1)) of \(d["tall"] ?? 0), rows off by \(rows.map { String(format: "%.1f", $0.2) }.joined(separator: " ")), open \(d["open"] ?? "")\(told.isEmpty ? "" : "; " + told.joined(separator: "; "))"); if !log.isEmpty { say("        the page: " + log.suffix(14).joined(separator: " | ")) } }
         return (rows.first?.2 ?? last, rows)
     }
+    /// A finger by XCTest's own hand: from one height to another, at a speed in points a second, then held.
+    private func pull(_ x: Double, _ a: Double, _ b: Double, _ speed: Double, _ hold: Double) {
+        at(CGPoint(x: x, y: high * a)).press(forDuration: 0.02, thenDragTo: at(CGPoint(x: x, y: high * b)), withVelocity: XCUIGestureVelocity(rawValue: speed), thenHoldForDuration: hold)
+    }
     private func open(_ title: String) -> Bool {   // over Home, as a reader finds an article
         var did: [String] = []; let back = app.buttons["reader-home"].firstMatch, r = app.buttons["open-card-read"].firstMatch
         toTop(); for _ in 0..<16 {
             let e = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND label BEGINSWITH %@", title)).firstMatch, f = e.exists ? e.frame : .zero
             if r.exists { let g = r.frame; did.append("read at \(Int(g.midY))")
-                if g.midY > 70, g.midY < high - 95 { tap(CGPoint(x: g.midX, y: g.midY)) } else if g.midY >= high - 95 { slide(column, high * 0.6, high * 0.35, 0.4, hold: 0.35); nap(0.6); continue } else { r.tap() }
+                if g.midY > 70, g.midY < high - 95 { tap(CGPoint(x: g.midX, y: g.midY)) } else if g.midY >= high - 95 { pull(column, 0.6, 0.35, 500, 0.25); nap(0.6); continue } else { r.tap() }
                 if back.waitForExistence(timeout: 6) { return true }; continue
             }
             if f.height > 20, f.midY > 90, f.midY < high - 100 { did.append("card at \(Int(f.midY))"); tap(CGPoint(x: f.minX + f.width * 0.5, y: f.midY)); nap(1.3); still(0.4); _ = r.waitForExistence(timeout: 2); continue }
-            did.append("on"); slide(column, high * 0.7, high * 0.45, 0.4, hold: 0.35); nap(0.6); still(0.3)
+            did.append("on"); pull(column, 0.7, 0.45, 500, 0.25); nap(0.5); still(0.3)
         }
         say("      the way: \(did.suffix(8).joined(separator: ", "))"); return false
     }
@@ -414,7 +418,7 @@ final class DuetHome {
             nap(2.5); var line = "at the start \(off() ? "OFF" : "right")"
             for q in 0..<k {
                 let hand = q % 4 == 3   // each fourth time the finger stays down at the end, so the page has no run of its own
-                slide(wide * 0.93, high * 0.72, high * (hand ? 0.35 : 0.3), hand ? 0.5 : 0.16, hold: hand ? 0.4 : 0); nap(3.2)
+                pull(wide * 0.93, 0.72, hand ? 0.35 : 0.3, hand ? 600 : 2600, hand ? 0.5 : 0); nap(3.2)
                 let o = off(); if hand { helds += 1; if o { held += 1 } } else { all += 1; if o { bad += 1 } }; line += " | \(hand ? "held" : "flick") \(o ? "OFF" : "right")\(o ? String(format: " %.5f", grade) : "")"
                 if o { asked += 1; nap(4); let o2 = off(); if !o2 { healed += 1 }; line += ", 4 s later \(o2 ? "OFF" : "right")" }
             }

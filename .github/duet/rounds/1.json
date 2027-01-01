@@ -3,9 +3,9 @@
 {"do": "h-flicks", "name": "flicks", "n": 3, "k": 10}
 ],
 "duo": [
-{"do": "h-flicks", "name": "flicks", "n": 3, "k": 10}
+{"do": "h-flicks", "name": "likely", "title": "A Likely Story", "n": 3, "k": 10}
 ],
 "max": [
-{"do": "h-rows", "name": "lik", "title": "A Likely Story", "n": 8}
+{"do": "h-flicks", "name": "flicks", "n": 3, "k": 10}
 ]
 }

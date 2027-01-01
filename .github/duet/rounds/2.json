@@ -1,11 +1,11 @@
 {
 "se": [
-{"do": "h-safari", "name": "livelik", "path": "did-ai-write-this/a-likely-story.html", "near": "summary", "first": "Most-visited", "n": 6}
+{"do": "h-rows", "name": "lik", "title": "A Likely Story", "n": 6}
 ],
 "max": [
-{"do": "h-safari", "name": "livelik", "path": "did-ai-write-this/a-likely-story.html", "near": "summary", "first": "Most-visited", "n": 6}
+{"do": "h-rows", "name": "lik", "title": "A Likely Story", "n": 6}
 ],
 "duo": [
-{"do": "h-flicks", "name": "likely", "title": "A Likely Story", "n": 2, "k": 10}
+{"do": "h-rows", "name": "cam", "title": "Same Camera", "n": 6}
 ]
 }
