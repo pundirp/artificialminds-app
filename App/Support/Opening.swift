@@ -35,7 +35,7 @@ final class Opening {
     @ObservationIgnored private let clock = InkClock()
     /// The name is about to leave the middle, and the white to draw up behind it.
     private(set) var lifts = false
-    var coversHome: Bool { plays && !lifts }
+    var coversHome: Bool { plays && arrival < 1140 }
 
     private init() {
         // Tests of anything else start on Home at rest. `-uiTestingForce OPENING` asks for it, SLOWOPENING makes it ten times as long.
