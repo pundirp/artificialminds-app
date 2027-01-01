@@ -228,6 +228,22 @@ final class HomeTests: FingerCase {
         appears(any("band-1"), "Home, at the next start", within: Self.patienceAtStart)
         settledLook(readable)
         atItsTop("after the clock and at the next start")
+
+        // Turn before the return finishes. Intermediate bands must not become the saved place.
+        for _ in 1...3 {
+            drag(-0.8 * readable.height)
+            settledLook(readable)
+            XCTAssertFalse(isInReach(words), "the introduction has gone above the screen")
+            let home = atRest(tab("Home"))
+            ToolWaits.off()
+            tapWhere(home)
+            usleep(80_000)
+            turn(.landscapeLeft)
+            ToolWaits.on()
+            turn(.portrait)
+            settledLook(readable)
+            atItsTop("after a turn during the trip to the top")
+        }
     }
 
     /// The same on an iPad: the list of cards beside the open one. Only on its side is it longer than the screen on every iPad.
@@ -250,6 +266,12 @@ final class HomeTests: FingerCase {
         appears(any("band-3"), "Home, at the next start", within: Self.patienceAtStart)
         settledLook(readable)
         XCTAssertEqual(topCard(), "band-1", "and at the next start")
+
+        drag(-0.6 * readable.height, x: any("band-3").frame.midX)
+        settledLook(readable)
+        XCTAssertFalse(["band-1", "none"].contains(topCard()), "the split list has moved away from the top")
+        tap(tab("Home"), "the selected Home tab beside the list")
+        until("the selected tab returns the split list to the top") { topCard() == "band-1" }
     }
 
     /// The logo in the reader's bar goes Home in one step from the second article, with every card closed. Home's name then juggles its dots
