@@ -104,7 +104,7 @@ def both(k,film=True):
         a+=conv([dict(x,shot=False,list=False) if i<len(st)-2 else dict(x,list=False) for i,x in enumerate(st[:-1])])
         a+=([w.FILM("op-"+n)] if film else [])+conv([last,m14.EXP(n+"-there","What you found",wait=1)])+([w.CUT] if film else [])+conv([dict(last,name=n+"-two",do="tap"),m14.EXP(n+"-then","What you found",wait=1)])+[w.ROOT]
     return a
-P["both"]=[{"pro":both(8),"ipad":pad_(both(4)),"duo":both(4,False),"se":both(6)}]
+P["both"]=[{"pro":A_+both(8),"max":A_+both(8),"duo":A_+both(4,False),"se":A_+both(6)}]
 def write(rounds,out):
     os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

@@ -1,8 +1,8 @@
-Brief 23, part 4: one press on See both lines with the keyboard up
+Brief 23, part 4: one press on See both lines with the keyboard up, started first
 app: 984a6a0
-devices: pro se duo ipad
+devices: pro max duo se
 commit: 984a6a0454de3d2f1eed98864e3f64074ea05453
 site: 4eb11f324f234fb903644d9e7c7226aa665d9ca1
 wait: 10
 where: mac
-try: 204347
+try: 211305
