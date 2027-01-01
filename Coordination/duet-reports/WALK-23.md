@@ -43,12 +43,10 @@ I walk main at `984a6a04`, the commit that build 69 was made from, in the Simula
 
 | What I did | How often | What I saw |
 |---|---|---|
-| Scrolled Home down, tapped the logo, and turned the device 0.10, 0.25, 0.40 or 0.55 s later, while the list still ran | 10 each on iPad mini, the closed Duo and iPhone 17 Pro Max | At the top after the turn and after the turn back, 30 of 30 |
+| Scrolled Home down, tapped the logo, and turned the device 0.10, 0.25, 0.40 or 0.55 s later, while the list still ran | 10 each on iPad mini, the closed Duo, the open Duo and iPhone 17 Pro Max | At the top after the turn and after the turn back, 40 of 40 |
 | The same, and opened or closed the Duo in place of the turn | 10 | At the top, 10 of 10 |
-| Opened a card low on Home, then turned the device and turned it back | 10 each on iPad mini, the closed Duo and iPhone 17 Pro Max | The card stays open and comes back to the same place, 30 of 30 |
+| Opened a card low on Home, then turned the device and turned it back | 10 each on iPad mini, the closed Duo, the open Duo and iPhone 17 Pro Max | The card stays open and comes back to the same place, 40 of 40. On the open Duo the list beside it comes back 151 points higher, so the red row of the open card stands just below the screen, 10 of 10. It can wait |
 | Opened a card low on Home on the closed Duo, then opened the Duo and closed it | 1 | The card stays open, and its row shows in the list beside it |
-
-The open Duo comes next.
 
 ## Part 3. Your place in a long essay
 
@@ -79,12 +77,13 @@ One small thing beside it: who stands at the very end of an essay comes back 183
 
 The Simulator has no Airplane Mode. I used the app's own switch for no connection and turned off the website's copy as well.
 
-## Part 6. The widget
+## Part 6. The icon and the widget
 
-**Right in every size.** Each widget opens the picture that it shows.
+**Both are right.** Each widget opens the picture that it shows.
 
 | What I did | Where | What I saw |
 |---|---|---|
+| Set the icons to default, dark, clear and tinted | iPhone SE, iPhone 17 Pro Max, iPad mini | [The television in all four](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/icon-styles.jpg). The rim is whole, the eyes read well, and no loose line stands at the edge. Dark looks like default. The tint was the gray that the Simulator starts with, because my test found no slider for its color |
 | Added the widget in small, medium and large | iPhone SE, iPhone 17 Pro Max, the closed Duo | "Before It Falls" in each, whole, with its name |
 | Added it in small, medium, large and extra-large | iPad mini | The same |
 | Tapped it with the app closed and with the app running | Each size twice on iPhone SE, iPhone 17 Pro Max and iPad mini, the small one once on the closed Duo | "Before It Falls" opens, 21 of 21, after about 2.6 s closed and 1.5 s running |
