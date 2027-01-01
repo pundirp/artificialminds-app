@@ -39,7 +39,11 @@ def pics22(sizes=(("wide",1100,760),("mid",600,700))):   # the bare engine, wher
         say("  ",name,"places found",len([r for r in SPY if r[2]=="FIND" and r[4]=="there"]),"of",len([r for r in SPY if r[2]=="FIND"])); SPY.clear()
     w.p.kill()
 JOBS["phone22"]=lambda: pics22((("phone",375,640),("tablet",744,1000)))
-JOBS.update(jump22=jump22,widths=widths,keys22=keys22,pics22=pics22)
+def hum22():   # Humanize pressed once, twice, three times, each time on a fresh page
+    window(0,25,1024,740)
+    for r in range(4):
+        for w,l in(("Humanize Passage A","Humanize Passage A"),("Humanize the mixed","Humanize the mixed")): one(w,OTHER["story"][0],l)
+JOBS.update(hum22=hum22,jump22=jump22,widths=widths,keys22=keys22,pics22=pics22)
 if __name__=="__main__":
     start()
     for j in sys.argv[1:]:

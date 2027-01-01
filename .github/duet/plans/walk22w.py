@@ -33,7 +33,7 @@ def mends(k):
         for g in(.2,.35,.5,.7,.9): n="j-%s%d"%(l[:3].lower(),round(g*100)); a+=[HOME(),GO("canon"),SPT(l),SEQ(n,at("#l",0),at("#l",g),apart=True,settle=1.6,shot=True)]
         n="j-%s-honest"%l[:3].lower(); a+=[HOME(),GO("canon"),SPT(l),SEQ(n,at("#l",0),at("#l",1.35),apart=True,settle=1.6,shot=True)]
     for h,w in(("Humanize Passage A","a"),("Humanize the mixed","m")):
-        for g in(.2,.35,.5,.8): n="z-%s%d"%(w,round(g*100)); a+=[HOME(),PG("story","humanizers",n+"-p"),SPT(None,has=h,type="button"),SEQ(n,at("#l",0),at("#l",g),apart=True,settle=1.8,shot=True)]
+        for g in(.2,.35,.5,.8): n="z-%s%d"%(w,round(g*100)); a+=[HOME(),PG("story","humanizers",n+"-p")]+([DOWN(n+"-pull",y1=.72,y2=.25,speed=500,hold=.3,settle=1.5,shot=False)] if w=="m" and k!="mini" else [])+[SPT(None,has=h,type="button"),SEQ(n,at("#l",0),at("#l",g),apart=True,settle=1.8,shot=True)]
     a+=[HOME(),PG("story","humanizers","z-hon-p"),SPT(None,has="Humanize Passage A",type="button"),S("z-hon-0"),SEQ("z-honest",at("#l",0),at("#l",1.35),apart=True,settle=1.8,shot=True)]
     return a
 def human(k):
@@ -50,6 +50,13 @@ def turns(k,go="live"):
         a+=[ROT("left"),DOWN("t-%s-read"%page,y1=.75,y2=.35,speed=600,hold=.2,settle=1.2,shot=False),MID("t-%s-r0"%page),ROT("portrait"),MID("t-%s-r1"%page),DOWN("t-%s-flick"%page,y1=.8,y2=.25,speed=2200,hold=0,settle=.1,shot=False),ROT("left"),MID("t-%s-f1"%page),ROT("portrait"),MID("t-%s-f2"%page)]
         if k=="duo": a+=[V("duo","t-unfold",degrees=180,settle=2.5),MID("t-%s-open"%page),V("duo","t-fold",degrees=0,settle=2.5),MID("t-%s-shut"%page)]
     a+=[SP("t-pic",37),S("t-pic0"),ROT("left"),S("t-pic1"),ROT("portrait"),S("t-pic2")]
+    return a
+def again(page,go,fs=(.35,.66,.88),n=3,tag="",shot=True):   # the same turn again and again, at some depths; then a pull on its side before the turn back
+    a=[OP(go,page,"u-%s%s-o"%(page,tag))]
+    for f in fs:
+        q="u-%s%s%d"%(page,tag,round(f*100)); a+=[TO(q+"-goto",f),MID(q+"-0",shot=shot)]
+        for i in range(1,n+1): a+=[ROT("left"),MID(q+"-%dl"%i,shot=shot),ROT("portrait"),MID(q+"-%dp"%i,shot=shot)]
+        a+=[ROT("left"),DOWN(q+"-pull",y1=.75,y2=.35,speed=600,hold=.2,settle=1.2,shot=False),MID(q+"-rl",shot=shot),ROT("portrait"),MID(q+"-rp",shot=shot)]+([SPY(q)] if go=="open" else [])
     return a
 P["words"]=[{k:words()+fig9() for k in("se","duo","mini")},{k:SKIP+mends(k)+human(k) for k in("se","duo","mini")},{k:turns(k) for k in("se","duo","mini")}]
 def heights(k,go="open"):
@@ -78,6 +85,8 @@ def glide(d,k,go,p,times=6,rests=(("soon",.15),("mid",.9),("late",3))):   # the 
     return a
 P["mac27"]=[{"se":old(ten("se","still",.66)+[SPY("ten-still")])},{"se":[SITE("site2")]+glide("se","still","open","old")+glide("se","plain","open","plain",4)}]
 P["glide"]=[{d:SKIP+glide(d,"canon","live","canon")+glide(d,"plain","open","plain")+[OP("live","talk","talk-o"),V("wait","w",seconds=1),TR("talk-soon","press",6,rest=.15,**XY[d]),TR("talk-late","press",6,rest=3,**XY[d])] for d in("se","max")}]
+P["again"]=[{k:again("still","open",(.88,.5),2)+again("still","live",(.88,),2) for k in("se","duo","mini")}]
+P["rest27"]=[{k:turns(k) for k in("se","duo","mini")},{k:mends(k)+human(k) for k in("se","duo","mini")}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
