@@ -1,6 +1,6 @@
 import XCTest
 
-/// The app's opening, "One becomes three" (App/Support/Opening.swift). Under test the app opens without it, so every start here asks for
+/// The app's opening, "Trampoline" (App/Support/Opening.swift). Under test the app opens without it, so every start here asks for
 /// it. The app tells how often it began, how it ended, where it last drew the name and whether its view still stands in the window.
 final class OpeningTests: FingerCase {
     private static let asked = ["-uiTestingForce", "OPENING"], slowly = ["-uiTestingForce", "OPENING,SLOWOPENING"]
@@ -37,7 +37,12 @@ final class OpeningTests: FingerCase {
     func testItPlaysOnceOnAColdLaunchToHomeAndNotOtherwise() {
         // A cold launch to Home: once, to its end, with the name where the bar has it and nothing left over Home.
         launch(.keeping, Self.asked)
-        until("the opening is over", within: 12) { any("app-trace-opening").label.contains("ended done") && any("app-trace-opening").label.contains("stands no") }
+        let trace = any("app-trace-opening")
+        var lastTrace = "no record"
+        until("the opening is over, last observation: \(lastTrace)", within: 12) {
+            lastTrace = trace.exists ? trace.label : "no record"
+            return lastTrace.contains("ended done") && lastTrace.contains("stands no")
+        }
         let first = told(), bar = inFront(app.buttons.matching(identifier: "bar-title")), f = atRest(bar)
         XCTAssertEqual(first.began, 1, "it plays once")
         XCTAssertFalse(first.address, "the app was started by hand")
@@ -85,11 +90,11 @@ final class OpeningTests: FingerCase {
     }
 
     /// The opening is stopped at five of its moments. Where the top of an i stands at rest there is paper while its dot presses it down: on
-    /// the first i 43 milliseconds after its dot lands at 1273, on the last after 1298 and on the middle one after 1357. Before and at the
+    /// the first i 43 milliseconds after its dot lands at 2445, on the last after 2475 and on the middle one after 2565. Before and at the
     /// end all three stand whole. The d beside them never moves: it says that the name is there. The numbers are places in the drawing of
     /// the name, 2203 by 276.
     func testEachLetterGivesUnderItsDot() {
-        for (moment, gives) in [(1240, nil), (1316, 0), (1341, 2), (1400, 1), (1900, nil)] as [(Int, Int?)] {
+        for (moment, gives) in [(-730, nil), (-632, 0), (-602, 2), (-512, 1), (-17, nil)] as [(Int, Int?)] {
             launch(.fresh, Self.asked + ["-uiTestingOpeningAt", "\(moment)"])
             let name = told().name, k = name.width / 2203
             XCTAssertGreaterThan(name.width, 100, "the app tells where its name stands")
@@ -136,6 +141,74 @@ final class OpeningTests: FingerCase {
         turn(.portrait)
     }
 
+    /// A small part of the screen to look at, by its middle and how far it reaches.
+    private func square(_ x: CGFloat, _ y: CGFloat, _ reach: CGFloat) -> CGRect { CGRect(x: x - reach, y: y - reach, width: 2 * reach, height: 2 * reach) }
+
+    /// The television that comes before the drop, stopped at key moments. Under test it lies where the reader's lies, and the numbers
+    /// are places in its drawing of 1024 by 1024, whose initial placement matches the launch screen.
+    func testItBeginsWithTheTelevisionOfTheIcon() {
+        let red = { (r: Int, g: Int, b: Int) in r > 90 && r - max(g, b) > 70 }, cream = { (r: Int, g: Int, b: Int) in min(r, g) > 120 }, dark = { (r: Int, g: Int, b: Int) in max(r, g, b) < 60 }
+        func stands(_ moment: Int) -> (all: CGRect, shot: UIImage) {
+            launch(.fresh, Self.asked + ["-uiTestingOpeningAt", "\(moment)"])
+            // A moving dot can change less than 0.2 percent of a whole screen. Wait for
+            // the clock first, then let the captured frame settle before measuring ink.
+            let clock = any("app-trace-arrival"), goal = "arrival \(3120 + moment)"
+            var observed = "no frame"
+            until("freeze at \(goal), saw \(observed)", within: 12) {
+                observed = clock.exists ? clock.label : "no frame"
+                return observed == goal
+            }
+            let all = window
+            settledLook(all)
+            XCTAssertEqual(clock.label, goal, "the requested frame is held")
+            XCTAssertEqual(told().ended, "not", "the opening stands at \(moment)")
+            return (all, XCUIScreen.main.screenshot().image)
+        }
+        /// The window's corners, clear of the clock and of the bar for the thumb.
+        func corners(_ all: CGRect) -> [CGRect] {
+            [all.minX + 12, all.maxX - 12].flatMap { x in [all.minY + 82, all.maxY - 48].map { square(x, $0, 12) } }
+        }
+        for (moment, up) in [(-3120, false), (-2610, true)] {
+            let (all, shot) = stands(moment)
+            let scale = min(all.width/390, all.height/810, 1.9)
+            let k = (up ? 450 * scale : min(all.width*1.235536,all.height*1.086076)) / 1024
+            let centerY = up ? all.midY - 173*scale : all.minY + all.height*0.49
+            func share(_ x: Double, _ y: Double, _ holds: (Int, Int, Int) -> Bool) -> Double {
+                self.share(of: square(all.midX + (x - 512) * k, centerY + (y - 512) * k, 8 * k), in: shot, holds)
+            }
+            say("at \(moment): the corners are red in \(corners(all).map { self.share(of: $0, in: shot, red) }), the eye \(share(255, 384, cream)) and \(share(302, 430, cream))")
+            for r in corners(all) { XCTAssertGreaterThan(self.share(of: r, in: shot, red), 0.95, "at \(moment) the television's red goes to the window's corner at \(r)") }
+            for (x, y) in [(401.0, 903.0), (510, 868), (619, 901)] { XCTAssertGreaterThan(share(x, y, dark), 0.95, "at \(moment) a hole is where the drawing has it") }
+            XCTAssertGreaterThan(share(up ? 255 : 302, up ? 384 : 430, cream), 0.95, "at \(moment) the eyes are \(up ? "up" : "at rest")")
+            XCTAssertGreaterThan(share(up ? 302 : 255, up ? 430 : 384, dark), 0.95, "at \(moment) the pupils are \(up ? "up" : "at rest")")
+        }
+        // At full sag the cord carries all three dots, on white.
+        let (all, shot) = stands(-1690)
+        let s = min(all.width/390,all.height/810,1.9)
+        for dx in [-84.0,0,84] {
+            let y = all.midY + (dx == 0 ? 243 : 232.5)*s
+            XCTAssertGreaterThan(share(of:square(all.midX+dx*s,y,4*s),in:shot,dark),0.95,"three separate dots on the trampoline")
+        }
+        // On each side of the middle dot the bare cord passes through this strip at full sag.
+        // Its two-point stroke covers about half a four-point strip before antialiasing.
+        for dx in [-42.0, 42.0] {
+            let strip = CGRect(x: all.midX + (dx-5)*s, y: all.midY + 250.6*s, width: 10*s, height: 4*s)
+            XCTAssertGreaterThan(share(of: strip, in: shot) { max($0,$1,$2) < 170 }, 0.18, "the bent cord is visible between dots")
+        }
+        for corner in corners(all) { XCTAssertGreaterThan(share(of:corner,in:shot) { min($0,$1,$2)>247 },0.95,"white reaches every corner") }
+        let last = stands(-1), room = last.all.insetBy(dx: 0, dy: 60), end = look(room, in: last.shot), drop = look(room, in: stands(0).shot)
+        XCTAssertEqual(last.all, all, "the window is the same at both stops")
+        let unit = 309*s/2203
+        for dx in [547.0,981,1664] {
+            let y = all.midY+18*s+53*unit
+            XCTAssertGreaterThan(share(of:square(all.midX+(dx-1101.5)*unit,y,6*unit),in:last.shot,dark),0.95,"each letter keeps its dot at \(dx) in \(all.size)")
+        }
+        say("the end of the television and the drop differ in \(drop.differs(from: end)) of their points")
+        XCTAssertGreaterThan(share(of: room, in: last.shot) { max($0, $1, $2) < 60 }, 0.0005, "the drop is there")
+        XCTAssertGreaterThan(share(of: room, in: last.shot) { min($0, $1, $2) > 247 }, 0.97, "on white")
+        XCTAssertLessThan(drop.differs(from: end), 0.0003, "the three seated dots meet the bar lift exactly")
+    }
+
     func testWhateverTheReaderDoesEndsItAtOnce() throws {
         ToolWaits.off()                      // else the tool waits for the slow opening to end before it taps, which a reader does not
         launch()
@@ -154,15 +227,32 @@ final class OpeningTests: FingerCase {
         XCTAssertGreaterThan(cut.of, 400, "it had played for a while")
         // It lags a little behind the time that went by: it skips nothing while the app is busy, as it is in a turn. One that starts again at
         // the turn has a third of that time.
-        XCTAssertGreaterThan(Double(cut.at), Double(cut.of) * 0.7, "a turn does not start it again")
+        XCTAssertGreaterThan(Double(cut.at < 0 ? cut.at + 1940 : cut.at), Double(cut.of) * 0.7, "a turn does not start it again")
         XCTAssertEqual(cut.began, 1, "it began once")
-        if cut.at < 2010 { XCTAssertEqual(cut.name.midY, whole.minY + whole.height * 0.47, accuracy: 3, "after the turn the name stands in the middle of the turned window") }
+        if cut.at < 2010 { XCTAssertEqual(cut.name.midY, whole.midY + 37.35 * min(whole.width/390, whole.height/810, 1.9), accuracy: 3, "after the turn the name stands in the middle of the turned window") }
         if cut.at < 2010 { XCTAssertEqual(cut.name.midX, whole.midX, accuracy: 3, "and in its middle from side to side, also where an iPad has tabs beside Home") }
         XCTAssertFalse(cut.stands, "nothing of it is left")
+
+        // The same while the television stands there. It fills the window that the reader has turned.
+        turn(.portrait)
+        let television = Self.asked + ["-uiTestingOpeningAt", "-2750"]
+        launch(.fresh, television)
+        turn(.landscapeLeft)
+        for x in [window.minX + 12, window.maxX - 12] {
+            until("the television reaches the turned window's edge") { share(of: square(x, window.midY, 12)) { r, g, b in r > 60 && r - max(g, b) > 40 } > 0.9 }
+        }
+        tap(tab("Latest"), "the Latest tab under the television")
+        endedBy("a finger at -2750")
+        sleep(1)
+        XCTAssertFalse(tab("Latest").isSelected, "a tap on the television does nothing on the Home that it hides")
+        _ = latest("once the television is gone")
 
         // An iPad has a trackpad and keys too.
         if isPad {
             turn(.portrait)
+            launch(.fresh, television)
+            scrollByTrackpad(-120)
+            endedBy("a scroll at -2750")
             launch(.fresh, Self.slowly)
             scrollByTrackpad(-120)
             endedBy("a scroll")
@@ -170,6 +260,9 @@ final class OpeningTests: FingerCase {
             launch(.fresh, Self.slowly)
             press(.right)
             endedBy("a key")
+            launch(.fresh, television)
+            press(.right)
+            endedBy("a key at -2750")
         }
     }
 
