@@ -94,6 +94,17 @@ FILMS=lambda a=20,b=20: HM()+[HOST("display","1"),GO("filma",a),DUO(180),HOST("d
 P["store"]=[{"pro":store()+FIVE("x")+ESSAYS(("2a","2b","3")),"ipad":store()+pad_(FIVE("x")+ESSAYS(("2a","2b"))),"duo":FILMS(20,12),"se":A_+ESSAYS(("2a","2b","3","4","5","6a"))},
  {"pro":ESSAYS(("6b","7","8","9","10")),"ipad":pad_(ESSAYS(("3","4","5","6a"))),"duo":A_+FIVE("x"),"se":ESSAYS(("6b","7","8","9","10"))},
  {"pro":ESSAYS(("4","5","6a")),"ipad":pad_(ESSAYS(("6b","7","8","9","10"))),"duo":ESSAYS(("2a","9","10")),"se":FIVE("x")}]
+# ---- "See both lines" with the keyboard up: does the first press count? ----
+import walk14 as m14
+def both(k,film=True):
+    a=[]
+    for j in range(1,k+1):
+        n="b%d"%j; st=m14.mirror(n,each=False,look=False); last=dict(st[-1],list=False,settle=1.6,name=n+"-one")
+        if j%2==0: last.update(do="hold",seconds=.1)
+        a+=conv([dict(x,shot=False,list=False) if i<len(st)-2 else dict(x,list=False) for i,x in enumerate(st[:-1])])
+        a+=([w.FILM("op-"+n)] if film else [])+conv([last,m14.EXP(n+"-there","What you found",wait=1)])+([w.CUT] if film else [])+conv([dict(last,name=n+"-two",do="tap"),m14.EXP(n+"-then","What you found",wait=1)])+[w.ROOT]
+    return a
+P["both"]=[{"pro":both(8),"ipad":pad_(both(4)),"duo":both(4,False),"se":both(6)}]
 def write(rounds,out):
     os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
