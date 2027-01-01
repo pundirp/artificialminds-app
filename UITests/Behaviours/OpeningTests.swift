@@ -219,6 +219,7 @@ final class OpeningTests: FingerCase {
     func testWhateverTheReaderDoesEndsItAtOnce() throws {
         // Scratch: does a trackpad scroll move Home at all, with and without an opening before it?
         if isPad {
+            launch()
             for side in [UIDeviceOrientation.landscapeLeft, .portrait] {
                 for opening in [false, true] {
                     turn(side)
