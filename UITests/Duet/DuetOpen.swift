@@ -21,9 +21,13 @@ final class DuetOpen {
     private func homeScreen() { XCUIDevice.shared.press(.home); nap(0.9); if ours.state == .runningForeground { board.activate(); nap(1.2) } }
     private func there() -> XCUIElement? {
         let i = board.icons["Artificial Minds"].firstMatch
-        return i.exists && i.isHittable && i.frame.minX >= 0 && i.frame.maxX <= board.frame.width + 1 ? i : nil
+        guard i.exists else { looked.append("none"); return nil }
+        let f = i.frame, w = board.frame, hit = i.isHittable; looked.append("\(Int(f.minX)),\(Int(f.minY)) of \(Int(w.width))x\(Int(w.height))\(hit ? "" : " not hittable")")
+        return hit && f.minX >= 0 && f.maxX <= max(w.width, duoOpen ? w.height : 0) + 1 ? i : nil
     }
+    private var looked: [String] = []
     private func icon() -> XCUIElement? {
+        looked = []
         if let i = there() { return i }
         homeScreen(); if let i = there() { return i }
         homeScreen()
@@ -44,7 +48,7 @@ final class DuetOpen {
 
     /// Ends the app, films, taps the icon. Returns the moment of the tap.
     private func begin(_ name: String) -> Double? {
-        end(); guard let i = icon() else { shot(name + "-noicon"); return nil }
+        end(); guard let i = icon() else { if !byTool { shot(name + "-noicon") }; homeScreen(); if byTool { nap(0.5); _ = film(name); nap(0.5); let t = clock; _ = host("startnow \(words)"); return t }; return nil }
         nap(0.5); let got = film(name); nap(0.5)
         if !got.hasPrefix("ok") { say("      \(name): NO FILM \(got)") }
         let t = clock
@@ -60,7 +64,7 @@ final class DuetOpen {
             words = s["tool"] as? String ?? "plain"
             let sw = host("switches " + (s["switches"] as? String ?? "plain")), inj = host("inject on")
             byTool = !inj.hasPrefix("ok"); end()
-            let i = icon(); shot(name); var t = "switches \(sw), injection \(inj), displays \(host("displays")), icon \(i.map { "\($0.frame)" } ?? "ON NO PAGE")"
+            let i = icon(); shot(name); var t = "switches \(sw), injection \(inj), displays \(host("displays")), icon \(i.map { "\($0.frame)" } ?? "ON NO PAGE, seen: \(looked.joined(separator: " | "))")"
             if !byTool, let i {
                 let was = host("started"); i.tap(); nap(5); let now = host("started")
                 if now == was || !now.contains("switches in") || ours.state != .runningForeground { byTool = true; t += ", THE ICON DID NOT DO IT (\(now), state \(ours.state.rawValue))" } else { t += ", the icon starts it: \(now)" }
@@ -74,8 +78,9 @@ final class DuetOpen {
             for k in 1...n {
                 let id = "op-\(name)-\(k < 10 ? "0" : "")\(k)"
                 guard let t = begin(id) else { return "NO ICON after \(k - 1)" }
-                let back = clock - t; wait(t, secs); _ = host("cut"); let st = state(); if !st.hasPrefix("Home's bar") || st.contains(",") && st.contains("open") { bad += 1 }
-                if k <= 2 || !st.hasPrefix("Home's bar") { shot("\(name)-\(k)-end") }
+                let back = clock - t; wait(t, secs); let st = state(); if k <= 2 || !st.hasPrefix("Home's bar") { shot("\(name)-\(k)-end") }
+                XCUIDevice.shared.press(.home); nap(0.4); _ = host("cut")   // the film gets its last picture only when the screen changes once more
+                 if !st.hasPrefix("Home's bar") || st.contains(",") && st.contains("open") { bad += 1 }
                 say("      start \(k): the tap took \(String(format: "%.2f", back)) s, at the end \(st)")
             }
             return "\(n) starts, \(bad) not on Home; \(host("started"))"

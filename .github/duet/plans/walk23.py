@@ -24,7 +24,7 @@ def special(k=4):   # Reduce Motion, the largest text, a busy machine, an app th
 SIDE=[{"do":"home","name":"h","settle":1,"shot":False},ROT("left")]; UP=[ROT("portrait")]
 P["open"]=[{"se":BEGIN()+[GO("go")],"max":BEGIN()+[GO("go")],"duo":BEGIN()+[GO("shut")],"mini":BEGIN()+[GO("up")]},
  {"se":[READY(),MID("tap",TAPS),MID("leave",LEAVES),MID("turn",TURNS)],"max":[READY(),MID("tap",TAPS),MID("leave",LEAVES),MID("turn",TURNS)],"duo":[READY(),DUO(180),GO("wide")],"mini":SIDE+[READY(),GO("side")]+UP},
- {"se":[READY()]+special()+[MID("card",CARD_)],"max":[READY()]+special()+[MID("card",CARD_)],"duo":[DUO(180),READY(),MID("wtap",TAPS,times=[.9,1.6,2.7,3.6]),MID("wleave",LEAVES,times=[1.0,2.0,3.3]),MID("wturn",TURNS,times=[1.0,2.0,3.3]),DUO(0),MID("leave",LEAVES,times=[1.0,2.0,3.3]),MID("turn",TURNS,times=[1.0,2.0,3.3])],"mini":[READY(),MID("tap",TAPS),MID("leave",LEAVES,times=[1.0,1.6,2.4,3.3]),MID("turn",TURNS)]},
+ {"se":[READY()]+special(3)+[MID("card",CARD_)],"max":[READY()]+special(3)+[MID("card",CARD_)],"duo":[DUO(180),READY(),MID("wtap",TAPS,times=[.9,1.6,2.7,3.6]),MID("wleave",LEAVES,times=[1.0,2.0,3.3]),MID("wturn",TURNS,times=[1.0,2.0,3.3]),DUO(0),MID("leave",LEAVES,times=[1.0,2.0,3.3]),MID("turn",TURNS,times=[1.0,2.0,3.3])],"mini":[READY(),MID("tap",TAPS),MID("leave",LEAVES,times=[1.0,1.6,2.4,3.3]),MID("turn",TURNS)]},
  {"se":[],"max":[],"duo":[READY()]+special(3),"mini":[READY()]+special(3)}]
 # ---- part 2, Home while it turns ----
 IN=lambda n="in",**k: H("in",n,**k)

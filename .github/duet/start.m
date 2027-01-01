@@ -10,12 +10,12 @@ static void note(NSString *dir, NSString *udid, NSString *line) {
 __attribute__((constructor)) static void begin(void) { @autoreleasepool {
     const char *u = getenv("SIMULATOR_UDID"); NSString *b = NSBundle.mainBundle.bundleIdentifier; if (!u || !b) return;
     BOOL ours = [b isEqualToString:@"org.artificial-minds.app"]; if (!ours && ![b isEqualToString:@"com.apple.Preferences"]) return;
-    NSString *dir = @DUET_ROOT, *id = @(u); int n = *_NSGetArgc(); char **old = *_NSGetArgv();
-    for (int i = 1; i < n; i++) if (!strcmp(old[i], "-uiTestingSiteAt")) { note(dir, id, [b stringByAppendingString:@" with its own switches"]); return; }
-    if (!ours) { note(dir, id, [b stringByAppendingString:@" reached"]); return; }
-    NSArray *rows = [[NSString stringWithContentsOfFile:[dir stringByAppendingFormat:@"/args-%@.txt", id] encoding:NSUTF8StringEncoding error:nil] componentsSeparatedByString:@"\n"];
+    NSString *dir = @DUET_ROOT, *sim = @(u); int n = *_NSGetArgc(); char **old = *_NSGetArgv();
+    for (int i = 1; i < n; i++) if (!strcmp(old[i], "-uiTestingSiteAt")) { note(dir, sim, [b stringByAppendingString:@" with its own switches"]); return; }
+    if (!ours) { note(dir, sim, [b stringByAppendingString:@" reached"]); return; }
+    NSArray *rows = [[NSString stringWithContentsOfFile:[dir stringByAppendingFormat:@"/args-%@.txt", sim] encoding:NSUTF8StringEncoding error:nil] componentsSeparatedByString:@"\n"];
     NSArray *words = [rows.firstObject componentsSeparatedByString:@" "];
-    if (words.count < 2) { note(dir, id, @"no switches: ended"); _exit(3); }
+    if (words.count < 2) { note(dir, sim, @"no switches: ended"); _exit(3); }
     char **now = calloc(words.count + 2, sizeof(char *)); now[0] = old[0]; int k = 1;
     for (NSString *w in words) if (w.length) now[k++] = strdup(w.UTF8String);
     *_NSGetArgc() = k; *_NSGetArgv() = now;
@@ -25,7 +25,7 @@ __attribute__((constructor)) static void begin(void) { @autoreleasepool {
         for (unsigned i = 0; i < n; i++) if (method_getName(all[i]) == @selector(arguments)) method_setImplementation(all[i], imp_implementationWithBlock(^NSArray *(id me) { return mine; }));
         free(all);
     }
-    if (NSProcessInfo.processInfo.arguments.count < 3) { note(dir, id, @"SWITCHES NOT IN: ended"); _exit(3); }   // it never goes on without them: it would ask the live site
-    note(dir, id, [NSString stringWithFormat:@"%@ by the icon, %@", b, NSProcessInfo.processInfo.arguments.count > 2 ? @"switches in" : @"SWITCHES NOT IN"]);
+    if (NSProcessInfo.processInfo.arguments.count < 3) { note(dir, sim, @"SWITCHES NOT IN: ended"); _exit(3); }   // it never goes on without them: it would ask the live site
+    note(dir, sim, [NSString stringWithFormat:@"%@ by the icon, %@", b, NSProcessInfo.processInfo.arguments.count > 2 ? @"switches in" : @"SWITCHES NOT IN"]);
     if (rows.count > 1 && [rows[1] length]) { setenv("DUET_PROBE", [rows[1] UTF8String], 1); dlopen([dir stringByAppendingString:@"/probe.dylib"].UTF8String, RTLD_NOW); }
 } }

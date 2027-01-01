@@ -1,8 +1,8 @@
-Brief 23, part 4: each essay and each experiment in the app
+Brief 23, part 1: twenty cold starts each by the icon, filmed, and what comes between
 app: 984a6a0
-devices: se mini max duo
+devices: se max duo mini
 commit: 984a6a0454de3d2f1eed98864e3f64074ea05453
 site: 4eb11f324f234fb903644d9e7c7226aa665d9ca1
 wait: 120
-where: hosted
-try: 182745
+where: mac
+try: 183436
