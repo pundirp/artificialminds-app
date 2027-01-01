@@ -95,6 +95,7 @@ def _groups(a):
         g[-1].append(x)
     return g
 P["six"]=[{k:sum(hum(k),[])+sum([x for x in _groups(mends(k)) if any("-menu" in str(y.get("name","")) and str(y.get("name","")).startswith("h") for y in x)][:6],[]) for k in("se","duo","mini")}]
+P["minilive"]=[{"mini":again("canon","live",(.3,.6),3,"L")}]
 P["rest27"]=[{k:again("still","open",(.35,.66,.88),4,shot=False)+again("still","live",(.5,.88),3,"L")+again("canon","open",(.35,.88),3)+[SP("t-pic",37),S("t-pic0"),ROT("left"),S("t-pic1"),ROT("portrait"),S("t-pic2")] for k in("se","duo","mini")},{k:mends(k)+human(k) for k in("se","duo","mini")}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
