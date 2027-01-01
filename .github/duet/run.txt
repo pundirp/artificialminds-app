@@ -1,8 +1,8 @@
 Brief 22, job 4: the new Canon page inside the app, turned
 app: 4a9df21c
-devices: se
+devices: se duo mini
 commit: 4a9df21c0f2c3a69ae741a52eb41084906aaa5cc
 site: 5be1b1f48f1dbfb01d1e34dbb88e3b4a39bc69ff
 wait: 20
-where: hosted
-try: 1
+where: mac
+try: 2
