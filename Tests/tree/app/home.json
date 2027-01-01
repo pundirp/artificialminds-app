@@ -17,6 +17,10 @@
       "says": "A first visit has the introduction until it is closed, and every piece has its card and title.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/HomeTests/testAFirstVisitHasTheIntroductionUntilItIsClosed", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "home-turn-on-the-way",
+      "says": "A turn while Home is going to its top after a tap on the logo or Home tab still leaves it at the top.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/HomeTests/testHomeStaysAtTheTopWhenTurnedOnTheWay", "places": ["iPhone SE", "iPhone Duo folded"]} ] },
     { "id": "home-turn-keeps-place",
       "says": "Home stands where it was after a turn, and beside the list a newly chosen card starts at its top.",
       "tests": [
