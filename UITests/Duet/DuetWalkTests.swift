@@ -20,7 +20,7 @@ final class DuetWalkTests: XCTestCase {
     }
     private var probed = true
     private lazy var icon = DuetIcon(say: { [unowned self] in say($0) }, shot: { [unowned self] in shot($0) }, close: { [unowned self] in full($0, $1) })
-    private lazy var opener: DuetOpen = DuetOpen(say: { [unowned self] in say($0) }, shot: { [unowned self] in shot($0) }, host: { [unowned self] in host($0) }, film: { [unowned self] in host("film \((dir as NSString).lastPathComponent) \($0)") }, start: { [unowned self] more in
+    private lazy var opener: DuetOpen = DuetOpen(folder: { [unowned self] in dir }, say: { [unowned self] in say($0) }, shot: { [unowned self] in shot($0) }, host: { [unowned self] in host($0) }, film: { [unowned self] in host("film \((dir as NSString).lastPathComponent) \($0)") }, start: { [unowned self] more in
         if app.state != .notRunning { app.terminate() }; app = own(); app.launchArguments = ["-uiTestingSiteAt", port] + more; swapped = true; app.launch(); self.opener.app = app })
     private lazy var home = DuetHome(root: root, say: { [unowned self] in say($0) }, shot: { [unowned self] in shot($0) }, host: { [unowned self] in host($0) })
     private var swapped = false   // whether the app was started once in this test

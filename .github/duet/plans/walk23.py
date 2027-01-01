@@ -33,12 +33,13 @@ def folds2(): return sum([[IN("f%d"%i,start=i==0),H("fold","fold%d"%i,to=180 if 
 P["home"]=[{"duo":[w.FRESH]+home2(),"mini":[w.FRESH]+home2(),"max":[w.FRESH]+home2()},{"duo":home2(True)+[DUO(0)],"mini":[ROT("left"),IN("s"),H("open","sideopen",n=5),ROT("portrait")],"max":[]},{"duo":folds2(),"mini":[],"max":[]}]
 # ---- part 3, the place in an essay that still glides as the app is ended from the App Switcher ----
 TEN=[("10",4,0),("10",5,.3),("6a",3,0),("10",4,.8),("2b",6,.2),("10",2,0),("6a",7,.1),("4",5,.5),("10",6,0),("3",4,.2)]
+KILLS=[("front",0),("home",.3),("front",0),("home",.1),("front",0),("home",.6),("front",0),("home",.3),("front",0),("home",1.2)]
 def glide(button,tries=TEN,x=""):
     a=[w.FRESH]
     for j,(i,k,d) in enumerate(tries,1):
         n="g%s%02d"%(x,j)
         a+=[w.LAUNCH(n+"-open",settle=2.5),w.ROOT]+w.newmenu(w.OPENP(i,n+"-in",shot=False))+[w.FILM("op-"+n)]+[z.FLICK(n+"-f%d"%m,settle=.35) for m in range(1,k)]+[z.FLICK(n+"-last")]+([w.WAIT(d)] if d else [])
-        if button: a+=[O("two",n+"-two")]
+        if button: a+=[O("kill",n+"-kill",how=KILLS[j-1][0],rest=KILLS[j-1][1]),w.S(n+"-gone",settle=.2)]
         else: a+=[PG("drag",n+"-away",x1=.5,x2=.5,y1=.997,y2=.6,secs=.4,rest=0,hold=.7,settle=.3),w.S(n+"-cards",settle=0),PG("drag",n+"-throw",aslast=True,x1=.5,x2=.5,y1=.5,y2=.03,secs=.15,rest=0,hold=0,settle=1.2),w.S(n+"-gone",settle=.2)]
         a+=[w.CUT,w.LAUNCH(n+"-back",settle=3.5),w.S(n+"-kept",settle=0)]
     return a+[KEEP("glide"),w.ROOT]
@@ -77,9 +78,10 @@ P["mix"]=[{"duo":BEGIN()+[GO("shut")],"mini":[w.FRESH]+home2(),"max":[w.FRESH]+h
  {"duo":[READY()]+CMID()+[DUO(180)]+DMID()+[DUO(0)],"mini":[],"max":[],"se":[]}]
 HM=lambda: [w.LAUNCH("hm-open",settle=3),w.ROOT]+w.H()+[READY()]   # Home is the kept screen, so the opening plays
 WHITE=lambda n,y_: MID(n,dict(how="tap",y=y_,times=[2.9,3.2,3.5,3.8,4.1,4.4]))
-P["rest"]=[{"duo":HM()+special(3),"max":HM()+[MID("leave",LEAVES),MID("turn",TURNS),WHITE("white",.5),WHITE("whiteb",.72)],"se":wid([0,1,2]),"mini":pad_(wid([0,1,2,3]))},
+Q=lambda n,k=20,**x: O("quick",n,n=k,**x)
+P["rest"]=[{"duo":HM()+[O("films","films"),Q("shut"),Q("tap",how="tap",times=[.9,1.6,2.7,3.6]),Q("leave",how="leave",times=[1.0,2.0,3.3],secs=9),Q("turn",how="turn",times=[1.0,2.0,3.3]),Q("open",how="fold",times=[1.0,2.0,3.3],secs=9)],"max":HM()+[MID("leave",LEAVES),MID("turn",TURNS),WHITE("white",.5),WHITE("whiteb",.72)],"se":glide(True),"mini":pad_(wid([0,1,2,3]))},
  {"duo":[w.ROOT]+folds2(),"max":HM()+[O("tree","tree")]+special(3),"se":HM()+[O("tree","tree"),WHITE("white",.5),WHITE("whiteb",.72),MID("red",dict(how="tap",y=.72,times=[.8,1.4,2.2]))],"mini":[ROT("left"),IN("s"),H("open","sideopen",n=5),ROT("portrait")]+HM()+special(3)},
- {"duo":wid([0,1,2]),"max":wid([0,1,2]),"se":[],"mini":[]}]
+ {"duo":wid([0,1,2]),"max":wid([0,1,2]),"se":wid([0,1,2]),"mini":[]}]
 def write(rounds,out):
     os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

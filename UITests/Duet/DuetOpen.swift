@@ -6,9 +6,9 @@ import XCTest
 final class DuetOpen {
     private let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     var app: XCUIApplication!, duoOpen = false
-    private let say: (String) -> Void, shot: (String) -> Void, host: (String) -> String, film: (String) -> String, start: ([String]) -> Void
-    init(say: @escaping (String) -> Void, shot: @escaping (String) -> Void, host: @escaping (String) -> String, film: @escaping (String) -> String, start: @escaping ([String]) -> Void) {
-        self.say = say; self.shot = shot; self.host = host; self.film = film; self.start = start
+    private let folder: () -> String, say: (String) -> Void, shot: (String) -> Void, host: (String) -> String, film: (String) -> String, start: ([String]) -> Void
+    init(folder: @escaping () -> String, say: @escaping (String) -> Void, shot: @escaping (String) -> Void, host: @escaping (String) -> String, film: @escaping (String) -> String, start: @escaping ([String]) -> Void) {
+        self.folder = folder; self.say = say; self.shot = shot; self.host = host; self.film = film; self.start = start
     }
     private func nap(_ t: Double) { if t > 0 { RunLoop.current.run(until: Date().addingTimeInterval(t)) } }   // the loop runs on, so that XCTest hears that the app started or left
     private func num(_ s: [String: Any], _ k: String, _ d: Double) -> Double { (s[k] as? NSNumber)?.doubleValue ?? d }
@@ -50,9 +50,9 @@ final class DuetOpen {
     }
 
     /// Ends the app, films, taps the icon. Returns the moment of the tap.
-    private func begin(_ name: String) -> Double? {
+    private func begin(_ name: String, filmed: Bool = true) -> Double? {
         end(); guard let i = icon() else { if !byTool { shot(name + "-noicon") }; homeScreen(); if byTool { nap(0.5); _ = film(name); nap(0.5); let t = clock; _ = host("startnow \(words)"); return t }; return nil }
-        nap(0.5); let got = film(name); nap(0.5)
+        nap(0.5); let got = filmed ? film(name) : "ok"; nap(0.5)
         if !got.hasPrefix("ok") { say("      \(name): NO FILM \(got)") }
         let t = clock
         if byTool { _ = host("startnow \(words)") } else { i.tap() }
@@ -138,6 +138,50 @@ final class DuetOpen {
                 say("      link \(k + 1), came back after \(String(format: "%.2f", b)) s: \(state())")
             }
             return "done"
+        case "o-films":   // which name of a screen the simulator's own film takes (the Duo has two), the app started in front of it
+            for to in (s["names"] as? [String] ?? ["internal", "external", "0", "1", "3", "primary", "lcd"]) {
+                end(); _ = host("display \(to)"); let got = film("op-\(name)-\(to)"); if got.hasPrefix("ok") { _ = there().map { $0.tap() }; nap(3); XCUIDevice.shared.press(.home); nap(1) }
+                let c = host("cut"); say("      screen \(to): \(got), cut \(c)")
+            }
+            _ = host("display \(s["then"] as? String ?? "any")"); return "tried; screens of the test \(XCUIScreen.screens.count)"
+        case "o-quick":   // where no film can be taken: quick pictures of the lit screen, from the tap until Home stands
+            var bad = 0; let dir = folder(), q = DispatchQueue(label: "duet.quick", qos: .userInitiated, attributes: .concurrent)
+            let times = (s["times"] as? [NSNumber])?.map(\.doubleValue), how = s["how"] as? String ?? "none"
+            for k in 1...(times?.count ?? n) {
+                guard let t = begin("op-\(name)-\(k)", filmed: false) else { return "NO ICON after \(k - 1)" }
+                var c = 0, done = times == nil, last = 0.0, gap = 0.0
+                while clock - t < secs {
+                    if !done, let d = times?[k - 1], clock - t >= d {
+                        done = true
+                        switch how {
+                        case "tap": at(num(s, "x", 0.5), num(s, "y", 0.47)).tap()
+                        case "turn": XCUIDevice.shared.orientation = k % 2 == 0 ? .landscapeLeft : .landscapeRight
+                        case "fold": (NSClassFromString("AMDuetPose") as? NSObject.Type)?.perform(NSSelectorFromString("pose:"), with: NSNumber(value: num(s, "to", 180)))
+                        case "leave": homeScreen(); nap(1); there()?.tap()
+                        default: break
+                        }
+                    }
+                    let now = clock - t; if c > 0 { gap = max(gap, now - last) }; last = now; c += 1
+                    let img = XCUIScreen.main.screenshot().image, f = "\(dir)/q-\(name)-\(k < 10 ? "0" : "")\(k)-\(String(format: "%05d", Int(now * 1000))).jpg"
+                    q.async {
+                        let z = CGSize(width: img.size.width / img.size.height * 300, height: 300), r = UIGraphicsImageRendererFormat(); r.scale = 1; r.opaque = true
+                        try? UIGraphicsImageRenderer(size: z, format: r).image { _ in img.draw(in: CGRect(origin: .zero, size: z)) }.jpegData(compressionQuality: 0.55)?.write(to: URL(fileURLWithPath: f))
+                    }
+                }
+                q.sync(flags: .barrier) {}
+                let st = state(); if k <= 2 || !st.hasPrefix("Home's bar") || times != nil { shot("\(name)-\(k)-end") }
+                if how == "turn" { XCUIDevice.shared.orientation = .portrait; nap(1.6) }; if how == "fold" { (NSClassFromString("AMDuetPose") as? NSObject.Type)?.perform(NSSelectorFromString("pose:"), with: NSNumber(value: num(s, "back", 0))); nap(3) }
+                if ours.buttons["reader-home"].firstMatch.exists { ours.buttons["reader-home"].firstMatch.tap(); nap(1.5) }
+                if !st.hasPrefix("Home's bar") || st.contains("NOT HITTABLE") { bad += 1 }
+                let what: String = times == nil ? "" : " \(how) at \(times![k - 1]) s", hole = String(format: "%.2f", gap)
+                say("      start \(k)\(what): \(c) pictures, the longest gap \(hole) s, at the end \(st)")
+            }
+            return "\(times?.count ?? n) starts, \(bad) not on Home; \(host("started"))"
+        case "o-kill":    // the app ends while its page still glides: at once in front, or after the Home button
+            let t = clock, how = s["how"] as? String ?? "front"; var a = 0.0
+            if how == "home" { XCUIDevice.shared.press(.home); a = clock - t; nap(num(s, "rest", 0.4)) }
+            let was = ours.state.rawValue, e = host("end app"), b = clock - t; nap(0.8)
+            return String(format: "\(how), the button took %.2f s, ended by %.2f s, ", a, b) + "state before \(was), \(e), after \(ours.state.rawValue)"
         case "o-two":     // the Home button twice: the App Switcher of a phone with a button; then the card is thrown up
             let t = clock, said = (NSClassFromString("AMDuetButton") as? NSObject.Type)?.perform(NSSelectorFromString("twice"))?.takeUnretainedValue() as? String ?? "no button"
             let a = clock - t; nap(num(s, "rest", 0.7)); if (s["see"] as? Bool) ?? true { shot(name + "-cards") }

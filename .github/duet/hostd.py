@@ -100,6 +100,7 @@ while not os.path.exists(d + "/host.stop"):
             if "Recording started" in open(log).read(): ok = True; break
             if film.poll() is not None: break
             time.sleep(0.1)
+        if not ok: more = " " + re.sub(r"/\S+|[0-9A-F]{8}-[0-9A-F-]{27}", "#", " / ".join(open(log).read().split("\n")))[:400]   # what the tool said, with no path and no name
     elif len(ask) == 2 and ask[0] == "site" and re.fullmatch(r"[a-z0-9]+", ask[1]):   # which state of the site's copy answers
         with open(d + "/which", "w") as f: f.write(ask[1])
         ok = True
@@ -230,7 +231,7 @@ while not os.path.exists(d + "/host.stop"):
         ok = subprocess.run(["xcrun", "simctl", "terminate", udid, BUNDLE], capture_output=True, timeout=30).returncode == 0
     elif ask[:1] == ["cut"]:
         ok = stop()
-    with open(d + "/host.tmp", "w") as f: f.write("ok" + more if ok else "refused")
+    with open(d + "/host.tmp", "w") as f: f.write("ok" + more if ok else "refused" + more)
     os.replace(d + "/host.tmp", d + "/host.done")
 stop()
 undisk()
