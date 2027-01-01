@@ -21,4 +21,6 @@ P["three"]=[{"max":HM()+[GO("go",20)],"mini":HM()+[GO("go",10)],"se":[]},{"max":
 CR=dict(how="two",aim="continue-reading")
 PROOF=lambda: [TRACE,T("rest",first=[.3,.2],n=4,**dict(CR,times=[8],secs=10.5))]+[T("gap%d"%(g*100),n=5,**dict(CR,times=[3.3,3.5,3.7],gap=g)) for g in (.33,.5,.8,1.2)]+[T("apart",n=6,apart=True,**dict(CR,times=[3.3,3.5,3.7])),T("restapart",first=[.3,.2],n=3,apart=True,**dict(CR,times=[8],secs=10.5)),PLAIN]
 P["four"]=[{"max":HM()+PROOF(),"se":HM()+PROOF()}]
+AP=lambda nm,**k: T(nm,how="two",apart=True,times=[3.3,3.5,3.7,3.9],**k)
+P["five"]=[{"max":HM()+[TRACE,AP("midcont",n=8),AP("lowcard",y=.75,n=8),PLAIN],"duo":HM()+[D1,TRACE,AP("read",aim="continue-reading",n=8),AP("tab",aim="Latest",n=4),PLAIN,DA],"mini":HM()+[TRACE,AP("read",aim="continue-reading",n=8),AP("card",aim="band-8",n=4),PLAIN]}]
 if __name__=="__main__": write(P[sys.argv[1]],sys.argv[2])
