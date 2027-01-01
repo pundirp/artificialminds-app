@@ -90,3 +90,18 @@ The Simulator has no Airplane Mode. I used the app's own switch for no connectio
 | Looked at it with dark, clear and tinted icons | iPhone SE, iPhone 17 Pro Max, iPad mini | The picture keeps its colors. Its border is light in default and dark, and glass in clear and tinted |
 
 My test could not tap the medium and the large widget on the Duo.
+
+## Part 7. Two screens for the store pictures
+
+Where the Light Begins in the app at `984a6a04`, with the black line below the bee and the red line right below the crow. Each is the whole screen at full size, a PNG in RGB with no alpha, at 9:41 with a full battery and full signal. No finger and no test label is in sight.
+
+| Screen | With both lines placed | Before the first move |
+|---|---|---|
+| iPhone 17 Pro, 1206 x 2622 | [iphone-lines.png](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/store/iphone-lines.png) | [iphone-rest.png](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/store/iphone-rest.png) |
+| iPad Pro 13-inch upright, 2064 x 2752 | [ipad-lines.png](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/store/ipad-lines.png) | [ipad-rest.png](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/store/ipad-rest.png) |
+
+Three things for Astra:
+
+- "Beside the crow" can also mean the line above it. These two have it there: [iphone-lines-red-above-crow.png](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/store/iphone-lines-red-above-crow.png) and [ipad-lines-red-above-crow.png](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/store/ipad-lines-red-above-crow.png). The text is the same.
+- The iPhone shows one text at a time, the one of the line that moved last. In iphone-lines.png it belongs to the red line. [iphone-lines-text-of-black.png](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/store/iphone-lines-text-of-black.png) has the text of the black line. The iPad shows both texts.
+- iPadOS draws a small curved mark in the lower right corner of the iPad screen and the app's name in its status bar. Both belong to the system, and both are in the pictures.
