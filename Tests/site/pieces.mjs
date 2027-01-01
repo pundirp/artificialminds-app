@@ -1,5 +1,6 @@
 // The acts that the walk cannot make, page by page: a finger, a clock that runs, a drawing that moves, a message that is refused.
 // Before you add one: Tests/STEWARD.md.
+import { coveredArrows, estimate, keyboard, lowTitle, pictureShare, turn, jumps, humanize } from './lib/returns.mjs';
 import crypto from 'node:crypto';
 import { awake, gallery, grammar, light, mirror, movie, reports } from './crawl/checks.mjs';
 import { FIXED } from './files-more.mjs';
@@ -46,6 +47,7 @@ const PLAY = {
       const a = s.answers[(i + (keys ? 1 : 0)) % s.answers.length]; given.push(a.label); await push(t, `.step.on [data-a="${a.key}"]`, keys);
       await t.until((n) => document.getElementById('where').textContent === `Step ${n} of 7`, i + 2); await t.pause(400);
     }
+    if (t.phone) await keyboard(t);
     // An unfinished line is there again after Back. Keep it to myself forgets it.
     await t.type('#line', 'a warm wind'); await push(t, '#back', keys); await says(t, '#where', 'Step 6 of 7', 'Back from the line'); await t.pause(400); await push(t, '#on', keys);
     await t.expect(async () => await t.at('#line').isVisible() && await t.at('#line').inputValue() === 'a warm wind', 'a line was begun, and after Back and the way on it is gone');
@@ -67,6 +69,7 @@ const PLAY = {
     if (t.phone) await t.p.setViewportSize({ width: 375, height: 548 });
     const whole = async (when) => !t.phone || await t.expect(() => t.p.evaluate(() => { const n = [...document.querySelectorAll('#guesses .n img, #guesses .n')].filter((e) => e.tagName === 'IMG' || !e.children.length).map((e) => e.getBoundingClientRect().top); return n.length > 7 && Math.min(...n) > -1 && document.getElementById('next').getBoundingClientRect().bottom <= innerHeight; }), `${when} the row of numbers and Next do not stand in the window together`);
     await push(t, '#start', keys);
+    if (!keys && !t.phone) { await t.pause(700); await coveredArrows(t, false); }
     for (const [i, c] of C.entries()) {
       let g = i % 2 ? 'human' : 'machine'; await alone(c, `card ${i + 1} does not show the words of ${c.name} alone`); await t.pause(700);          // the page takes no answer in the first moment, so that a double press on Next gives none
       await whole(`before the guess on card ${i + 1}`); await head(i); const came2 = await notYet(t, '#next', `before the guess on card ${i + 1}`, ['#stage', '#pair', '#guesses']);
@@ -87,6 +90,7 @@ const PLAY = {
   // Four words out, all back, and out again.
   [C05]: { rule: grammar, first: '#time', async play(t, keys) {
     if (t.phone) await t.p.setViewportSize({ width: 360, height: 640 });          // Put them back was missing here once
+    if (t.phone) await estimate(t);
     const F = t.facts.lifted, line = (i) => `#rows .row:nth-child(${i + 1})`, reads = (i, f) => t.expect(async () => t.same(await t.p.locator(line(i) + ' .words .vh').textContent(), f), `sentence ${i + 1} does not read "${f}"`);
     const still = t.phone ? [] : ['#board', '#ways'];          // on a phone the page grows with each word that goes, as it did
     await notYet(t, '#on', 'before a word is out', still); await notYet(t, '#back', 'before a word is out', still);
@@ -128,6 +132,7 @@ const PLAY = {
     // The warning is read before Start, and belongs to it. On a phone it also stands over it.
     await t.expect(() => t.p.evaluate((phone) => { const w = document.getElementById('warn'), s = document.getElementById('start'); return !!(w.compareDocumentPosition(s) & 4) && s.getAttribute('aria-describedby') === 'warn' && (!phone || w.getBoundingClientRect().bottom <= s.getBoundingClientRect().top && s.getBoundingClientRect().bottom <= innerHeight); }, t.phone), 'the warning does not come before Start');
     await push(t, '#start', keys);
+    if (!keys && !t.phone) await coveredArrows(t, true);
     for (const [i, c] of t.facts.changes.entries()) {
       await says(t, '#where', `Picture ${i + 1} of 3`, 'the three pictures'); const next = await notYet(t, '#next', `before picture ${i + 1} is solved`, ['#pic', '#ways']);
       const show = t.phone && !keys && await t.p.evaluate(() => { const r = document.querySelector('#acts .show')?.getBoundingClientRect(); return r && { x: r.x, y: r.y, width: r.width, height: r.height }; });
@@ -160,6 +165,15 @@ const PLAY = {
     const shut = (i) => t.p.evaluate((i) => { const r = [...document.querySelectorAll('.track')[i].children].map((e) => e.getBoundingClientRect()); return r.every((b, k) => !k || b.left - r[k - 1].right < 1.5); }, i);
     await t.expect(async () => !await shut(0) && !await shut(1) && !await shut(2), 'a strip has no gaps to close'); const end = await notYet(t, '#next', 'before the gaps are closed', ['#strips', '#gaps']);
     await push(t, '.strip:nth-child(1) .track', keys); await t.expect(async () => await shut(0) && !await shut(1), 'a press on the first strip does not close its gaps alone');
+    if (!keys) {
+      await t.pause(400);
+      // Both clicks in the same task so a slow machine cannot turn this into two slow taps.
+      await t.p.evaluate(() => { const strips = document.querySelectorAll('.strip .track'); strips[0].click(); strips[1].click(); });
+      await t.expect(async () => !await shut(0) && await shut(1), 'One of two quick presses on different strips was lost');
+      await t.pause(400);
+      await t.p.evaluate(() => { const strips = document.querySelectorAll('.strip .track'); strips[0].click(); strips[1].click(); });
+      await t.expect(async () => await shut(0) && !await shut(1), 'The two strips did not return to their previous state');
+    }
     await t.pause(400); await push(t, '#gaps', keys); await t.expect(async () => await shut(0) && await shut(1) && await shut(2), 'Close all the gaps leaves gaps'); await end();
     await t.pause(400); await push(t, '#next', keys); await shows(t, '#result'); await says(t, '#mh', 'You found 2 of 3 changes', 'the score');
     await t.expect(async () => (await t.words('#three li:nth-child(2)')).includes('two hints'), 'the last screen forgets the two hints');
@@ -180,6 +194,7 @@ test('site-experiments', { pages: Object.keys(PLAY), on: [COMPUTER, PHONE], limi
   if (t.page !== C05 && t.page !== C08) { await t.pause(700); await push(t, PLAY[t.page].first + ' button', false); await t.expect(async () => !await t.at(PLAY[t.page].first).isVisible(), 'a second visit does not start'); }
   // Safari's engine breaks when a page is left while its pictures are on their way (reader.mjs): 8 of 120 times here, and 0 of 120 with the wait.
   await t.arrived(); await t.p.goto(t.base + 'about/about.html', { waitUntil: 'load' }); await t.arrived(); await t.p.goBack({ waitUntil: 'load' }); await t.arrived(); await anew(t, 'after another page and Back');
+  if (t.phone && t.page === C03) await lowTitle(t);
   if (t.phone) return;
   // The second reader. Nothing moves by itself for longer than an eye can tell.
   await t.open(t.page, { calm: true });
@@ -275,6 +290,11 @@ async function marker(t, ids) {
     const from = await middle(t, '#tick'); let off = 0; const far = async () => { off = Math.abs((await middle(t, '#tick')).x - Math.min(Math.max(to, line.x + 12), line.x + line.width - 12)); };
     if (t.touch) await t.fingerDrag({ x: from.x, y }, { x: to, y }, { hold: async () => { for (let k = 0; k < 20; k++) { await far(); if (off < 9) break; await t.pause(80); } } }); else {
       const m = t.p.mouse; await m.move(from.x, y); await m.down(); for (let k = 1; k <= 14; k++) { await m.move(from.x + (to - from.x) * k / 14, y + (k % 3)); await t.pause(12); 
+        if (k === 5) {
+          const stopped = await t.p.evaluate(() => !document.querySelector('#measure').dispatchEvent(
+            new MouseEvent('contextmenu', { button: 2, buttons: 3, bubbles: true, cancelable: true })));
+          await t.expect(stopped, 'A second mouse button opens the context menu during a drag');
+        }
         // The browser lets go of the pointer now and then, and the window loses the focus: the hand still holds the marker.
         if (k === 7) await t.p.evaluate(() => { window.dispatchEvent(new Event('blur')); const m = document.getElementById('measure'); for (const id of [1, 2]) try { m.releasePointerCapture(id); } catch { /* it does not have it */ } }); }
       for (let k = 0; k < 20; k++) { await t.pause(60); await far(); if (off < 9) break; } await m.up();
@@ -293,6 +313,7 @@ test('site-gallery-finger', { pages: GALLERY, on: [PHONE, 'chromium 375', COMPUT
   const ids = Object.keys(t.facts.pictures);
   await t.open(t.page + '#' + ids[6]);
   if (!await t.expect(async () => await isOpen(t) && await loaded(t), 'a picture opened by its address does not show')) return;
+  if (!t.touch) await pictureShare(t);
   await t.pause(600); await marker(t, ids); t.did(); if (!t.touch) return;
   await t.open(t.page + '#' + ids[6]); await t.p.reload({ waitUntil: 'load' }); await loaded(t); await t.pause(600);
   const y = t.p.viewportSize().height * .45, W = t.width;
@@ -304,6 +325,18 @@ test('site-gallery-finger', { pages: GALLERY, on: [PHONE, 'chromium 375', COMPUT
   await t.expect(async () => await isOpen(t), 'after two swipes the picture is closed');
   t.did();
 });
+// A walk at one size cannot see a new column count. It also waits between presses.
+const BOOKS = 'AI-future-canon/ai-future-canon.html', STORY = 'did-ai-write-this/a-likely-story.html';
+test('site-turn-and-repeat', { pages: [BOOKS, ...GALLERY, STORY], on: [COMPUTER, PHONE], later: true }, async (t) => {
+  await t.open(t.page, { calm: true });
+  if (t.page === STORY) await humanize(t);
+  else {
+    if (t.page === BOOKS) await jumps(t);
+    await turn(t, t.page === BOOKS ? '.card' : '#gallery > *', t.page === BOOKS ? 7 : 19);
+  }
+  t.did();
+});
+
 // The list of the minds: a tap opens it, and a tap elsewhere closes it.
 test('site-names-of-minds', { pages: ['stillpoint/stillpoint.html'], on: [PHONE] }, async (t) => {
   await t.open();
@@ -385,6 +418,16 @@ async function pins(t) {
     t.before = '(' + PINS + ')(); (' + WAIT + ')();'; await t.open(); await t.p.setViewportSize({ width, height }); await t.again(); const l = [];
     for (let i = 0; i < n; i++) { await go(i, 150); l.push(await t.p.evaluate(INK, [await shot(i)])); }
     await t.expect(l.every((x) => x <= 12), `a card that waits for its pin shows one already${where}: ${l.join(', ')} dark points stand in its place`, { key: `WAITS${where}` });
+    // Feed the existing observer a card with only the pin strip in view.
+    // The drawing must start on this callback, before the 400 ms fallback.
+    const immediate = await t.p.evaluate(q => {
+      const c = document.querySelectorAll(q)[3], { width, height } = c.getBoundingClientRect();
+      const visible = width * .11, r = new DOMRect(0, innerHeight - visible, width, height);
+      for (const o of window.siteTestSeen) if (o.on.has(c)) o.f([{ target: c, isIntersecting: true,
+        boundingClientRect: r, intersectionRatio: visible / height, intersectionRect: new DOMRect(0, r.y, width, visible) }], o);
+      return window.siteTestPins.runs[3] === 1;
+    }, CARDS);
+    await t.expect(immediate, 'The whole pin is in view but it waits for more of the card' + where);
     await go(0, 200); await t.p.evaluate((q) => { const c = document.querySelector(q), r = c.getBoundingClientRect(); for (const o of window.siteTestSeen) if (o.on.has(c)) o.f([{ target: c, isIntersecting: true, intersectionRatio: 1, boundingClientRect: r, intersectionRect: r }], o); for (const a of c.getAnimations({ subtree: true })) { a.pause(); a.currentTime = 484; } }, CARDS); await t.pause(250);
     const ink = await t.p.evaluate(INK, [paper[width][0][0]]), by = await t.p.evaluate(INK, [paper[width][0][0], await shot(0)]); console.log(`pins ${width} ${t.engine}: waiting ${l.join(',')}, the pin on the paper has ${ink}, at 484 ms ${by} of them are other`);
     await t.expect(by <= ink * (width === 375 ? .55 : .35), `the drawn pin does not lie on the one on the paper when it is closed${where}: ${by} dark points are other, and the pin has ${ink}`, { key: `CLOSED${where}` });
@@ -404,13 +447,21 @@ async function pins(t) {
   // A card that comes to rest with less than half of it in sight, but with the place of its pin, and a card in a window too low to hold half of one.
   await t.open(); await t.p.evaluate(([q, i]) => { const r = document.querySelectorAll(q)[i].getBoundingClientRect(); scrollTo({ top: r.top + scrollY - innerHeight + r.height * .42, behavior: 'instant' }); }, [CARDS, 3]); await t.pause(1800);
   await t.expect((await runs())[3] === 1, `${name(3)} rests at the foot of the window with the place of its pin in sight, and has no pin`, { key: 'REST' });
-  // With 31 percent in sight the place of the pin, which ends at 29, is in sight and empty until the reader goes on: a small known gap of the page. Then
-  // the card is fastened, and once.
-  await t.open(); await t.p.evaluate(([q, i]) => { const r = document.querySelectorAll(q)[i].getBoundingClientRect(); scrollTo({ top: r.top + scrollY - innerHeight + r.height * .31, behavior: 'instant' }); }, [CARDS, 3]); await t.pause(1800); const low = (await runs())[3]; await go(3, 1500);
+  // A fully visible pin must not wait for another scroll.
+  await t.open(); await t.p.evaluate(([q, i]) => { const r = document.querySelectorAll(q)[i].getBoundingClientRect(); scrollTo({ top: r.top + scrollY - innerHeight + r.height * .31, behavior: 'instant' }); }, [CARDS, 3]); await t.pause(1800); const low = (await runs())[3];
+  await t.expect(low === 1, 'No pin before scrolling on from 31 percent visibility');
+  await go(3, 1500);
   await t.expect((await runs())[3] === 1, `${name(3)} rested with 31 percent in sight and moved ${low} times, and ${(await runs())[3]} times when the reader went on`, { key: 'REST low' });
   await t.open(); await t.p.setViewportSize({ width: 667, height: 110 }); await t.again(); for (const i of [0, STRUCK]) await go(i, 1500); await t.expect((await runs()).slice(0, 2).every((x) => x === 1), 'in a very low window, as with large letters on a phone on its side, a card is never fastened', { key: 'LOW' });
   // The pencil waits until the drawn pin is gone.
   const ends = await t.p.evaluate(() => [window.siteTestPins.pin, window.siteTestPins.pencil]); await t.expect(ends[0] < ends[1], ends.every(Number.isFinite) ? `the pencil on Ellen's card starts ${Math.round(ends[0] - ends[1])} thousandths of a second before the pin is done` : "on Ellen's card the pin or the pencil never moves", { key: 'ORDER' });
+  await t.p.setViewportSize({ width: 375, height: 667 });
+  await t.p.evaluate(() => { const root = document.documentElement; root.style.fontSize = 2 * parseFloat(getComputedStyle(root).fontSize) + 'px'; });
+  const shape = await t.p.evaluate(q => [...document.querySelectorAll(q)].every(c => {
+    const r = c.getBoundingClientRect(), paper = getComputedStyle(c, '::before');
+    return r.width > 0 && Math.abs(parseFloat(paper.borderTopWidth) - .11 * r.width) < 2 && paper.borderImageSource !== 'none';
+  }), CARDS);
+  await t.expect(shape, 'The printed pin stretches with the text instead of keeping its proportions');
   // High contrast, and a browser that cannot move things: the script stays out, and the paper has its pin and the wrong time its line.
   const crossed = () => t.p.evaluate(([q, i]) => getComputedStyle(document.querySelectorAll(q)[i].querySelector('s')).textDecorationLine.includes('line-through'), [CARDS, STRUCK]);
   for (const [says, before] of [['in high contrast', null], ['in a browser that cannot move things', '(' + PINS + ')(); delete Element.prototype.animate;']]) {

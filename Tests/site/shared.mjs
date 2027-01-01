@@ -1,4 +1,5 @@
 // What many pages share and a walk cannot do: the keyboard, the bar that hides, a search that ends on another page, a wrong address.
+import { largeBar } from './lib/returns.mjs';
 import { THREE } from './crawl/pages.mjs';
 import { inside, words } from './lib/site.mjs';
 import { COMPUTER, PHONE, test } from './lib/tests.mjs';
@@ -43,8 +44,11 @@ test('site-bar', { pages: THREE, on: [COMPUTER, PHONE, 'firefox 1280'], later: t
   if (tall > 700) {
     for (let i = 0; i < 8; i++) { await t.p.evaluate(() => scrollBy({ top: 70, behavior: 'instant' })); await t.pause(40); }
     await t.expect(async () => await t.until(() => document.querySelector('.am-band').getBoundingClientRect().bottom <= 2, null, 2500), 'the bar at the top stays over the words while the reader scrolls down');
+    await t.expect(() => t.p.evaluate(() => +getComputedStyle(document.querySelector('.am-band')).opacity === 0),
+      'The hidden bar still paints behind the clock');
     await t.band();
   }
+  if (t.page === 'index.html' && t.engine === 'chromium') { await largeBar(t); await t.open(); }
   const glass = await t.p.evaluate(() => [...document.querySelectorAll('a[aria-label="Search the site"]')].map((a) => a.getAttribute('href')));
   await t.expect(glass.length && glass.every((h) => { const to = inside(h, t.page); return to && to.file === 'site-map/site-map.html' && to.hash === 'search'; }), `the search sign in the bar leads to ${glass.join(', ') || 'nothing'}, and not to the open search`);
   const home = t.p.locator('.am-band-home');

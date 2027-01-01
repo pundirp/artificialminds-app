@@ -63,6 +63,60 @@ def p(name,test,page='',engine='chromium',other=''):
     def keep(f): P.append((name,test,page,engine,other,f)); return f
     return keep
 
+# 31 December. Each mutation removes one protection on the reader's path.
+@p('Dec31: Arrow guesses through a panel','site-experiments',C03)
+def _(s): s.sub(C03,'if(covered()||game.hidden','if(game.hidden')
+
+@p('Dec31: Arrow moves the aim behind a panel','site-experiments',C09)
+def _(s): s.sub(C09,'if(covered()||state!==','if(state!==')
+
+@p('Dec31: A second strip loses its press','site-experiments',C09)
+def _(s): s.sub(C09,'if(lastStrip<0||lastStrip===i){if(tooSoon())return;}else movedAt=performance.now();','if(tooSoon())return;')
+
+@p('Dec31: The top of the name is cut off','site-experiments',C03,'webkit')
+def _(s): s.sub(C03,'if(Math.min(y,end)>h.top&&Math.min(y,end)<h.bottom){','if(false){')
+
+@p('Dec31: The keyboard covers the end of the button at zoom','site-experiments',C01,'webkit')
+def _(s): s.sub(C01,'h=vv?vv.height:innerHeight,full=', 'h=vv?vv.height*vv.scale:innerHeight,full=')
+
+@p('Dec31: The absent button crowds the time estimate','site-experiments',C05,'webkit')
+def _(s): s.sub(C05,'.ways:has(>#time:not([hidden]))>#on[aria-disabled=true]{display:none}', '')
+
+@p('Dec31: The turn loses the book','site-turn-and-repeat',CANON)
+def _(s): s.sub(CANON,'if (!kept || Date.now() >= busyTill) return;', 'if (true) return;')
+
+@p('Dec31: The turn loses the picture','site-turn-and-repeat',COL)
+def _(s): s.sub(COL,"if(!kept || Date.now() >= busyTill || box.classList.contains('open')) return;",'return;')
+
+@p('Dec31: Another tap after a jump opens the book beneath it','site-turn-and-repeat',CANON)
+def _(s): s.sub(CANON,"root.classList.add('just-jumped')","void 0")
+
+@p('Dec31: A second tap unfolds the humanized text','site-turn-and-repeat',STORY)
+def _(s): s.sub(STORY,'if(e.detail && fresh){','if(false){')
+
+@p('Dec31: The context menu interrupts the marker','site-gallery-finger',COL)
+def _(s): s.sub(COL,'if(scrubbing) e.preventDefault();','')
+
+@p('Dec31: The picture share card loses its source','site-gallery-finger',COL)
+def _(s): s.sub(COL,'<span>Still Point Gallery<i>,</i></span> <span>artificial-minds.org</span>','<span>Artist</span>')
+
+@p('Dec31: The pin waits for half the card','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,'if(place(r))start(c);else rest(c,part(r));','if(r.top+r.height*.5<=innerHeight)start(c);else rest(c,part(r));')
+
+@p('Dec31: Text pulls the pin out of shape','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,'border-width:calc(var(--w)*.11) 0 calc(var(--w)*.083333);','border-width:4rem 0 3rem;')
+
+@p('Dec31: The hidden band still paints','site-bar',LORA)
+def _(s): s.sub(LORA,'var(--am-top, 0px)));opacity:0;pointer-events:none}', 'var(--am-top, 0px)))}')
+
+@p('Dec31: The bar is too wide at double text','site-bar',HOME)
+def _(s):
+    for w in (279,229):
+        s.sub(HOME,'@media (max-width:%dpx){.am-band-' % w, '@media (max-width:1px){.am-band-')
+
+@p('Dec31: The address no longer fits the share card','site-bar',HOME)
+def _(s): s.sub(HOME,'#share-panel .sp-what{display:flex;flex-wrap:wrap;gap:.4rem .9rem}', '')
+
 # ---- the second verifier's 39 wrong results
 @p('A1: Canon: the open book shows the praise written for the next book','site-outcomes',CANON)
 def _(s): s.sub(CANON,"(b.reviews || []).forEach","((BOOKS[Object.keys(BOOKS)[(Object.keys(BOOKS).indexOf(id)+1)%70]]).reviews || []).forEach")
@@ -339,9 +393,9 @@ def _(s): s.sub(FINCH,"if(drawn&&inSight[i])continue;",""); s.sub(FINCH,"c.class
 @p('Pins: on a phone on its side no card is fastened','site-moving-drawings',FINCH)
 def _(s): s.sub(FINCH,"  if(!c.classList.contains('waiting'))return;","  if(innerHeight<400||!c.classList.contains('waiting'))return;")
 @p('Pins: a card that rests at the foot of the window has no pin','site-moving-drawings',FINCH)
-def _(s): s.sub(FINCH,"else if(v.height)rest(c,place(r));","")
+def _(s): s.sub(FINCH,'if(place(r))start(c);else rest(c,part(r));','if(r.top+r.height*.5<=innerHeight)start(c);')
 @p('Pins: in a very low window no card is fastened','site-moving-drawings',FINCH)
-def _(s): s.sub(FINCH,"Math.min(r.height,innerHeight)/2","r.height*.8"); s.sub(FINCH,"else if(v.height)rest(c,place(r));","else if(v.height&&innerHeight>300)rest(c,place(r));")
+def _(s): s.sub(FINCH,'if(!seen)continue;', 'if(!seen||innerHeight<=300)continue;')
 @p('Pins: the pencil starts before the pin is done','site-moving-drawings',FINCH)
 def _(s): s.sub(FINCH,"{duration:360,delay:655,","{duration:360,delay:300,")
 @p('Pins: in high contrast the cards move','site-moving-drawings',FINCH)

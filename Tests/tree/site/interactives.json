@@ -1,5 +1,8 @@
 { "product": "site", "area": "What a visitor presses", "order": 3,
   "behaviours": [
+    { "id": "web-turn-and-repeat",
+      "says": "A turn keeps the same book or picture in sight. An immediate second press after a jump or Humanize opens nothing else.",
+      "tests": [{ "level": "site", "kind": "page", "test": "Tests/site/pieces.mjs#site-turn-and-repeat" }] },
     { "id": "web-acts-as-before",
       "says": "Every control of every page, pressed, typed in, dragged and pointed at in every order of two, shows what it showed before the last publish, or the change is told in words.",
       "tests": [{ "level": "site", "kind": "walk", "test": "Tests/site/crawl/outcomes.mjs#site-outcomes" }] },
