@@ -26,9 +26,9 @@ def keys22():   # with the menu open the arrows belong to nobody in Human or Mac
     say(js("var b=[].filter.call(document.querySelectorAll('button'),function(b){return b.textContent.trim()=='Start'})[0];b&&b.click();return !!b")); time.sleep(1.5)
     N="return [document.querySelectorAll('[aria-pressed=true]').length,document.body.innerText.replace(/\\s+/g,' ').slice(0,200),!!document.querySelector(':popover-open')]"
     a=js(N); b=js("var r=document.querySelector('.am-burger').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]"); H("go 200 "+P(*b),"w 100","d","w 60","u","w 700"); m=js(N); H("key 123","w 500","key 124","w 500"); c=js(N); H("key 53","w 500","key 123","w 900"); d=js(N); say("  before",a); say("  menu open",m); say("  arrows with the menu open",c,"NOTHING HAPPENED" if m==c else "CHANGED"); say("  menu shut, left arrow",d)
-def pics22():   # the bare engine, where a picture of a page is not white: Figure 9 and each corrected place, wide and narrow
+def pics22(sizes=(("wide",1100,760),("mid",600,700))):   # the bare engine, where a picture of a page is not white: Figure 9 and each corrected place, wide and narrow
     sh("swiftc","-swift-version","5","-O",".github/duet/web.swift","-o",".duet/web",t=240); import mac14; w=mac14.E(); F=json.load(open(".github/duet/finds.json"))
-    for name,wd,ht in(("wide",1100,760),("mid",600,700)):
+    for name,wd,ht in sizes:
         w.do("POST","/window/rect",{"width":wd,"height":ht}); 
         for f,l in F.items():
             for x in l:
@@ -38,6 +38,7 @@ def pics22():   # the bare engine, where a picture of a page is not white: Figur
             if r[2]=="FIND" and (r[4]!="there" or "WIDER" in str(r) or r[10:]): say("    ",name,json.dumps(r[3:],ensure_ascii=False)[:300])
         say("  ",name,"places found",len([r for r in SPY if r[2]=="FIND" and r[4]=="there"]),"of",len([r for r in SPY if r[2]=="FIND"])); SPY.clear()
     w.p.kill()
+JOBS["phone22"]=lambda: pics22((("phone",375,640),("tablet",744,1000)))
 JOBS.update(jump22=jump22,widths=widths,keys22=keys22,pics22=pics22)
 if __name__=="__main__":
     start()

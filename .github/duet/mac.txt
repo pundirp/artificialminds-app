@@ -1,4 +1,4 @@
 Brief 22, job 4, in real Safari
 set: xcode-27 mac22.py second jump22 widths keys22
-set: xcode-27 mac22.py pics22
-try 1
+set: xcode-27 mac22.py phone22
+try 2
