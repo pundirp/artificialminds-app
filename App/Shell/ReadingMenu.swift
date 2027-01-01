@@ -165,6 +165,11 @@ struct ReadingBar: View {
             if let contents { icon("am-contents", Words.contents, plays: contentsPlays) { contentsPlays += 1; contents() } }
             else {
                 icon("am-search", Words.search, plays: searchPlays) {
+                    // Command-F can bypass the first responder and invoke the button directly.
+                    if Opening.shared.coversHome && !UIAccessibility.isVoiceOverRunning {
+                        Opening.shared.input("a key")
+                        return
+                    }
                     searchPlays += 1
                     model.searchPlace = nil
                     if back == nil { model.showSearch = true }

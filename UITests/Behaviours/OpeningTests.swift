@@ -89,6 +89,18 @@ final class OpeningTests: FingerCase {
         XCTAssertFalse(left.stands, "nothing of it stands over Home then")
     }
 
+    /// The opening told to stop at a moment before the lift: its clock stands there. A dot that still moves can change less than 0.2
+    /// percent of what is looked at, so a picture that seems at rest does not say that the opening has stopped.
+    private func waitForTheStop(at moment: Int, file: StaticString = #filePath, line: UInt = #line) -> (clock: XCUIElement, goal: String) {
+        let clock = any("app-trace-arrival"), goal = "arrival \(3120 + moment)"
+        var observed = "no frame"
+        until("freeze at \(goal), saw \(observed)", within: 12, file: file, line: line) {
+            observed = clock.exists ? clock.label : "no frame"
+            return observed == goal
+        }
+        return (clock, goal)
+    }
+
     /// The opening is stopped at five of its moments. Where the top of an i stands at rest there is paper while its dot presses it down: on
     /// the first i 43 milliseconds after its dot lands at 2445, on the last after 2475 and on the middle one after 2565. Before and at the
     /// end all three stand whole. The d beside them never moves: it says that the name is there. The numbers are places in the drawing of
@@ -96,6 +108,7 @@ final class OpeningTests: FingerCase {
     func testEachLetterGivesUnderItsDot() {
         for (moment, gives) in [(-730, nil), (-632, 0), (-602, 2), (-512, 1), (-17, nil)] as [(Int, Int?)] {
             launch(.fresh, Self.asked + ["-uiTestingOpeningAt", "\(moment)"])
+            let (clock, goal) = waitForTheStop(at: moment)
             let name = told().name, k = name.width / 2203
             XCTAssertGreaterThan(name.width, 100, "the app tells where its name stands")
             func ink(_ middle: Double) -> Double {
@@ -104,6 +117,7 @@ final class OpeningTests: FingerCase {
             until("the letters show at \(moment)", within: 15) { ink(2025) > 0.8 }
             settledLook(name)
             let i = [547, 981, 1664].map { ink($0) }
+            XCTAssertEqual(clock.label, goal, "the requested frame is held")
             say("the i's at \(moment): \(i)")
             for n in 0..<3 where gives == nil || gives == n {
                 if gives == n { XCTAssertLessThan(i[n], 0.3, "at \(moment) i number \(n + 1) gives way under its dot") } else {
@@ -150,14 +164,7 @@ final class OpeningTests: FingerCase {
         let red = { (r: Int, g: Int, b: Int) in r > 90 && r - max(g, b) > 70 }, cream = { (r: Int, g: Int, b: Int) in min(r, g) > 120 }, dark = { (r: Int, g: Int, b: Int) in max(r, g, b) < 60 }
         func stands(_ moment: Int) -> (all: CGRect, shot: UIImage) {
             launch(.fresh, Self.asked + ["-uiTestingOpeningAt", "\(moment)"])
-            // A moving dot can change less than 0.2 percent of a whole screen. Wait for
-            // the clock first, then let the captured frame settle before measuring ink.
-            let clock = any("app-trace-arrival"), goal = "arrival \(3120 + moment)"
-            var observed = "no frame"
-            until("freeze at \(goal), saw \(observed)", within: 12) {
-                observed = clock.exists ? clock.label : "no frame"
-                return observed == goal
-            }
+            let (clock, goal) = waitForTheStop(at: moment)
             let all = window
             settledLook(all)
             XCTAssertEqual(clock.label, goal, "the requested frame is held")
@@ -219,11 +226,16 @@ final class OpeningTests: FingerCase {
         sleep(4)                             // it plays for a while first, or one that starts again at the turn would look the same
         turn(.landscapeLeft)
         let whole = window
-        let moving = latest("while the name is still coming")
-        say(String(format: "Latest after %.2f s with no opening, %.2f s in the middle of one", still, moving))
-        XCTAssertLessThan(moving, still + 0.8, "a tap waits for no opening")
+        tap(tab("Latest"), "Latest beneath the bouncing dots")
+        until("the first tap removes the white cover") { any("app-trace-opening").label.contains("stands no") }
         let cut = told()
         XCTAssertTrue(cut.ended.hasPrefix("a finger"), "the finger ends it, and not '\(cut.ended)'")
+        XCTAssertLessThan(cut.at, 0, "the finger landed during the bounce")
+        XCTAssertGreaterThanOrEqual(cut.at, -1940, "the television had cleared")
+        sleep(1)
+        XCTAssertFalse(tab("Latest").isSelected, "a tap on white cannot select the hidden tab")
+        XCTAssertTrue(tab("Home").isSelected)
+        _ = latest("with the white cover dismissed")
         XCTAssertGreaterThan(cut.of, 400, "it had played for a while")
         // It lags a little behind the time that went by: it skips nothing while the app is busy, as it is in a turn. One that starts again at
         // the turn has a third of that time.
@@ -247,6 +259,17 @@ final class OpeningTests: FingerCase {
         XCTAssertFalse(tab("Latest").isSelected, "a tap on the television does nothing on the Home that it hides")
         _ = latest("once the television is gone")
 
+        // Freeze during the lift. This very first tap must still reach Latest.
+        launch(.fresh, Self.asked + ["-uiTestingOpeningAt", "350"])
+        until("the name has started to lift") {
+            any("app-trace-arrival").label == "lifting"
+        }
+        let moving = latest("during the lift")
+        say(String(format: "Latest after %.2f s without the opening, %.2f s during the lift", still, moving))
+        XCTAssertLessThan(moving, still + 0.8, "a tap after the lift starts waits for no opening")
+        endedBy("a finger")
+        XCTAssertGreaterThanOrEqual(told().at, 2010)
+
         // An iPad has a trackpad and keys too.
         if isPad {
             turn(.portrait)
@@ -256,6 +279,7 @@ final class OpeningTests: FingerCase {
             launch(.fresh, Self.slowly)
             scrollByTrackpad(-120)
             endedBy("a scroll")
+            XCTAssertLessThan(told().at, 0, "the scroll came before the lift")
             try needsTheTestKeyboard()
             launch(.fresh, Self.slowly)
             press(.right)

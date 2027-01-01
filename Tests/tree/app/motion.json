@@ -38,7 +38,7 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/OpeningTests/testItBeginsWithTheTelevisionOfTheIcon", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
     { "id": "opening-gives-way",
-      "says": "A finger, a scroll or a key ends the opening at once and does its job, and a turn does not start it again. While the television stands there a tap ends it and does nothing else.",
+      "says": "Until the lift a finger, scroll or key dismisses the opening without acting on hidden Home. From the lift it also does its job. A turn never restarts the opening.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/OpeningTests/testWhateverTheReaderDoesEndsItAtOnce", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
   ] }

@@ -303,7 +303,7 @@ struct PlainTabsProbe: View {
 private struct OpeningFrameTrace: View {
     var body: some View {
         // Verbatim: a number in a localized text gets its thousands comma.
-        Text(verbatim: "arrival \(Int(Opening.shared.arrival))")
+        Text(verbatim: Opening.shared.lifts ? "lifting" : "arrival \(Int(Opening.shared.arrival))")
             .font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
             .accessibilityIdentifier("app-trace-arrival")
     }
