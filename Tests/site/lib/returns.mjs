@@ -82,7 +82,8 @@ export async function pictureShare(t) {
 // column count makes an unchanged scroll offset a poor substitute for a place.
 export async function turn(t, selector, index) {
   await t.p.setViewportSize({ width: 375, height: 740 });
-  await t.pause(800);
+  // The page holds its place for 2.2 seconds after a change of width, and would pull the scroll to the item back.
+  await t.pause(2300);
   const item = t.p.locator(selector).nth(index);
   // scrollIntoView honours the page's scroll padding. Use the actual viewport midpoint.
   const offset = () => item.evaluate(e => {
