@@ -70,7 +70,7 @@ P["flicks"]=[{"se":[H("flicks","flicks",n=3,k=10)],"duo":[H("flicks","flicks",n=
  {"se":[H("flicks","likely",title="A Likely Story",n=2,k=10)],"duo":[H("rows","lik",title="A Likely Story",n=5)],**P["tint"][1]},
  {q:[H("safari","live",path=CAM,near="conclusion",first="How the adapters",n=5),H("safari","livelik",path=LIK,first="Most-visited",n=5)] for q in("se","max")}]
 P["flicks2"]=[{"se":[H("flicks","flicks",n=3,k=10)],"duo":[H("flicks","flicks",n=3,k=10)],"max":[H("rows","lik",title="A Likely Story",n=8)]},
- {"se":[H("safari","live",path=CAM,near="conclusion",first="How the adapters",n=5),H("safari","livelik",path=LIK,first="Most-visited",n=5)],"max":[H("safari","live",path=CAM,near="conclusion",first="How the adapters",n=5),H("safari","livelik",path=LIK,first="Most-visited",n=5)],"duo":[H("flicks","likely",title="A Likely Story",n=2,k=10)]}]
+ {"se":[H("safari","livelik",path=LIK,near="summary",first="Most-visited",n=6)],"max":[H("safari","livelik",path=LIK,near="summary",first="Most-visited",n=6)],"duo":[H("flicks","likely",title="A Likely Story",n=2,k=10)]}]
 P["end"]=[{"end":[]}]
 def write(rounds,out):
     os.makedirs(out,exist_ok=True)

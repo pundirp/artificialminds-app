@@ -1,8 +1,8 @@
-Brief 22, job 2: flicks through the appendix, Safari
+Brief 22, job 2: flicks through the appendix, and Safari
 app: 4a9df21c
 devices: se duo max
 commit: 4a9df21c0f2c3a69ae741a52eb41084906aaa5cc
 site: 2c2e3588185cf8874196ac2c2dd738f9b0e0c07e
 wait: 120
 where: mac
-try: 001648
+try: 002634
