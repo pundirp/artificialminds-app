@@ -56,7 +56,7 @@ struct GlossArrival: View {
                 var cord = Path()
                 cord.move(to:CGPoint(x:195-165*reach,y:614))
                 cord.addCurve(to:CGPoint(x:195+165*reach,y:614),control1:CGPoint(x:195-105*reach,y:y),control2:CGPoint(x:195+105*reach,y:y))
-                context.stroke(cord,with:.color(Theme.ink),style:StrokeStyle(lineWidth:2,lineCap:.round))
+                context.stroke(cord,with:.color(.clear),style:StrokeStyle(lineWidth:2,lineCap:.round))
             }
             for i in 0..<3 {
                 let a = Trampoline.dot(i,t)
