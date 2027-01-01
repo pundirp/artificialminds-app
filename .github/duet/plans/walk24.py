@@ -13,6 +13,8 @@ LIFT=lambda x="",aims=("Latest","band-2"),n=6: [TRACE]+[T("lift%s%d"%(x,i),aim=a
 KEYS=lambda: [TRACE,T("keyshort",how="keys",times=[3.3,3.7,4.1],gap=.05),T("keylong",how="keys",times=[3.3,3.7,4.1],gap=.25),T("keyred",how="keys",times=[1.5,2.0],gap=.15),T("keylift",how="keys",lift=2280,n=4,times=[4.6],gap=.1),PLAIN]
 D1=HOST("display","1"); D3=HOST("display","3"); DA=HOST("display","any")
 P["one"]=[{"max":HM()+ONE(),"se":HM()+ONE(),"duo":HM()+[D1]+ONE(),"mini":HM()+ONE()},
- {"max":[READY(),GO("go",20)],"se":[READY()]+LIFT(),"duo":[DUO(180),D3,READY()]+ONE("w")+[DUO(0),DA],"mini":[READY(),GO("go",10)]+KEYS()}]
-P["two"]=[{"max":HM()+LIFT()+TWO(),"se":HM()+TWO(),"duo":HM()+[D1]+LIFT()+TWO()+[DA],"mini":HM()+LIFT()+TWO()}]
+ {"max":[READY(),GO("go",20)],"se":[READY()]+LIFT("",("continue-reading",)),"duo":[DUO(180),D3,READY()]+ONE("w")+[DUO(0),DA],"mini":[READY(),GO("go",10)]+KEYS()}]
+AIM=lambda x,a: T("aim"+x,aim=a)   # ten times on a thing that can be pressed, where the middle of the screen has none
+P["two"]=[{"max":HM()+LIFT(),"se":HM()+[AIM("read","continue-reading")]+TWO(),"duo":HM()+[D1]+LIFT(),"mini":HM()+[AIM("read","continue-reading")]+LIFT()},
+ {"max":[READY()]+TWO(),"se":[READY()]+LIFT("",("continue-reading",)),"duo":[D1,READY()]+TWO()+[DA],"mini":[READY()]+TWO()+[AIM("band","band-8"),TRACE,T("command",how="keys",codes=[227],times=[3.3,3.7,4.1]),T("f",how="keys",codes=[9],times=[3.5,3.9]),T("keywhite",how="keys",times=[3.2,3.4,3.6,3.8],gap=.15),PLAIN]}]
 if __name__=="__main__": write(P[sys.argv[1]],sys.argv[2])

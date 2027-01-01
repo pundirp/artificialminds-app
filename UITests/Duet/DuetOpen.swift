@@ -16,7 +16,7 @@ final class DuetOpen {
     private var ours: XCUIApplication { XCUIApplication(bundleIdentifier: "org.artificial-minds.app") }
     private func at(_ x: Double, _ y: Double) -> XCUICoordinate { board.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
     private var byTool = false
-    private var words = "plain"
+    private var words = "plain", words2 = "plain"   // the switches of a start by the tool, and by the icon
 
     private func homeScreen() { XCUIDevice.shared.press(.home); nap(0.9); if ours.state == .runningForeground { board.activate(); nap(1.2) } }
     private func there() -> XCUIElement? {
@@ -120,7 +120,7 @@ final class DuetOpen {
         let px = Double(p.x), py = Double(p.y)
         let under = t.filter { $0.f.contains(p) && [.button, .link, .cell].contains($0.kind) }.map { "\($0.id.isEmpty ? String($0.label.prefix(30)) : $0.id) \(box($0.f))" }
         said += ", finger at \(Int(p.x)),\(Int(p.y)), under it on Home: " + (under.isEmpty ? "nothing to press" : under.joined(separator: " and "))
-        say("      " + said + "; " + open(t)); shot(name + "-rest")
+        let rest = open(t); say("      " + said + "; " + rest); shot(name + "-rest")
         var d = times[0], counts: [String: Int] = [:]
         for k in 1...max(1, n) {
             let id = "op-\(name)-\(k < 10 ? "0" : "")\(k)"; if lift == nil { d = times[(k - 1) % times.count] }
@@ -132,7 +132,7 @@ final class DuetOpen {
             default: if own { finger([(0, px, py)]) } else { at(px / wide, py / high).tap() }
             }
             let b = clock - t0; wait(t0, max(secs, b + 2.5))
-            t = things(); let st = open(t), tr = trace(t); shot("\(name)-\(k)-end"); if filmed { _ = host("cut") }
+            t = things(); let st = open(t), tr = trace(t); shot("\(name)-\(k)-end")
             var more = ""
             if how == "keys", (s["again"] as? Bool) ?? true {   // and once more where Home stands
                 keys(codes, gap); nap(2); let u = open(things()); more = "; the same keys again: " + u; shot("\(name)-\(k)-again"); counts["again " + u, default: 0] += 1
@@ -142,6 +142,8 @@ final class DuetOpen {
             if let want = lift?.doubleValue {   // the next one nearer to the moment that is asked for
                 if let r = tr.range(of: #"at -?\d+"#, options: .regularExpression), let x = Double(tr[r].dropFirst(3)) { let ms = x < 0 ? 2000 + x : x; d += tr.contains("ended done") ? -0.3 : max(-0.6, min(0.6, (want - ms) / 1000)) * 0.8 } else { d -= 0.2 }
             }
+            if filmed { XCUIDevice.shared.press(.home); nap(0.4); _ = host("cut") }   // the film gets its last picture only when the screen changes once more
+            if words2 == "plain", st != rest { ours.activate(); nap(1.5) }
             if ours.state == .runningForeground {   // back to a plain Home, for the next start
                 if ours.buttons["reader-home"].firstMatch.exists { ours.buttons["reader-home"].firstMatch.tap(); nap(1.5) }
                 if ours.buttons["open-card-read"].firstMatch.exists { ours.buttons["bar-title"].firstMatch.tap(); nap(1.5) }
@@ -165,7 +167,7 @@ final class DuetOpen {
                 end()
             }
             return t + (byTool ? ", from now on by the system's own tool" : "")
-        case "o-switches": words = s["tool"] as? String ?? "plain"; return host("switches " + (s["to"] as? String ?? "plain"))
+        case "o-switches": words = s["tool"] as? String ?? "plain"; words2 = s["to"] as? String ?? "plain"; return host("switches " + words2)
         case "o-tool": byTool = (s["on"] as? Bool) ?? true; return "by the \(byTool ? "tool" : "icon")"
         case "o-go":      // n cold starts, with nothing done in them
             var bad = 0
