@@ -107,9 +107,10 @@ final class DuetOpen {
                 let b = clock - t; wait(t, max(secs, b + 2.5)); _ = host("cut")
                 var st = state(); shot("\(name)-\(k + 1)-end")
                 if how == "turn" { XCUIDevice.shared.orientation = .portrait; nap(1.6); st += "; upright again: " + state(); shot("\(name)-\(k + 1)-up") }
-                if (s["use"] as? Bool) ?? true, how != "tap" {   // is Home of use: a card opens under the finger
-                    let c = ours.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND NOT identifier BEGINSWITH 'band-title'")).allElementsBoundByIndex.filter { $0.isHittable && $0.frame.minY > 120 }.prefix(3)
-                    if let e = c.dropFirst().first ?? c.first { e.tap(); nap(1.3); st += "; then a tap on \(e.identifier): \(state())" } else { st += "; no card to tap" }
+                if ours.buttons["reader-home"].firstMatch.exists { ours.buttons["reader-home"].firstMatch.tap(); nap(1.5); st += "; its logo leads to \(state())" }   // else the next start comes back here, with no opening
+                if (s["use"] as? Bool) ?? true {   // is Home of use: a tab answers at once
+                    let l = ours.buttons["Latest"].firstMatch, h = ours.buttons["Home"].firstMatch
+                    if l.exists, l.isHittable { l.tap(); nap(0.8); let on = l.isSelected; if h.exists { h.tap(); nap(0.8) }; st += on ? "; the tabs answer" : "; LATEST WAS NOT CHOSEN" } else { st += "; no tab to tap" }
                 }
                 say("      \(how) \(k + 1) at \(d) s (\(String(format: "%.2f to %.2f", a, b))): \(note)\(st)")
             }

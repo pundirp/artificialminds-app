@@ -75,6 +75,11 @@ P["mix"]=[{"duo":BEGIN()+[GO("shut")],"mini":[w.FRESH]+home2(),"max":[w.FRESH]+h
  {"duo":home2(),"mini":[READY()]+pad_(plane()),"max":[READY()]+plane(),"se":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+icons()},
  {"duo":home2(True)+[DUO(0)],"mini":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+icons(),"max":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+icons(),"se":home2()},
  {"duo":[READY()]+CMID()+[DUO(180)]+DMID()+[DUO(0)],"mini":[],"max":[],"se":[]}]
+HM=lambda: [w.LAUNCH("hm-open",settle=3),w.ROOT]+w.H()+[READY()]   # Home is the kept screen, so the opening plays
+WHITE=lambda n,y_: MID(n,dict(how="tap",y=y_,times=[2.9,3.2,3.5,3.8,4.1,4.4]))
+P["rest"]=[{"duo":HM()+special(3),"max":HM()+[MID("leave",LEAVES),MID("turn",TURNS),WHITE("white",.5),WHITE("whiteb",.72)],"se":wid([0,1,2]),"mini":pad_(wid([0,1,2,3]))},
+ {"duo":[w.ROOT]+folds2(),"max":HM()+[O("tree","tree")]+special(3),"se":HM()+[O("tree","tree"),WHITE("white",.5),WHITE("whiteb",.72),MID("red",dict(how="tap",y=.72,times=[.8,1.4,2.2]))],"mini":[ROT("left"),IN("s"),H("open","sideopen",n=5),ROT("portrait")]+HM()+special(3)},
+ {"duo":wid([0,1,2]),"max":wid([0,1,2]),"se":[],"mini":[]}]
 def write(rounds,out):
     os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
