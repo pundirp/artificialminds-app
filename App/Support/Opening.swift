@@ -35,6 +35,7 @@ final class Opening {
     @ObservationIgnored private let clock = InkClock()
     /// The name is about to leave the middle, and the white to draw up behind it.
     private(set) var lifts = false
+    var coversHome: Bool { plays && !lifts }
 
     private init() {
         // Tests of anything else start on Home at rest. `-uiTestingForce OPENING` asks for it, SLOWOPENING makes it ten times as long.
@@ -65,7 +66,11 @@ final class Opening {
             let dt = t * 3_600_000 - told
             passed += min(dt / slow, 50)
             told = t * 3_600_000
-            if let at = TestSwitch.openingAt { passed = min(passed, Self.lead + at) }
+            if let at = TestSwitch.openingAt {
+                // A frozen lift starts when Home is ready, even on a slow launch.
+                let start = at > 0 ? max(Self.lead, came ?? Self.lead) : Self.lead
+                passed = min(passed, start + at)
+            }
             if arrival < Self.lead {
                 arrival = min(passed, Self.lead)
                 if arrival >= 1140 { pictures = nil }
@@ -143,7 +148,7 @@ struct OpeningOverlay: View {
                 .background(InputWatch())
                 .background { if !(Opening.shared.lifts && Self.overTheSidebar) { KeyWatch() } }
                 .allowsHitTesting(false).accessibilityHidden(true)
-                .overlay { if Opening.shared.arrival < 1140 { TouchStop().ignoresSafeArea().accessibilityHidden(true) } }
+                .overlay { if Opening.shared.coversHome { TouchStop().ignoresSafeArea().accessibilityHidden(true) } }
                 .onAppear { Opening.shared.start() }
                 .onChange(of: [model.tab.rawValue, model.openScreenKey, model.openHomeCard, "\(model.showSearch) \(model.showSettings) \(model.backToTop.count)"] as [String?]) {
                     Opening.shared.way()
@@ -273,21 +278,25 @@ private struct InputWatch: UIViewRepresentable {
     }
 }
 
-/// While the television is in sight a finger that comes down ends the opening and does nothing else: a reader taps the eyes, and not the card
-/// under them that they cannot see. The finger is this view's until it lifts. A scroll with a trackpad or a wheel, a key and VoiceOver go to Home.
+/// Until the lift, the window listener ends the opening and this view takes the hit
+/// instead of an unseen control. Preserve VoiceOver's existing touch routing.
 private struct TouchStop: UIViewRepresentable {
     func makeUIView(context: Context) -> Stop { Stop() }
     func updateUIView(_ v: Stop, context: Context) {}
 
     final class Stop: UIView {
         override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
-            guard event?.type == .touches, !UIAccessibility.isVoiceOverRunning else { return nil }
+            guard let event, Opening.shared.coversHome else { return nil }
+            switch event.type {
+            case .touches where !UIAccessibility.isVoiceOverRunning, .scroll, .transform: break
+            default: return nil
+            }
             return bounds.contains(point) ? self : nil
         }
     }
 }
 
-/// Hears a key: it comes here first and goes on to the app. While this stands the system has the keys' focus on it, and an iPad's
+/// A key dismisses the cover. Only after the lift does it also go on to the app. While this stands the system has the keys' focus on it, and an iPad's
 /// column of tabs shows Home in grey. So on an iPad it goes before the white draws up from the column, and Home is red there at once.
 /// A key in that last half second goes to the app alone.
 private struct KeyWatch: UIViewRepresentable {
@@ -308,7 +317,7 @@ private struct KeyWatch: UIViewRepresentable {
         private let noKeyboard = UIView(frame: .zero)
         override var inputView: UIView? { noKeyboard }
         override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
-            super.pressesBegan(presses, with: event)
+            if !Opening.shared.coversHome { super.pressesBegan(presses, with: event) }
             Opening.shared.input("a key")
         }
     }

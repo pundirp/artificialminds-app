@@ -219,11 +219,18 @@ final class OpeningTests: FingerCase {
         sleep(4)                             // it plays for a while first, or one that starts again at the turn would look the same
         turn(.landscapeLeft)
         let whole = window
-        let moving = latest("while the name is still coming")
-        say(String(format: "Latest after %.2f s with no opening, %.2f s in the middle of one", still, moving))
-        XCTAssertLessThan(moving, still + 0.8, "a tap waits for no opening")
+        tap(tab("Latest"), "Latest beneath the bouncing dots")
+        let skipped = Date()
+        until("the first tap removes the white cover") { any("app-trace-opening").label.contains("stands no") }
+        XCTAssertLessThan(Date().timeIntervalSince(skipped), still + 0.8, "a tap waits for no opening")
         let cut = told()
         XCTAssertTrue(cut.ended.hasPrefix("a finger"), "the finger ends it, and not '\(cut.ended)'")
+        XCTAssertLessThan(cut.at, 0, "the finger landed during the bounce")
+        XCTAssertGreaterThanOrEqual(cut.at, -1940, "the television had cleared")
+        sleep(1)
+        XCTAssertFalse(tab("Latest").isSelected, "a tap on white cannot select the hidden tab")
+        XCTAssertTrue(tab("Home").isSelected)
+        _ = latest("with the white cover dismissed")
         XCTAssertGreaterThan(cut.of, 400, "it had played for a while")
         // It lags a little behind the time that went by: it skips nothing while the app is busy, as it is in a turn. One that starts again at
         // the turn has a third of that time.
@@ -247,6 +254,17 @@ final class OpeningTests: FingerCase {
         XCTAssertFalse(tab("Latest").isSelected, "a tap on the television does nothing on the Home that it hides")
         _ = latest("once the television is gone")
 
+        // Freeze during the lift. This very first tap must still reach Latest.
+        launch(.fresh, Self.asked + ["-uiTestingOpeningAt", "350"])
+        until("the name has started to lift") {
+            any("app-trace-arrival").label == "lifting"
+        }
+        let moving = latest("during the lift")
+        say(String(format: "Latest after %.2f s without the opening, %.2f s during the lift", still, moving))
+        XCTAssertLessThan(moving, still + 0.8, "a tap after the lift starts waits for no opening")
+        endedBy("a finger")
+        XCTAssertGreaterThanOrEqual(told().at, 2010)
+
         // An iPad has a trackpad and keys too.
         if isPad {
             turn(.portrait)
@@ -254,12 +272,18 @@ final class OpeningTests: FingerCase {
             scrollByTrackpad(-120)
             endedBy("a scroll at -2750")
             launch(.fresh, Self.slowly)
-            scrollByTrackpad(-120)
+            let first = any("band-1")
+            let before = atRest(first)
+            XCTAssertTrue(window.intersects(before), "the first band is in reach")
+            scrollByTrackpad(-120, in: before.intersection(window))
             endedBy("a scroll")
+            sleep(1)
+            XCTAssertEqual(atRest(first).midY, before.midY, accuracy: 1, "scrolling white did not move Home")
             try needsTheTestKeyboard()
             launch(.fresh, Self.slowly)
             press(.right)
             endedBy("a key")
+            XCTAssertTrue(tab("Home").isSelected, "a key on white stays on Home")
             launch(.fresh, television)
             press(.right)
             endedBy("a key at -2750")
