@@ -1,6 +1,6 @@
-# WALK-23: a last look at build 69
-
 **Yes, this build may go to Apple.** I found nothing that should hold it back.
+
+# WALK-23: a last look at build 69
 
 Build 69 is the commit `984a6a04`. I walked that commit in the Simulator with iOS 27.3, because no real iPhone or iPad is here. The website in the test was a copy of `4eb11f3` beside the Simulator, so the live site was not asked. I repaired nothing.
 
@@ -92,7 +92,7 @@ One small thing beside it: who stands at the very end of an essay comes back 183
 | Opened each of the 11 essays, looked at its top, at four places further down and at its end | iPhone SE, iPhone 17 Pro, iPad Pro 13-inch. The opening essay, "Folding a Protein" and "Same Camera" on the closed Duo too | Right, 36 of 36 |
 | Played each of the five experiments to its last page | iPhone SE, iPhone 17 Pro, iPad Pro 13-inch, the closed Duo | Each step works. One press in The Mirror Search was lost, see below |
 
-In The Mirror Search, step 7, I typed a line and pressed "See both lines" while the keyboard was up. On iPhone 17 Pro the press closed the keyboard and did nothing else, 1 of 1. On iPhone SE, the closed Duo and the iPad the first press counted, 3 of 3. I am trying it more often now.
+One press was lost, and I could not bring it back. In The Mirror Search, step 7, I typed a line and pressed "See both lines" while the keyboard was up. On iPhone 17 Pro the press closed the keyboard and did nothing else: [before and after the press](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/mirror-press-lost.jpg). In all the other tries the first press counted, 29 of 29: 8 on iPhone 17 Pro, 8 on iPhone 17 Pro Max, 7 on iPhone SE, 5 on the closed Duo and 1 on iPad Pro 13-inch. A second press would have done it. It can wait.
 
 ## Part 5. The first start with no network
 
