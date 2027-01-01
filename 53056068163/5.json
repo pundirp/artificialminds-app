@@ -1,0 +1,2156 @@
+{
+"se": [
+{
+"do": "open",
+"name": "u-still-o",
+"path": "stillpoint/collection.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "u-still35-goto",
+"part": 0.35,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still35-0",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-1l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-1p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-2l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-2p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-3l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-3p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-4l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-4p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still35-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still35-rl",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-rp",
+"settle": 0,
+"shot": false
+},
+{
+"do": "spy",
+"name": "u-still35",
+"settle": 0
+},
+{
+"do": "goto",
+"name": "u-still66-goto",
+"part": 0.66,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still66-0",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-1l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-1p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-2l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-2p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-3l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-3p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-4l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-4p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still66-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still66-rl",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-rp",
+"settle": 0,
+"shot": false
+},
+{
+"do": "spy",
+"name": "u-still66",
+"settle": 0
+},
+{
+"do": "goto",
+"name": "u-still88-goto",
+"part": 0.88,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still88-0",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-3l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-3p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-4l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-4p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still88-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still88-rl",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-rp",
+"settle": 0,
+"shot": false
+},
+{
+"do": "spy",
+"name": "u-still88",
+"settle": 0
+},
+{
+"do": "open",
+"name": "u-canon-o",
+"path": "AI-future-canon/ai-future-canon.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "u-canon35-goto",
+"part": 0.35,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-canon35-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-1l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-1p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-3l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-3p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-canon35-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-canon35-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-rp",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spy",
+"name": "u-canon35",
+"settle": 0
+},
+{
+"do": "goto",
+"name": "u-canon88-goto",
+"part": 0.88,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-canon88-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-1l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-1p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-3l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-3p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-canon88-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-canon88-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-rp",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spy",
+"name": "u-canon88",
+"settle": 0
+}
+],
+"duo": [
+{
+"do": "open",
+"name": "u-still-o",
+"path": "stillpoint/collection.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "u-still35-goto",
+"part": 0.35,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still35-0",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-1l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-1p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-2l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-2p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-3l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-3p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-4l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-4p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still35-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still35-rl",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-rp",
+"settle": 0,
+"shot": false
+},
+{
+"do": "spy",
+"name": "u-still35",
+"settle": 0
+},
+{
+"do": "goto",
+"name": "u-still66-goto",
+"part": 0.66,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still66-0",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-1l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-1p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-2l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-2p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-3l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-3p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-4l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-4p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still66-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still66-rl",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-rp",
+"settle": 0,
+"shot": false
+},
+{
+"do": "spy",
+"name": "u-still66",
+"settle": 0
+},
+{
+"do": "goto",
+"name": "u-still88-goto",
+"part": 0.88,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still88-0",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-3l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-3p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-4l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-4p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still88-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still88-rl",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-rp",
+"settle": 0,
+"shot": false
+},
+{
+"do": "spy",
+"name": "u-still88",
+"settle": 0
+},
+{
+"do": "open",
+"name": "u-canon-o",
+"path": "AI-future-canon/ai-future-canon.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "u-canon35-goto",
+"part": 0.35,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-canon35-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-1l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-1p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-3l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-3p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-canon35-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-canon35-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-rp",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spy",
+"name": "u-canon35",
+"settle": 0
+},
+{
+"do": "goto",
+"name": "u-canon88-goto",
+"part": 0.88,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-canon88-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-1l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-1p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-3l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-3p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-canon88-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-canon88-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-rp",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spy",
+"name": "u-canon88",
+"settle": 0
+}
+],
+"mini": [
+{
+"do": "open",
+"name": "u-still-o",
+"path": "stillpoint/collection.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "u-still35-goto",
+"part": 0.35,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still35-0",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-1l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-1p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-2l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-2p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-3l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-3p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-4l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-4p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still35-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still35-rl",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still35-rp",
+"settle": 0,
+"shot": false
+},
+{
+"do": "spy",
+"name": "u-still35",
+"settle": 0
+},
+{
+"do": "goto",
+"name": "u-still66-goto",
+"part": 0.66,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still66-0",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-1l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-1p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-2l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-2p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-3l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-3p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-4l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-4p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still66-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still66-rl",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still66-rp",
+"settle": 0,
+"shot": false
+},
+{
+"do": "spy",
+"name": "u-still66",
+"settle": 0
+},
+{
+"do": "goto",
+"name": "u-still88-goto",
+"part": 0.88,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-still88-0",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-1p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-2p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-3l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-3p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-4l",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-4p",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-still88-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-still88-rl",
+"settle": 0,
+"shot": false
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-still88-rp",
+"settle": 0,
+"shot": false
+},
+{
+"do": "spy",
+"name": "u-still88",
+"settle": 0
+},
+{
+"do": "open",
+"name": "u-canon-o",
+"path": "AI-future-canon/ai-future-canon.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "u-canon35-goto",
+"part": 0.35,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-canon35-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-1l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-1p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-3l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-3p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-canon35-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-canon35-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon35-rp",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spy",
+"name": "u-canon35",
+"settle": 0
+},
+{
+"do": "goto",
+"name": "u-canon88-goto",
+"part": 0.88,
+"settle": 1.5
+},
+{
+"do": "middle",
+"name": "u-canon88-0",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-1l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-1p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-2l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-2p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-3l",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-3p",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "drag",
+"name": "u-canon88-pull",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 600,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "u-canon88-rl",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "middle",
+"name": "u-canon88-rp",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spy",
+"name": "u-canon88",
+"settle": 0
+}
+]
+}
