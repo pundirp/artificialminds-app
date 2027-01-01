@@ -1,6 +1,6 @@
 import XCTest
 
-/// duet/app23, brief 23, part 1: the app's opening as a reader meets it. The app is ended, its icon on the Home Screen is tapped, and the simulator's
+/// duet/app24, briefs 23 and 24: the app's opening as a reader meets it. The app is ended, its icon on the Home Screen is tapped, and the simulator's
 /// own film runs from before the tap until Home stands. In the middle of it a finger, a turn or the Home button, when a step asks for one.
 /// A start by the icon gets its switches from .github/duet/start.m, so it asks this machine's copy of the site.
 final class DuetOpen {
@@ -60,6 +60,97 @@ final class DuetOpen {
     }
     private func wait(_ t0: Double, _ t: Double) { nap(t - (clock - t0)) }
 
+    // MARK: brief 24
+    private struct Thing { var id: String, label: String, f: CGRect, kind: XCUIElement.ElementType, on: Bool }
+    private func things() -> [Thing] {
+        guard let snap = try? ours.snapshot() else { return [] }
+        var o: [Thing] = []
+        func go(_ e: XCUIElementSnapshot) { if !e.identifier.isEmpty || !e.label.isEmpty { o.append(Thing(id: e.identifier, label: e.label, f: e.frame, kind: e.elementType, on: e.isSelected)) }; e.children.forEach(go) }
+        go(snap); return o
+    }
+    private var own = false   // my own finger, that keeps an exact time between two touches and reaches the open Duo
+    private func finger(_ touches: [(Double, Double, Double)]) {
+        let all = touches.map { [[$0.0, $0.1, $0.2], [$0.0 + 0.05, $0.1, $0.2]] }
+        _ = (NSClassFromString("AMDuetFinger") as? NSObject.Type)?.perform(NSSelectorFromString("again:"), with: all as NSArray)
+    }
+    private func glass(_ n: Int) { _ = (NSClassFromString("AMDuetFinger") as? NSObject.Type)?.perform(NSSelectorFromString("glass:"), with: NSNumber(value: n)) }
+    /// On Home at rest: does my finger choose Latest?
+    private func learn(_ t: [Thing]) -> String {
+        guard let l = t.first(where: { $0.label == "Latest" && $0.kind == .button && $0.f.width > 10 }) else { return "no tab to learn by" }
+        var said: [String] = []
+        let ids: [Int] = [-1] + XCUIScreen.screens.compactMap { ($0 as NSObject).responds(to: NSSelectorFromString("displayID")) ? (($0 as NSObject).value(forKey: "displayID") as? NSNumber)?.intValue : nil }
+        for g in ids {
+            glass(g); finger([(0, Double(l.f.midX), Double(l.f.midY))]); nap(1.3)
+            if ours.buttons["Latest"].firstMatch.isSelected { own = true; ours.buttons["Home"].firstMatch.tap(); nap(1); return "my own finger, screen \(g)" }
+            said.append("\(g) no")
+        }
+        glass(-1); own = false; return "XCTest's finger, mine did not choose Latest: " + said.joined(separator: ", ")
+    }
+    private func box(_ f: CGRect) -> String { "[\(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))]" }
+    /// What is open now, in a few words.
+    private func open(_ t: [Thing]) -> String {
+        guard ours.state == .runningForeground else { return "NOT IN FRONT \(ours.state.rawValue)" }
+        func has(_ id: String) -> Bool { t.contains { $0.id == id } }
+        var o: [String] = []
+        if has("reader-home") { o.append("AN ESSAY OR PAGE") }
+        if has("open-card-read") { o.append("A CARD OPEN") }
+        if t.contains(where: { [.textField, .searchField].contains($0.kind) }) { o.append("SEARCH OPEN") }
+        let tab = t.first { $0.on && ["Home", "Latest", "Gallery", "Experiments"].contains($0.label) }?.label ?? "none"
+        if tab != "Home" { o.append("TAB \(tab)") }
+        if !has("bar-title") { o.append("no Home bar") }
+        return o.isEmpty ? "Home, nothing open" : o.joined(separator: ", ")
+    }
+    private func trace(_ t: [Thing]) -> String { t.first { $0.id == "app-trace-opening" }.map { String($0.label.prefix(70)) } ?? "" }
+    private func keys(_ codes: [NSNumber], _ gap: Double) {
+        _ = (NSClassFromString("AMDuetKeys") as? NSObject.Type)?.perform(NSSelectorFromString("press:gap:"), with: codes as NSArray, with: NSNumber(value: gap))
+    }
+    private func touch(_ s: [String: Any], _ name: String, _ secs: Double) -> String {
+        let times = (s["times"] as? [NSNumber] ?? [3.6]).map(\.doubleValue), n = Int(num(s, "n", Double(times.count))), how = s["how"] as? String ?? "one", gap = num(s, "gap", 0.33)
+        let codes = s["codes"] as? [NSNumber] ?? [227, 9], lift = s["lift"] as? NSNumber, filmed = (s["film"] as? Bool) ?? true
+        if how == "keys" { homeScreen(); keys([225], 0.05); nap(0.3) }   // the keyboard takes a second to be there: one Shift, on the Home Screen
+        // Home at rest, for the places of things
+        guard begin("x", filmed: false) != nil else { return "NO ICON" }
+        nap(7); var t = things(); let size = ours.frame.size, wide = Double(size.width), high = Double(size.height); var said = "window \(Int(size.width))x\(Int(size.height))"
+        if how == "two" || duoOpen || (s["own"] as? Bool) ?? false { said += ", " + learn(t); t = things() }
+        var p = CGPoint(x: num(s, "x", 0.5) * wide, y: num(s, "y", 0.5) * high)
+        if let a = s["aim"] as? String {
+            guard let e = t.first(where: { ($0.id == a || $0.label == a) && $0.f.width > 10 && $0.f.minY < size.height }) else { return said + ", \(a) IS NOT THERE" }
+            p = CGPoint(x: e.f.midX, y: e.f.midY); said += ", \(a) \(box(e.f))"
+        }
+        let px = Double(p.x), py = Double(p.y)
+        let under = t.filter { $0.f.contains(p) && [.button, .link, .cell].contains($0.kind) }.map { "\($0.id.isEmpty ? String($0.label.prefix(30)) : $0.id) \(box($0.f))" }
+        said += ", finger at \(Int(p.x)),\(Int(p.y)), under it on Home: " + (under.isEmpty ? "nothing to press" : under.joined(separator: " and "))
+        say("      " + said + "; " + open(t)); shot(name + "-rest")
+        var d = times[0], counts: [String: Int] = [:]
+        for k in 1...max(1, n) {
+            let id = "op-\(name)-\(k < 10 ? "0" : "")\(k)"; if lift == nil { d = times[(k - 1) % times.count] }
+            guard let t0 = begin(id, filmed: filmed) else { return "NO ICON after \(k - 1)" }
+            wait(t0, d); let a = clock - t0
+            switch how {
+            case "two": if own { finger([(0, px, py), (gap, px, py)]) } else { at(px / wide, py / high).tap(); at(px / wide, py / high).tap() }
+            case "keys": keys(codes, gap)
+            default: if own { finger([(0, px, py)]) } else { at(px / wide, py / high).tap() }
+            }
+            let b = clock - t0; wait(t0, max(secs, b + 2.5))
+            t = things(); let st = open(t), tr = trace(t); shot("\(name)-\(k)-end"); if filmed { _ = host("cut") }
+            var more = ""
+            if how == "keys", (s["again"] as? Bool) ?? true {   // and once more where Home stands
+                keys(codes, gap); nap(2); let u = open(things()); more = "; the same keys again: " + u; shot("\(name)-\(k)-again"); counts["again " + u, default: 0] += 1
+            }
+            counts[st, default: 0] += 1
+            say("      \(how) \(k) at \(String(format: "%.2f s (%.2f to %.2f)", d, a, b)): \(st); \(tr)\(more)")
+            if let want = lift?.doubleValue {   // the next one nearer to the moment that is asked for
+                if let r = tr.range(of: #"at -?\d+"#, options: .regularExpression), let x = Double(tr[r].dropFirst(3)) { let ms = x < 0 ? 2000 + x : x; d += tr.contains("ended done") ? -0.3 : max(-0.6, min(0.6, (want - ms) / 1000)) * 0.8 } else { d -= 0.2 }
+            }
+            if ours.state == .runningForeground {   // back to a plain Home, for the next start
+                if ours.buttons["reader-home"].firstMatch.exists { ours.buttons["reader-home"].firstMatch.tap(); nap(1.5) }
+                if ours.buttons["open-card-read"].firstMatch.exists { ours.buttons["bar-title"].firstMatch.tap(); nap(1.5) }
+                if st.contains("TAB "), ours.buttons["Home"].firstMatch.exists { ours.buttons["Home"].firstMatch.tap(); nap(1) }
+            }
+        }
+        return "\(n) times: " + counts.sorted { $0.value > $1.value }.map { "\($0.value) x \($0.key)" }.joined(separator: " | ") + "; \(host("started"))"
+    }
+
     func perform(_ verb: String, _ s: [String: Any], _ name: String) -> String {
         let n = Int(num(s, "n", 5)), secs = num(s, "secs", 6.5)
         switch verb {
@@ -115,6 +206,8 @@ final class DuetOpen {
                 say("      \(how) \(k + 1) at \(d) s (\(String(format: "%.2f to %.2f", a, b))): \(note)\(st)")
             }
             return "\(times.count) times; \(host("started"))"
+        case "o-touch":   // brief 24: one finger, two quick ones, or keys, in the middle of a start; then what stands there, and what lay under the finger
+            return touch(s, name, secs)
         case "o-tree":    // what VoiceOver could find while the opening plays
             guard let t = begin("op-\(name)") else { return "NO ICON" }
             var out: [String] = []

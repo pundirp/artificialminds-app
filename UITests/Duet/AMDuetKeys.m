@@ -25,7 +25,9 @@ static struct {
 @end
 @implementation AMDuetKeys
 /// The keys' HID numbers: all but the last are held while the last is pressed.
-+ (void)press:(NSArray<NSNumber *> *)codes {
++ (void)press:(NSArray<NSNumber *> *)codes { [self press:codes gap:@0.05]; }
+/// The same with its own time between two keys: a hand holds the first for a while before the second comes down.
++ (void)press:(NSArray<NSNumber *> *)codes gap:(NSNumber *)gap {
     if (![NSProcessInfo.processInfo.environment[@"DUET_DIR"] length] || !codes.count) return;
     void *io=dlopen("/System/Library/Frameworks/IOKit.framework/IOKit",RTLD_NOW);
     if(!io) return;
@@ -58,7 +60,7 @@ static struct {
         if(!event) return;
         IOHIDVirtualServiceClientDispatchEvent(keyboard,event);
         CFRelease(event);
-        [NSThread sleepForTimeInterval:0.05];
+        [NSThread sleepForTimeInterval:down&&i+1<n?gap.doubleValue:0.05];
     }
 }
 @end

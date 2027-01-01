@@ -1,6 +1,6 @@
 import XCTest
 
-/// duet/app23: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF-23.md).
+/// duet/app24: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF-24.md).
 ///
 /// One long test. It waits for DUET_DIR/in/<n>.json (a list of steps), performs each step with real taps, swipes and
 /// typing, saves a picture after each to DUET_DIR/out/<n>/, and writes DUET_DIR/out/<n>/DONE. It ends when

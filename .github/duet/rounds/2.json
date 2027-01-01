@@ -1,0 +1,32 @@
+{
+"max": [
+{"do": "o-ready", "name": "ready"},
+{"do": "o-go", "name": "go", "n": 20}
+],
+"se": [
+{"do": "o-ready", "name": "ready"},
+{"do": "o-switches", "name": "trace", "to": "-uiTesting -uiTestingForce OPENING"},
+{"do": "o-touch", "name": "lift0", "y": 0.5, "times": [4.7], "aim": "Latest", "lift": 2280, "n": 6},
+{"do": "o-touch", "name": "lift1", "y": 0.5, "times": [4.7], "aim": "band-2", "lift": 2280, "n": 6},
+{"do": "o-switches", "name": "plain"}
+],
+"duo": [
+{"do": "duo", "degrees": 180, "name": "hinge-180", "settle": 1.5, "shot": true},
+{"do": "host", "what": "display", "to": "3", "name": "display-3", "settle": 1.2, "shot": false},
+{"do": "o-ready", "name": "ready"},
+{"do": "o-touch", "name": "midw", "y": 0.5, "times": [3.2, 3.35, 3.5, 3.6, 3.7, 3.85, 4.0, 4.1, 4.25, 4.4]},
+{"do": "o-touch", "name": "loww", "y": 0.75, "times": [3.2, 3.35, 3.5, 3.6, 3.7, 3.85, 4.0, 4.1, 4.25, 4.4]},
+{"do": "duo", "degrees": 0, "name": "hinge-0", "settle": 1.5, "shot": true},
+{"do": "host", "what": "display", "to": "any", "name": "display-any", "settle": 1.2, "shot": false}
+],
+"mini": [
+{"do": "o-ready", "name": "ready"},
+{"do": "o-go", "name": "go", "n": 10},
+{"do": "o-switches", "name": "trace", "to": "-uiTesting -uiTestingForce OPENING"},
+{"do": "o-touch", "name": "keyshort", "y": 0.5, "times": [3.3, 3.7, 4.1], "how": "keys", "gap": 0.05},
+{"do": "o-touch", "name": "keylong", "y": 0.5, "times": [3.3, 3.7, 4.1], "how": "keys", "gap": 0.25},
+{"do": "o-touch", "name": "keyred", "y": 0.5, "times": [1.5, 2.0], "how": "keys", "gap": 0.15},
+{"do": "o-touch", "name": "keylift", "y": 0.5, "times": [4.6], "how": "keys", "lift": 2280, "n": 4, "gap": 0.1},
+{"do": "o-switches", "name": "plain"}
+]
+}

@@ -1,0 +1,18 @@
+"""Brief 24: the opening of build 70, a short look. python3 walk24.py PLAN OUTDIR. Stands on walk23."""
+import sys,os
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import walk23 as b
+from walk23 import w,O,HM,GO,DUO,HOST,READY,write
+P={}
+WHITE=[3.2,3.35,3.5,3.6,3.7,3.85,4.0,4.1,4.25,4.4]
+T=lambda nm,y=.5,**k: O("touch",nm,**dict(dict(y=y,times=WHITE),**k))
+TRACE=O("switches","trace",to="-uiTesting -uiTestingForce OPENING"); PLAIN=O("switches","plain")
+ONE=lambda x="": [T("mid"+x),T("low"+x,.75)]
+TWO=lambda x="",t=(3.2,3.35,3.5,3.65,3.8): [TRACE,T("twomid"+x,how="two",times=list(t)*2),T("twolow"+x,.75,how="two",times=list(t)*2),PLAIN]
+LIFT=lambda x="",aims=("Latest","band-2"),n=6: [TRACE]+[T("lift%s%d"%(x,i),aim=a,lift=2280,n=n,times=[4.7]) for i,a in enumerate(aims)]+[PLAIN]
+KEYS=lambda: [TRACE,T("keyshort",how="keys",times=[3.3,3.7,4.1],gap=.05),T("keylong",how="keys",times=[3.3,3.7,4.1],gap=.25),T("keyred",how="keys",times=[1.5,2.0],gap=.15),T("keylift",how="keys",lift=2280,n=4,times=[4.6],gap=.1),PLAIN]
+D1=HOST("display","1"); D3=HOST("display","3"); DA=HOST("display","any")
+P["one"]=[{"max":HM()+ONE(),"se":HM()+ONE(),"duo":HM()+[D1]+ONE(),"mini":HM()+ONE()},
+ {"max":[READY(),GO("go",20)],"se":[READY()]+LIFT(),"duo":[DUO(180),D3,READY()]+ONE("w")+[DUO(0),DA],"mini":[READY(),GO("go",10)]+KEYS()}]
+P["two"]=[{"max":HM()+LIFT()+TWO(),"se":HM()+TWO(),"duo":HM()+[D1]+LIFT()+TWO()+[DA],"mini":HM()+LIFT()+TWO()}]
+if __name__=="__main__": write(P[sys.argv[1]],sys.argv[2])
