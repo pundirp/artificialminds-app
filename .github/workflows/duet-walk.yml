@@ -29,7 +29,7 @@ jobs:
         run: |
           git init -q src && cd src && git fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
           if grep -q '^where: mac' .github/duet/run.txt; then W=mac; ON='["self-hosted","pundir-mac"]'; M=30; else W="hosted22-$GITHUB_RUN_ID"; ON='"xcode-27"'; M=95; fi
-          { echo "where=$W"; echo "on=$ON"; echo "minutes=$M"; echo "keys=$(python3 -c 'import json; l=[x for x in open(".github/duet/run.txt") if x.startswith("devices:")][0].split()[1:]; print(json.dumps([{"k":k,"i":i} for i,k in enumerate(l,1)]))')"; } | tee -a "$GITHUB_OUTPUT"
+          { echo "where=$W"; echo "on=$ON"; echo "minutes=$M"; echo "keys=$(python3 -c 'import json; l=[x for x in open(".github/duet/run.txt") if x.startswith("devices:")][0].split()[1:]; import sys; l=[" ".join(l)] if sys.argv[1]=="mac" else l; print(json.dumps([{"k":k,"i":i} for i,k in enumerate(l,1)]))' "$W")"; } | tee -a "$GITHUB_OUTPUT"
 
   walk:
     name: Walk
@@ -38,7 +38,7 @@ jobs:
     runs-on: ${{ fromJSON(needs.plan.outputs.on) }}
     timeout-minutes: ${{ fromJSON(needs.plan.outputs.minutes) }}
     concurrency:
-      group: duet-web22-${{ needs.plan.outputs.where }}-${{ matrix.d.k }}
+      group: duet-web22-${{ needs.plan.outputs.where }}-${{ matrix.d.i }}
       cancel-in-progress: false
     env:
       WHERE: ${{ needs.plan.outputs.where }}

@@ -1,9 +1,9 @@
-Brief 22, job 4: the Menu button on iOS 27.3, old version and new
+Brief 22, job 4: the turned phone and the mends
 app: artificial-minds.org, live
-devices: se
+devices: se duo mini
 site: 5be1b1f48f1dbfb01d1e34dbb88e3b4a39bc69ff
 old: 6239efff2ba05d7d1c8c45ef1b21ae3c1c6dcacf
-wait: 60
+wait: 20
 where: mac
 also-publish: 
-try: 000945
+try: 005101

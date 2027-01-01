@@ -86,7 +86,16 @@ def glide(d,k,go,p,times=6,rests=(("soon",.15),("mid",.9),("late",3))):   # the 
 P["mac27"]=[{"se":old(ten("se","still",.66)+[SPY("ten-still")])},{"se":[SITE("site2")]+glide("se","still","open","old")+glide("se","plain","open","plain",4)}]
 P["glide"]=[{d:SKIP+glide(d,"canon","live","canon")+glide(d,"plain","open","plain")+[OP("live","talk","talk-o"),V("wait","w",seconds=1),TR("talk-soon","press",6,rest=.15,**XY[d]),TR("talk-late","press",6,rest=3,**XY[d])] for d in("se","max")}]
 P["again"]=[{k:again("still","open",(.88,.5),2)+again("still","live",(.88,),2) for k in("se","duo","mini")}]
-P["rest27"]=[{k:turns(k) for k in("se","duo","mini")},{k:mends(k)+human(k) for k in("se","duo","mini")}]
+P["again5"]=[{k:again("still","open",(.35,.66,.88),4,shot=False)+again("canon","open",(.35,.88),3) for k in("se","duo","mini")}]
+def hum(k): return [x for x in _groups(mends(k)) if any(str(y.get("name","")).startswith(("z-m","z-a20")) for y in x)]
+def _groups(a):
+    g=[]
+    for x in a:
+        if x.get("name")=="home" or not g: g.append([])
+        g[-1].append(x)
+    return g
+P["six"]=[{k:sum(hum(k),[])+sum([x for x in _groups(mends(k)) if any("-menu" in str(y.get("name","")) and str(y.get("name","")).startswith("h") for y in x)][:6],[]) for k in("se","duo","mini")}]
+P["rest27"]=[{k:again("still","open",(.35,.66,.88),4,shot=False)+again("still","live",(.5,.88),3,"L")+again("canon","open",(.35,.88),3)+[SP("t-pic",37),S("t-pic0"),ROT("left"),S("t-pic1"),ROT("portrait"),S("t-pic2")] for k in("se","duo","mini")},{k:mends(k)+human(k) for k in("se","duo","mini")}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
