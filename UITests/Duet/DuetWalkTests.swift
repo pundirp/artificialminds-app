@@ -20,8 +20,8 @@ final class DuetWalkTests: XCTestCase {
     }
     private var probed = true
     private lazy var icon = DuetIcon(say: { [unowned self] in say($0) }, shot: { [unowned self] in shot($0) }, close: { [unowned self] in full($0, $1) })
-    private lazy var open = DuetOpen(say: { [unowned self] in say($0) }, shot: { [unowned self] in shot($0) }, host: { [unowned self] in host($0) }, film: { [unowned self] in host("film \((dir as NSString).lastPathComponent) \($0)") }, start: { [unowned self] more in
-        if app.state != .notRunning { app.terminate() }; app = own(); app.launchArguments = ["-uiTestingSiteAt", port] + more; swapped = true; app.launch(); open.app = app })
+    private lazy var opener: DuetOpen = DuetOpen(say: { [unowned self] in say($0) }, shot: { [unowned self] in shot($0) }, host: { [unowned self] in host($0) }, film: { [unowned self] in host("film \((dir as NSString).lastPathComponent) \($0)") }, start: { [unowned self] more in
+        if app.state != .notRunning { app.terminate() }; app = own(); app.launchArguments = ["-uiTestingSiteAt", port] + more; swapped = true; app.launch(); self.opener.app = app })
     private lazy var home = DuetHome(root: root, say: { [unowned self] in say($0) }, shot: { [unowned self] in shot($0) }, host: { [unowned self] in host($0) })
     private var swapped = false   // whether the app was started once in this test
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -108,8 +108,8 @@ final class DuetWalkTests: XCTestCase {
         }
         if verb == "probe22" { probed = (s["on"] as? Bool) ?? true; say("the probe is \(probed ? "on" : "off") from the next start on"); return }
         if verb.hasPrefix("o-") {   // the opening, brief 23: starts by the icon on the Home Screen, filmed
-            open.app = app; open.duoOpen = duoOpen; onBoard = true
-            let text = open.perform(verb, s, name)
+            opener.app = app; opener.duoOpen = duoOpen; onBoard = true
+            let text = opener.perform(verb, s, name)
             say(String(format: "%03d", count) + " \(verb) [\(name)] \(Int(Date().timeIntervalSince(t0) * 1000)) ms: \(text)"); return
         }
         if verb.hasPrefix("i-") {   // the icon, brief 23: the Home Screen, not the app
