@@ -89,6 +89,18 @@ final class OpeningTests: FingerCase {
         XCTAssertFalse(left.stands, "nothing of it stands over Home then")
     }
 
+    /// The opening told to stop at a moment before the lift: its clock stands there. A dot that still moves can change less than 0.2
+    /// percent of what is looked at, so a picture that seems at rest does not say that the opening has stopped.
+    private func waitForTheStop(at moment: Int, file: StaticString = #filePath, line: UInt = #line) -> (clock: XCUIElement, goal: String) {
+        let clock = any("app-trace-arrival"), goal = "arrival \(3120 + moment)"
+        var observed = "no frame"
+        until("freeze at \(goal), saw \(observed)", within: 12, file: file, line: line) {
+            observed = clock.exists ? clock.label : "no frame"
+            return observed == goal
+        }
+        return (clock, goal)
+    }
+
     /// The opening is stopped at five of its moments. Where the top of an i stands at rest there is paper while its dot presses it down: on
     /// the first i 43 milliseconds after its dot lands at 2445, on the last after 2475 and on the middle one after 2565. Before and at the
     /// end all three stand whole. The d beside them never moves: it says that the name is there. The numbers are places in the drawing of
@@ -96,6 +108,7 @@ final class OpeningTests: FingerCase {
     func testEachLetterGivesUnderItsDot() {
         for (moment, gives) in [(-730, nil), (-632, 0), (-602, 2), (-512, 1), (-17, nil)] as [(Int, Int?)] {
             launch(.fresh, Self.asked + ["-uiTestingOpeningAt", "\(moment)"])
+            let (clock, goal) = waitForTheStop(at: moment)
             let name = told().name, k = name.width / 2203
             XCTAssertGreaterThan(name.width, 100, "the app tells where its name stands")
             func ink(_ middle: Double) -> Double {
@@ -104,6 +117,7 @@ final class OpeningTests: FingerCase {
             until("the letters show at \(moment)", within: 15) { ink(2025) > 0.8 }
             settledLook(name)
             let i = [547, 981, 1664].map { ink($0) }
+            XCTAssertEqual(clock.label, goal, "the requested frame is held")
             say("the i's at \(moment): \(i)")
             for n in 0..<3 where gives == nil || gives == n {
                 if gives == n { XCTAssertLessThan(i[n], 0.3, "at \(moment) i number \(n + 1) gives way under its dot") } else {
@@ -150,14 +164,7 @@ final class OpeningTests: FingerCase {
         let red = { (r: Int, g: Int, b: Int) in r > 90 && r - max(g, b) > 70 }, cream = { (r: Int, g: Int, b: Int) in min(r, g) > 120 }, dark = { (r: Int, g: Int, b: Int) in max(r, g, b) < 60 }
         func stands(_ moment: Int) -> (all: CGRect, shot: UIImage) {
             launch(.fresh, Self.asked + ["-uiTestingOpeningAt", "\(moment)"])
-            // A moving dot can change less than 0.2 percent of a whole screen. Wait for
-            // the clock first, then let the captured frame settle before measuring ink.
-            let clock = any("app-trace-arrival"), goal = "arrival \(3120 + moment)"
-            var observed = "no frame"
-            until("freeze at \(goal), saw \(observed)", within: 12) {
-                observed = clock.exists ? clock.label : "no frame"
-                return observed == goal
-            }
+            let (clock, goal) = waitForTheStop(at: moment)
             let all = window
             settledLook(all)
             XCTAssertEqual(clock.label, goal, "the requested frame is held")
