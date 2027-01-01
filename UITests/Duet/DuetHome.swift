@@ -302,6 +302,7 @@ final class DuetHome {
     }
 
     // MARK: job 2, the rows of an appendix: where the page says they are, and where iOS does
+    private var brief = false, grade = 0.0
     private var pageX = 0.0, pageY = 0.0, pageHead = ""
     private func ask(_ js: String) -> String {
         let done = root + "/js.done"; try? FileManager.default.removeItem(atPath: done)
@@ -348,16 +349,17 @@ final class DuetHome {
         if pts.count > 4 {
             let k = Double(pts.count); var sx = 0.0, sy = 0.0; for p in pts { sx += p.0; sy += p.1 }
             let mx = sx / k, my = sy / k; var v = 0.0, c = 0.0; for p in pts { v += (p.0 - mx) * (p.0 - mx); c += (p.0 - mx) * (p.1 - my) }
+            grade = c / max(v, 1)
             let slope = String(format: "%.6f", c / max(v, 1)), step = max(1, pts.count / 14)
             var some: [String] = []; var n2 = 0; while n2 < pts.count { some.append(String(format: "%.0f:%.1f", pts[n2].0, pts[n2].1)); n2 += step }
             some.append(String(format: "%.0f:%.1f", pts[pts.count - 1].0, pts[pts.count - 1].1))
             let ws = wide2.sorted(), hs = high2.sorted(), w0 = ws.isEmpty ? 0 : ws[ws.count / 2], h0 = hs.isEmpty ? 0 : hs[hs.count / 2]
             let boxes = String(format: "boxes %.5f wide %.5f high", w0, h0), vv = d["vv"] as? String ?? ""
-            say("        by the place: \(pts.count) words, slope \(slope), \(boxes); \(some.joined(separator: " "))")
-            say("        web view (zoom, least, page zoom, content, offset) \(head); page (scale, inner, scroll, client) \(vv)")
+            if !brief { say("        by the place: \(pts.count) words, slope \(slope), \(boxes); \(some.joined(separator: " "))") }
+            if !brief { say("        web view (zoom, least, page zoom, content, offset) \(head); page (scale, inner, scroll, client) \(vv)") }
         }
         let log = d["log"] as? [String] ?? []
-        say("      \(say2): \(n) of \(list.count) compared (all by \(String(format: "%.1f", base))), page at \(Int(y1)) of \(d["tall"] ?? 0), rows off by \(rows.map { String(format: "%.1f", $0.2) }.joined(separator: " ")), open \(d["open"] ?? "")\(told.isEmpty ? "" : "; " + told.joined(separator: "; "))"); if !log.isEmpty { say("        the page: " + log.suffix(14).joined(separator: " | ")) }
+        if !brief { say("      \(say2): \(n) of \(list.count) compared (all by \(String(format: "%.1f", base))), page at \(Int(y1)) of \(d["tall"] ?? 0), rows off by \(rows.map { String(format: "%.1f", $0.2) }.joined(separator: " ")), open \(d["open"] ?? "")\(told.isEmpty ? "" : "; " + told.joined(separator: "; "))"); if !log.isEmpty { say("        the page: " + log.suffix(14).joined(separator: " | ")) } }
         return (rows.first?.2 ?? last, rows)
     }
     private func open(_ title: String) -> Bool {   // over the search, as a reader finds an article anywhere
@@ -396,6 +398,25 @@ final class DuetHome {
             say("      ROW \(i + 1): \(bad ? "OFF" : "right"), rows off by \(String(format: "%.1f", c.last)); the press by VoiceOver's own way on '\(want)' (\(did)) opened '\(got)'; a finger on the middle of its frame, then off by \(String(format: "%.1f", c2.last)), opened '\(mid)'")
         }
         return "\(n) starts, rows off \(off), VoiceOver's press opened another \(wrongVO), a finger on the frame's middle opened another \(wrongTap)"
+    }
+    /// Flicks through an article, and after each: does iOS stretch the places? Then the ways that could put it right.
+    func flicks(_ s: [String: Any], _ name: String) -> String {
+        let n = Int(num(s, "n", 3)), k = Int(num(s, "k", 10)); var bad = 0, all = 0, healed = 0, asked = 0, held = 0, helds = 0; brief = true; defer { brief = false }
+        func off() -> Bool { grade = 0; _ = compare("read"); return abs(grade) > 0.0005 }
+        for i in 0..<n {
+            start(s["args"] as? [String] ?? ["-uiTestingFreshFolder", "-uiTestingForgetPlace"]); _ = app.buttons["bar-title"].firstMatch.waitForExistence(timeout: 20); nap(1); read(); if i == 0 || !raw { closed = 0; _ = learn(); nap(0.6); closed = still(0.4)?.h ?? 0; _ = places(things()) }
+            guard open(s["title"] as? String ?? "Same Camera") else { say("      \(i + 1): the article did not open"); continue }
+            nap(2.5); var line = "at the start \(off() ? "OFF" : "right")"
+            for q in 0..<k {
+                let hand = q % 4 == 3   // each fourth time the finger stays down at the end, so the page has no run of its own
+                slide(wide * 0.93, high * 0.72, high * (hand ? 0.35 : 0.3), hand ? 0.5 : 0.16, hold: hand ? 0.4 : 0); nap(3.2)
+                let o = off(); if hand { helds += 1; if o { held += 1 } } else { all += 1; if o { bad += 1 } }; line += " | \(hand ? "held" : "flick") \(o ? "OFF" : "right")\(o ? String(format: " %.5f", grade) : "")"
+                if o { asked += 1; nap(4); let o2 = off(); if !o2 { healed += 1 }; line += ", 4 s later \(o2 ? "OFF" : "right")" }
+            }
+            _ = ask("(function(){ scrollTo(0, scrollY - 300); return 'x'; })()"); nap(1.5); line += " | moved by the page itself: \(off() ? "OFF" : "right")"
+            say("      FLICKS \(i + 1): \(line)")
+        }
+        return "flicks \(all), off after \(bad); finger held at the end \(helds), off after \(held); right again 4 s later \(healed) of \(asked)"
     }
     // The same rows in Safari, on the live page or on the copy here: the frames are drawn on the picture, and a press goes to one.
     func safariRows(_ s: [String: Any], _ name: String) -> String {

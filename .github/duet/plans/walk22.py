@@ -66,6 +66,7 @@ P["tint"]=[{"max":[w_LAUNCH,T("blue",hue=[.132,.752,.637]),T("bluedark",tone=[.5
  "mini":[w_LAUNCH,T("blue",hue=[.256,.685,.59]),T("bluedark",tone=[.5,.85]),T("reddark",hue=[.59,.685,.735]),T("red",tone=[.4,.85]),T("green",hue=[.735,.685,.41])]}]
 RIM=[SWAP("rim"),w_LAUNCH,dict(do="i-home",name="i-rim"),dict(do="i-style",name="i-rimclear",to="Clear"),dict(do="i-style",name="i-rimback",to="Default")]
 P["tint"].append({"max":RIM,"mini":RIM})
+P["flicks"]=[{"se":[H("flicks","flicks",n=3,k=10)],"duo":[H("flicks","flicks",n=3,k=10)],**P["tint"][0]},{"se":[H("flicks","likely",title="A Likely Story",n=2,k=10)],"duo":[],**P["tint"][1]}]
 P["end"]=[{"end":[]}]
 def write(rounds,out):
     os.makedirs(out,exist_ok=True)

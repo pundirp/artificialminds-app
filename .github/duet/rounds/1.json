@@ -1,4 +1,10 @@
 {
+"se": [
+{"do": "h-flicks", "name": "flicks", "n": 3, "k": 10}
+],
+"duo": [
+{"do": "h-flicks", "name": "flicks", "n": 3, "k": 10}
+],
 "max": [
 {"do": "launch", "name": "open", "settle": 3, "shot": false},
 {"do": "i-style", "name": "i-blue", "to": "Tinted", "hue": [0.132, 0.752, 0.637]},

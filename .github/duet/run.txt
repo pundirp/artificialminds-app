@@ -1,9 +1,9 @@
-Brief 22, job 5: the icon with strong colours, and the larger one
+Brief 22, jobs 2 and 5: flicks through the appendix, strong colours
 app: 4a9df21c
-devices: max mini
+devices: max mini se duo
 commit: 4a9df21c0f2c3a69ae741a52eb41084906aaa5cc
 site: 2c2e3588185cf8874196ac2c2dd738f9b0e0c07e
 wait: 120
 where: mac
 apps: rim=cd6aa4a2ba3ad067792bd7cee5eb08d5a5bc579e
-try: 235025
+try: 000056

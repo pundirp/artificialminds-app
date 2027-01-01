@@ -1,4 +1,10 @@
 {
+"se": [
+{"do": "h-flicks", "name": "likely", "title": "A Likely Story", "n": 2, "k": 10}
+],
+"duo": [
+
+],
 "max": [
 {"do": "swap", "to": "rim", "name": "swap-rim", "settle": 1, "shot": false},
 {"do": "launch", "name": "open", "settle": 3, "shot": false},

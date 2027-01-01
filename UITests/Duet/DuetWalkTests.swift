@@ -113,7 +113,7 @@ final class DuetWalkTests: XCTestCase {
                 if app.state != .notRunning { app.terminate() }
                 app = own(); app.launchArguments = ["-uiTestingSiteAt", port] + more; swapped = true; app.launch(); home.app = app }
             home.picture = { [unowned self] in picture() }; home.keep = { [unowned self] in shot($1, $0) }
-            let text = verb == "h-rows" ? home.rows(s, name) : verb == "h-safari" ? home.safariRows(s, name) : home.perform(verb, s, name)
+            let text = verb == "h-rows" ? home.rows(s, name) : verb == "h-flicks" ? home.flicks(s, name) : verb == "h-safari" ? home.safariRows(s, name) : home.perform(verb, s, name)
             say(String(format: "%03d", count) + " \(verb) [\(name)] \(Int(Date().timeIntervalSince(t0) * 1000)) ms: \(text)" + (issues.isEmpty ? "" : " | XCTest: " + issues.joined(separator: " / "))); return
         }
         // Never a tap while the system's share sheet is up: its "Open in Safari" would visit the live site.
