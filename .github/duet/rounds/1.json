@@ -6,20 +6,6 @@
 {"do": "h-flicks", "name": "flicks", "n": 3, "k": 10}
 ],
 "max": [
-{"do": "launch", "name": "open", "settle": 3, "shot": false},
-{"do": "i-style", "name": "i-blue", "to": "Tinted", "hue": [0.132, 0.752, 0.637]},
-{"do": "i-style", "name": "i-bluedark", "to": "Tinted", "tone": [0.5, 0.941]},
-{"do": "i-style", "name": "i-reddark", "to": "Tinted", "hue": [0.637, 0.752, 0.86]},
-{"do": "i-style", "name": "i-red", "to": "Tinted", "tone": [0.336, 0.941]},
-{"do": "i-style", "name": "i-green", "to": "Tinted", "hue": [0.86, 0.752, 0.36]},
-{"do": "i-style", "name": "i-cleardark", "to": "Clear", "tone": [0.5, 0.941]}
-],
-"mini": [
-{"do": "launch", "name": "open", "settle": 3, "shot": false},
-{"do": "i-style", "name": "i-blue", "to": "Tinted", "hue": [0.256, 0.685, 0.59]},
-{"do": "i-style", "name": "i-bluedark", "to": "Tinted", "tone": [0.5, 0.85]},
-{"do": "i-style", "name": "i-reddark", "to": "Tinted", "hue": [0.59, 0.685, 0.735]},
-{"do": "i-style", "name": "i-red", "to": "Tinted", "tone": [0.4, 0.85]},
-{"do": "i-style", "name": "i-green", "to": "Tinted", "hue": [0.735, 0.685, 0.41]}
+{"do": "h-rows", "name": "lik", "title": "A Likely Story", "n": 8}
 ]
 }

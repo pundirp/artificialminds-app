@@ -362,14 +362,18 @@ final class DuetHome {
         if !brief { say("      \(say2): \(n) of \(list.count) compared (all by \(String(format: "%.1f", base))), page at \(Int(y1)) of \(d["tall"] ?? 0), rows off by \(rows.map { String(format: "%.1f", $0.2) }.joined(separator: " ")), open \(d["open"] ?? "")\(told.isEmpty ? "" : "; " + told.joined(separator: "; "))"); if !log.isEmpty { say("        the page: " + log.suffix(14).joined(separator: " | ")) } }
         return (rows.first?.2 ?? last, rows)
     }
-    private func open(_ title: String) -> Bool {   // over the search, as a reader finds an article anywhere
-        toTop(); for k in 0..<12 {
-            let e = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND label BEGINSWITH %@", title)).firstMatch
-            if e.exists, e.frame.midY > 80, e.frame.midY < high - 90 { tap(CGPoint(x: e.frame.minX + e.frame.width * 0.7, y: e.frame.midY)); nap(1.3); still(0.3); let r = app.buttons["open-card-read"].firstMatch; if r.waitForExistence(timeout: 3) { tap(CGPoint(x: r.frame.midX, y: r.frame.midY)); return app.buttons["reader-home"].firstMatch.waitForExistence(timeout: 8) } }
-            if e.exists, e.frame.midY > 80, e.frame.midY < high - 90 { nap(0.5); continue }   // it was there and the tap only stopped the list
-            slide(column, high * 0.7, high * 0.45, 0.4, hold: 0.35); nap(0.6); still(0.3)
+    private func open(_ title: String) -> Bool {   // over Home, as a reader finds an article
+        var did: [String] = []; let back = app.buttons["reader-home"].firstMatch, r = app.buttons["open-card-read"].firstMatch
+        toTop(); for _ in 0..<16 {
+            let e = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND label BEGINSWITH %@", title)).firstMatch, f = e.exists ? e.frame : .zero
+            if r.exists { let g = r.frame; did.append("read at \(Int(g.midY))")
+                if g.midY > 70, g.midY < high - 95 { tap(CGPoint(x: g.midX, y: g.midY)) } else if g.midY >= high - 95 { slide(column, high * 0.6, high * 0.35, 0.4, hold: 0.35); nap(0.6); continue } else { r.tap() }
+                if back.waitForExistence(timeout: 6) { return true }; continue
+            }
+            if f.height > 20, f.midY > 90, f.midY < high - 100 { did.append("card at \(Int(f.midY))"); tap(CGPoint(x: f.minX + f.width * 0.5, y: f.midY)); nap(1.3); still(0.4); _ = r.waitForExistence(timeout: 2); continue }
+            did.append("on"); slide(column, high * 0.7, high * 0.45, 0.4, hold: 0.35); nap(0.6); still(0.3)
         }
-        return false
+        say("      the way: \(did.suffix(8).joined(separator: ", "))"); return false
     }
     private func press(_ words: String) -> String {
         guard let sp = NSClassFromString("AMDuetSpeak") as? NSObject.Type, let snap = try? app.webViews.firstMatch.snapshot() else { return "none" }

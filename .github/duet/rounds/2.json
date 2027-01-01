@@ -1,22 +1,13 @@
 {
 "se": [
-{"do": "h-flicks", "name": "likely", "title": "A Likely Story", "n": 2, "k": 10}
-],
-"duo": [
-{"do": "h-rows", "name": "lik", "title": "A Likely Story", "n": 5}
+{"do": "h-safari", "name": "live", "path": "lora-fine-tuning/same-camera-new-lens.html", "near": "conclusion", "first": "How the adapters", "n": 5},
+{"do": "h-safari", "name": "livelik", "path": "did-ai-write-this/a-likely-story.html", "first": "Most-visited", "n": 5}
 ],
 "max": [
-{"do": "swap", "to": "rim", "name": "swap-rim", "settle": 1, "shot": false},
-{"do": "launch", "name": "open", "settle": 3, "shot": false},
-{"do": "i-home", "name": "i-rim"},
-{"do": "i-style", "name": "i-rimclear", "to": "Clear"},
-{"do": "i-style", "name": "i-rimback", "to": "Default"}
+{"do": "h-safari", "name": "live", "path": "lora-fine-tuning/same-camera-new-lens.html", "near": "conclusion", "first": "How the adapters", "n": 5},
+{"do": "h-safari", "name": "livelik", "path": "did-ai-write-this/a-likely-story.html", "first": "Most-visited", "n": 5}
 ],
-"mini": [
-{"do": "swap", "to": "rim", "name": "swap-rim", "settle": 1, "shot": false},
-{"do": "launch", "name": "open", "settle": 3, "shot": false},
-{"do": "i-home", "name": "i-rim"},
-{"do": "i-style", "name": "i-rimclear", "to": "Clear"},
-{"do": "i-style", "name": "i-rimback", "to": "Default"}
+"duo": [
+{"do": "h-flicks", "name": "likely", "title": "A Likely Story", "n": 2, "k": 10}
 ]
 }
