@@ -1420,7 +1420,7 @@
   window.__amReceive = receive;
 
   /* ------------------------------------------------------------ to the app */
-  var placeT = 0, pendingLine = null;
+  var placeT = 0, pendingLine = null, movingSince = 0;
   /* Contents follows the page while it moves. The place itself is worked out once the page rests, so a reader who
      kept swiping saw the chapter of the last rest marked, or none (second walk, 3). Only the mark and the progress go
      to the app here, and only when the chapter changes; no place is kept. */
@@ -1443,6 +1443,14 @@
     atRest = -9;
     if (keptPlace) post('place', keptPlace);
   }
+  /* A page that goes on moving tells its place on the way too. It was told at rest alone, and an app that ended within two seconds of a scroll had an
+     older one or none (Duet's twentieth walk). The place that a turn puts back stays the one of the last rest. */
+  function tellMoving(now) {
+    if (now - movingSince < 400 || !pendingLine || !pendingLine.el.isConnected) return;
+    movingSince = now;
+    var p = currentPlace(pendingLine);
+    if (p) { p.moving = true; post('place', p); }
+  }
   function onScroll() {
     if (canonDetail && canonDetail.showing()) return;
     var y = scrollY, dy = y - lastY;
@@ -1464,9 +1472,11 @@
     if (widthChanged() && !scrolledSinceTurn) return;
     clearTimeout(keepT);
     clearTimeout(placeT);
+    if (!pendingLine) movingSince = now;
     pendingLine = sampleLine();
     markChapter(now, pendingLine);
     placeT = setTimeout(flushPlace, 150);
+    tellMoving(now);
   }
   /* The app's bar slides away as the reader reads on and comes back on a small scroll up, as the website's band does
      (the owner, 22 December 2026): 8 points down in one go hide it, 4 points up show it. It stands at the top of the

@@ -8,6 +8,10 @@
       "says": "After a turn over an experiment its card is in sight on the way back, by Close and by the essay, and after a turn there and back it stands where it stood.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheRowIsInSightAfterATurn", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
+    { "id": "mirror-empty-line",
+      "says": "After an empty line the warning, the field and both buttons stand above the keyboard.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheEmptyLineWarningFitsWithBothButtons", "places": ["iPhone SE", "iPhone Duo folded"]} ] },
     { "id": "mirror-search-typing",
       "says": "The Mirror Search takes a typed line, its buttons can be reached over the keyboard, and the last screen has the line beside the one by an artificial mind.",
       "tests": [

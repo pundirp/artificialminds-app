@@ -22,9 +22,13 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testEssaysHoldInTheApp", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "other-pages-hold-in-the-app",
-      "says": "So do the other five essays and the privacy policy.",
+      "says": "So do the privacy policy and About, whose globe turns.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testTheOtherPagesHoldInTheApp", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testTheOtherPagesHoldInTheApp", "pictures": false, "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "other-essays-hold-in-the-app",
+      "says": "So do the other essays.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testTheOtherEssaysHoldInTheApp", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "experiments-hold-in-the-app",
       "says": "So do the five experiments, and their pages reach the screen's foot.",
       "tests": [

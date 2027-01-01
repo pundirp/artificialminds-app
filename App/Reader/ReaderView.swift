@@ -792,6 +792,9 @@ struct ReaderView: View {
             selectedChapter = p.headingID
             model.places.save(p)
             model.placesChanged()
+        case .passing(let p):
+            model.places.pass(p)
+            model.placesChanged()
         case .part(let open): partOpen = open
         case .book(let open):
             bookOpen = open

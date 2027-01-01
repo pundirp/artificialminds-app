@@ -970,10 +970,22 @@ final class AppModel {
     enum ReaderReturn { case none, search, settings }
     @ObservationIgnored var readerReturn = ReaderReturn.none
 
-    /// The reading place as the reader reads, at most every 2 s, so a quit in the reader keeps it (tester C-22).
+    /// The reading place as the reader reads, at most twice a second, so an app that ends in the reader keeps it (tester C-22). What comes sooner is
+    /// written when its half second is over: the last place of a scroll stayed unwritten until the next one (Duet's twentieth walk).
     @ObservationIgnored private var lastPlaceWrite = Date.distantPast
+    @ObservationIgnored private var laterPlaceWrite: Task<Void, Never>?
     func placesChanged() {
-        guard Date().timeIntervalSince(lastPlaceWrite) > 2 else { return }
+        guard laterPlaceWrite == nil else { return }
+        let wait = 0.5 - Date().timeIntervalSince(lastPlaceWrite)
+        guard wait > 0 else { return writePlaces() }
+        laterPlaceWrite = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(wait))
+            self?.laterPlaceWrite = nil
+            self?.writePlaces()
+        }
+    }
+
+    private func writePlaces() {
         lastPlaceWrite = Date()
         saveState()
     }

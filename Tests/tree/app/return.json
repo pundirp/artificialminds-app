@@ -19,13 +19,21 @@
       "tests": [
         {"level": "quick", "kind": "check", "test": "tools/test-reader-place.js"} ] },
     { "id": "finished-essay-gives-way",
-      "says": "A finished essay gives way to the unfinished one before it, or to the next one not opened.",
+      "says": "A finished essay gives way to the unfinished one before it, which opens where it was left.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ComingBackTests/testAFinishedEssayGivesWay", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "strip-offers-what-was-read",
+      "says": "Home offers an essay that was opened with no scroll, and one that was read, also after a look at its sources and a turn there.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ComingBackTests/testTheStripOffersWhatWasRead", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "search-look-leaves-no-place",
-      "says": "A glance at a search result takes neither Home's strip nor the place in the article.",
+      "says": "A glance at a search result does not take Home's strip.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testALookAtAResultLeavesNoPlaceInTheArticle", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "article-at-its-title-after-a-look",
+      "says": "After a glance at a search result its article opens at its title, and Home offers it once it was read.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testAnArticleOpensAtItsTitleAfterALookAtItsResult", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "tabs-come-back",
       "says": "After a quit, and after a look at another tab, each tab is where it was left, drawn at once.",
       "tests": [

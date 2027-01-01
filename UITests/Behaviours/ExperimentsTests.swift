@@ -1,6 +1,25 @@
 import XCTest
 
 final class ExperimentsTests: FingerCase {
+    func testTheEmptyLineWarningFitsWithBothButtons() {
+        launch(environment: ["AM_PROBE": Self.experiment])
+        openExperiment("mirror-search")
+        answerTheQuestions()
+        press(part: "on")
+        let keys = app.keyboards.firstMatch
+        appears(keys, "the keyboard after the empty answer")
+        let note = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Your line is empty")).firstMatch
+        appears(note, "the warning about the empty line")
+        let said = pageSays()
+        let parts = [note, app.webViews.textViews.firstMatch] + ["answer", "on"].map { pressable(said[$0] as? String ?? "?") }
+        for part in parts {
+            let frame = atRest(part)
+            XCTAssertFalse(frame.isEmpty)
+            XCTAssertGreaterThanOrEqual(frame.minY, readable.minY)
+            XCTAssertLessThanOrEqual(frame.maxY, keys.frame.minY, "the whole control stays above the keyboard")
+        }
+    }
+
     /// The Mirror Search takes a line typed on the keyboard, after a pause to think too. The box and both buttons stand above the keyboard, after a turn
     /// there and back too, and once the lower one is pressed the last screen has the line, and beside it the one by an artificial mind.
     func testTheMirrorSearchTakesATypedLineAndFilesIt() {
@@ -23,11 +42,16 @@ final class ExperimentsTests: FingerCase {
         let over = window.divided(atDistance: foot, from: .minYEdge).remainder.divided(atDistance: max(4, keys.frame.minY - foot), from: .minYEdge).slice
         XCTAssertLessThan(share(of: over) { abs($0 - 252) < 3 && abs($1 - 238) < 3 && abs($2 - 235) < 3 }, 0.01, "no pink of a pulled page stands over the keyboard")
         // On its side a phone has hardly any room over the keyboard. Back upright all of it is in sight again, with no new letter.
-        for side in [UIDeviceOrientation.landscapeLeft, .portrait] {
-            turn(side)
-            usleep(2_000_000)                // WebKit moves the page once more when the turn seems over
-        }
+        turn(.landscapeLeft)
+        let way = turnAndWatch(.portrait, field, for: 5)     // WebKit moves the page once more when the turn seems over
         until("the box and both buttons stand above the keyboard after a turn there and back", within: 6) { parts.allSatisfy { stands($0.0.frame) } }
+        // The box went under the app's bar there, stood for up to half a second and came back.
+        XCTAssertGreaterThanOrEqual(way.filter { !$0.isEmpty }.count, 3, "three frames are needed to detect a second resting position")
+        XCTAssertTrue(stands(field.frame), "after the turn the field is visible above the keyboard")
+        let last = field.frame.minY, looks = way.map(\.minY)
+        let elsewhere = looks.indices.dropFirst(2).filter { k in (k - 2...k).allSatisfy { abs(looks[$0] - looks[k]) < 1 } && abs(looks[k] - last) > 2 }
+        say("the box in \(looks.count) looks after the turn, at \(Int(last)) in the end: \(looks.map { Int($0) })")
+        XCTAssertEqual(elsewhere.map { Int(looks[$0]) }, [], "after the turn the box comes to rest once, at \(Int(last))")
         press(part: "on")
         goes(keys, "the keyboard, on the last screen")
         let pair = pageSays()["pair"] as? [String] ?? []

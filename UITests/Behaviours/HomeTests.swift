@@ -230,6 +230,43 @@ final class HomeTests: FingerCase {
         atItsTop("after the clock and at the next start")
     }
 
+    func testHomeStaysAtTheTopWhenTurnedOnTheWay() throws {
+        let site = try madeUpSite("AM_KEEP_PORT")
+        launch(.fresh, ["-uiTestingSiteAt", site], intro: true, environment: ["AM_SITE_TEST_ID": UUID().uuidString])
+        let words = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Getting to know'")).firstMatch
+        let top = atRest(words).minY
+
+        // Turn before the return finishes. Intermediate bands must not become the saved place.
+        // Keep the three short returns. Duet also started with a low card open.
+        // Close it with the logo or leave it open with the tab. The two returns have different durations.
+        let visits: [(byTab: Bool, delay: UInt32, low: Essay?)] = [
+            (false, 80, nil), (false, 80, nil), (true, 80, nil),
+            (false, 20, .camera), (false, 250, .camera), (false, 400, .camera), (true, 100, .camera)
+        ]
+        for (index, visit) in visits.enumerated() {
+            let round = index + 1, byTab = visit.byTab
+            if let low = visit.low {
+                openCard(low)
+            } else {
+                drag(-0.8 * readable.height)
+            }
+            settledLook(readable)
+            XCTAssertFalse(isInReach(words), "the introduction has gone above the screen")
+            let target = atRest(byTab ? tab("Home") : app.buttons["bar-title"].firstMatch)
+            ToolWaits.off()
+            tapWhere(target)
+            usleep(visit.delay * 1_000)
+            turn(.landscapeLeft)
+            turn(.portrait)
+            settledLook(readable)
+            let way = byTab ? "Home tab" : "logo"
+            say("round \(round), \(way), delay \(visit.delay) ms, low card \(visit.low != nil), first \(topCard())")
+            until("round \(round), \(way): the introduction is at its original height after turning there and back") {
+                words.exists && abs(words.frame.minY - top) <= 3
+            }
+        }
+    }
+
     /// The same on an iPad: the list of cards beside the open one. Only on its side is it longer than the screen on every iPad.
     private func theClockOverTheListIsRemembered() {
         launch(.keeping)
@@ -250,6 +287,12 @@ final class HomeTests: FingerCase {
         appears(any("band-3"), "Home, at the next start", within: Self.patienceAtStart)
         settledLook(readable)
         XCTAssertEqual(topCard(), "band-1", "and at the next start")
+
+        drag(-0.6 * readable.height, x: any("band-3").frame.midX)
+        settledLook(readable)
+        XCTAssertFalse(["band-1", "none"].contains(topCard()), "the split list has moved away from the top")
+        tap(tab("Home"), "the selected Home tab beside the list")
+        until("the selected tab returns the split list to the top") { topCard() == "band-1" }
     }
 
     /// The logo in the reader's bar goes Home in one step from the second article, with every card closed. Home's name then juggles its dots
