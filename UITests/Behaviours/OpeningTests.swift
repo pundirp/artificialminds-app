@@ -37,7 +37,12 @@ final class OpeningTests: FingerCase {
     func testItPlaysOnceOnAColdLaunchToHomeAndNotOtherwise() {
         // A cold launch to Home: once, to its end, with the name where the bar has it and nothing left over Home.
         launch(.keeping, Self.asked)
-        until("the opening is over", within: 12) { any("app-trace-opening").label.contains("ended done") && any("app-trace-opening").label.contains("stands no") }
+        let trace = any("app-trace-opening")
+        var lastTrace = "no record"
+        until("the opening is over, last observation: \(lastTrace)", within: 12) {
+            lastTrace = trace.exists ? trace.label : "no record"
+            return lastTrace.contains("ended done") && lastTrace.contains("stands no")
+        }
         let first = told(), bar = inFront(app.buttons.matching(identifier: "bar-title")), f = atRest(bar)
         XCTAssertEqual(first.began, 1, "it plays once")
         XCTAssertFalse(first.address, "the app was started by hand")
@@ -148,8 +153,17 @@ final class OpeningTests: FingerCase {
         let red = { (r: Int, g: Int, b: Int) in r > 90 && r - max(g, b) > 70 }, cream = { (r: Int, g: Int, b: Int) in min(r, g) > 120 }, dark = { (r: Int, g: Int, b: Int) in max(r, g, b) < 60 }
         func stands(_ moment: Int) -> (all: CGRect, shot: UIImage) {
             launch(.fresh, Self.asked + ["-uiTestingOpeningAt", "\(moment)"])
+            // A moving dot can change less than 0.2 percent of a whole screen. Wait for
+            // the clock first, then let the captured frame settle before measuring ink.
+            let clock = any("app-trace-arrival"), goal = "arrival \(3120 + moment)"
+            var observed = "no frame"
+            until("freeze at \(goal), saw \(observed)", within: 12) {
+                observed = clock.exists ? clock.label : "no frame"
+                return observed == goal
+            }
             let all = window
             settledLook(all)
+            XCTAssertEqual(clock.label, goal, "the requested frame is held")
             XCTAssertEqual(told().ended, "not", "the opening stands at \(moment)")
             return (all, XCUIScreen.main.screenshot().image)
         }
@@ -186,10 +200,11 @@ final class OpeningTests: FingerCase {
         }
         for corner in corners(all) { XCTAssertGreaterThan(share(of:corner,in:shot) { min($0,$1,$2)>247 },0.95,"white reaches every corner") }
         let last = stands(-1), room = last.all.insetBy(dx: 0, dy: 60), end = look(room, in: last.shot), drop = look(room, in: stands(0).shot)
+        XCTAssertEqual(last.all, all, "the window is the same at both stops")
         let unit = 309*s/2203
         for dx in [547.0,981,1664] {
             let y = all.midY+18*s+53*unit
-            XCTAssertGreaterThan(share(of:square(all.midX+(dx-1101.5)*unit,y,6*unit),in:last.shot,dark),0.95,"each letter keeps its dot")
+            XCTAssertGreaterThan(share(of:square(all.midX+(dx-1101.5)*unit,y,6*unit),in:last.shot,dark),0.95,"each letter keeps its dot at \(dx) in \(all.size)")
         }
         say("the end of the television and the drop differ in \(drop.differs(from: end)) of their points")
         XCTAssertGreaterThan(share(of: room, in: last.shot) { max($0, $1, $2) < 60 }, 0.0005, "the drop is there")

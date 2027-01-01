@@ -64,6 +64,9 @@ struct RootView: View {
                     .accessibilityIdentifier("app-trace-icons")
                 Text(OpeningRecord.shared.words).font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
                     .accessibilityIdentifier("app-trace-opening")
+#if DEBUG
+                if TestSwitch.openingAt != nil { OpeningFrameTrace() }
+#endif
             }
         }
         // The reader, an experiment and a picture over the tabs; over Search, the search sheet presents them (SearchView,
@@ -294,3 +297,14 @@ struct PlainTabsProbe: View {
         .accessibilityIdentifier("plain-tabs")
     }
 }
+
+#if DEBUG
+/// Observe the clock only for a deliberately frozen frame, outside the rest of the tab view.
+private struct OpeningFrameTrace: View {
+    var body: some View {
+        Text("arrival \(Int(Opening.shared.arrival))")
+            .font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
+            .accessibilityIdentifier("app-trace-arrival")
+    }
+}
+#endif
