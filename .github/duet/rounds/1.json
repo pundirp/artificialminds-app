@@ -5,17 +5,30 @@
 {"do": "root", "name": "root", "shot": false, "settle": 0.8},
 {"do": "tap", "name": "h", "label": "Home", "type": "button", "settle": 1.5, "shot": false},
 {"do": "o-ready", "name": "ready"},
-{"do": "o-go", "name": "go", "n": 20}
+{"do": "o-switches", "name": "trace", "to": "-uiTesting -uiTestingForce OPENING"},
+{"do": "o-touch", "name": "rest", "y": 0.5, "times": [8], "first": [0.3, 0.2], "n": 4, "how": "two", "aim": "continue-reading", "secs": 10.5},
+{"do": "o-touch", "name": "gap33", "y": 0.5, "times": [3.3, 3.5, 3.7], "n": 5, "how": "two", "aim": "continue-reading", "gap": 0.33},
+{"do": "o-touch", "name": "gap50", "y": 0.5, "times": [3.3, 3.5, 3.7], "n": 5, "how": "two", "aim": "continue-reading", "gap": 0.5},
+{"do": "o-touch", "name": "gap80", "y": 0.5, "times": [3.3, 3.5, 3.7], "n": 5, "how": "two", "aim": "continue-reading", "gap": 0.8},
+{"do": "o-touch", "name": "gap120", "y": 0.5, "times": [3.3, 3.5, 3.7], "n": 5, "how": "two", "aim": "continue-reading", "gap": 1.2},
+{"do": "o-touch", "name": "apart", "y": 0.5, "times": [3.3, 3.5, 3.7], "n": 6, "apart": true, "how": "two", "aim": "continue-reading"},
+{"do": "o-touch", "name": "restapart", "y": 0.5, "times": [8], "first": [0.3, 0.2], "n": 3, "apart": true, "how": "two", "aim": "continue-reading", "secs": 10.5},
+{"do": "o-switches", "name": "plain"}
 ],
-"mini": [
+"se": [
 {"do": "launch", "name": "hm-open", "args": [], "settle": 3},
 {"do": "root", "name": "root", "shot": false, "settle": 0.8},
 {"do": "root", "name": "root", "shot": false, "settle": 0.8},
 {"do": "tap", "name": "h", "label": "Home", "type": "button", "settle": 1.5, "shot": false},
 {"do": "o-ready", "name": "ready"},
-{"do": "o-go", "name": "go", "n": 10}
-],
-"se": [
-
+{"do": "o-switches", "name": "trace", "to": "-uiTesting -uiTestingForce OPENING"},
+{"do": "o-touch", "name": "rest", "y": 0.5, "times": [8], "first": [0.3, 0.2], "n": 4, "how": "two", "aim": "continue-reading", "secs": 10.5},
+{"do": "o-touch", "name": "gap33", "y": 0.5, "times": [3.3, 3.5, 3.7], "n": 5, "how": "two", "aim": "continue-reading", "gap": 0.33},
+{"do": "o-touch", "name": "gap50", "y": 0.5, "times": [3.3, 3.5, 3.7], "n": 5, "how": "two", "aim": "continue-reading", "gap": 0.5},
+{"do": "o-touch", "name": "gap80", "y": 0.5, "times": [3.3, 3.5, 3.7], "n": 5, "how": "two", "aim": "continue-reading", "gap": 0.8},
+{"do": "o-touch", "name": "gap120", "y": 0.5, "times": [3.3, 3.5, 3.7], "n": 5, "how": "two", "aim": "continue-reading", "gap": 1.2},
+{"do": "o-touch", "name": "apart", "y": 0.5, "times": [3.3, 3.5, 3.7], "n": 6, "apart": true, "how": "two", "aim": "continue-reading"},
+{"do": "o-touch", "name": "restapart", "y": 0.5, "times": [8], "first": [0.3, 0.2], "n": 3, "apart": true, "how": "two", "aim": "continue-reading", "secs": 10.5},
+{"do": "o-switches", "name": "plain"}
 ]
 }

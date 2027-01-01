@@ -1,8 +1,8 @@
-Brief 24, point 4 again with a quieter Mac, and two quick taps on a thing
+Brief 24, point 3: does the second of two quick taps arrive
 app: 4b311d1
-devices: max mini se
+devices: max se
 commit: 4b311d11737baaafd74f71cfd26a2cc91b3f2d9b
 site: 4eb11f324f234fb903644d9e7c7226aa665d9ca1
 wait: 10
 where: mac
-try: 233225
+try: 233755

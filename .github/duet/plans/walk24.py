@@ -18,4 +18,7 @@ AIM=lambda x,a: T("aim"+x,aim=a)   # ten times on a thing that can be pressed, w
 P["two"]=[{"max":HM()+LIFT(),"se":HM()+[AIM("read","continue-reading")]+TWO(),"duo":HM()+[D1]+LIFT(),"mini":HM()+[AIM("read","continue-reading")]+LIFT()},
  {"max":[READY()]+TWO(),"se":[READY()]+LIFT("",("continue-reading",)),"duo":[D1,READY()]+TWO()+[DA],"mini":[READY()]+TWO()+[AIM("band","band-8"),TRACE,T("command",how="keys",codes=[227],times=[3.3,3.7,4.1]),T("f",how="keys",codes=[9],times=[3.5,3.9]),T("keywhite",how="keys",times=[3.2,3.4,3.6,3.8],gap=.15),PLAIN]}]
 P["three"]=[{"max":HM()+[GO("go",20)],"mini":HM()+[GO("go",10)],"se":[]},{"max":[],"mini":[TRACE,T("twoaim",how="two",aim="continue-reading",times=[3.2,3.35,3.5,3.65,3.8]*2),PLAIN],"se":HM()+[TRACE,T("twoaim",how="two",aim="continue-reading",times=[3.2,3.35,3.5,3.65,3.8]*2),PLAIN]}]
+CR=dict(how="two",aim="continue-reading")
+PROOF=lambda: [TRACE,T("rest",first=[.3,.2],n=4,**dict(CR,times=[8],secs=10.5))]+[T("gap%d"%(g*100),n=5,**dict(CR,times=[3.3,3.5,3.7],gap=g)) for g in (.33,.5,.8,1.2)]+[T("apart",n=6,apart=True,**dict(CR,times=[3.3,3.5,3.7])),T("restapart",first=[.3,.2],n=3,apart=True,**dict(CR,times=[8],secs=10.5)),PLAIN]
+P["four"]=[{"max":HM()+PROOF(),"se":HM()+PROOF()}]
 if __name__=="__main__": write(P[sys.argv[1]],sys.argv[2])

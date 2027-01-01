@@ -117,7 +117,7 @@ final class DuetOpen {
             guard let e = t.first(where: { ($0.id == a || $0.label == a) && $0.f.width > 10 && $0.f.minY < size.height }) else { return said + ", \(a) IS NOT THERE" }
             p = CGPoint(x: e.f.midX, y: e.f.midY); said += ", \(a) \(box(e.f))"
         }
-        let px = Double(p.x), py = Double(p.y)
+        let px = Double(p.x), py = Double(p.y), first = (s["first"] as? [NSNumber])?.map(\.doubleValue), qx = first.map { $0[0] * wide } ?? px, qy = first.map { $0[1] * high } ?? py   // the first of two touches can have a place of its own
         let under = t.filter { $0.f.contains(p) && [.button, .link, .cell].contains($0.kind) }.map { "\($0.id.isEmpty ? String($0.label.prefix(30)) : $0.id) \(box($0.f))" }
         said += ", finger at \(Int(p.x)),\(Int(p.y)), under it on Home: " + (under.isEmpty ? "nothing to press" : under.joined(separator: " and "))
         let rest = open(t); say("      " + said + "; " + rest); shot(name + "-rest")
@@ -127,7 +127,12 @@ final class DuetOpen {
             guard let t0 = begin(id, filmed: filmed) else { return "NO ICON after \(k - 1)" }
             wait(t0, d); let a = clock - t0
             switch how {
-            case "two": if own { finger([(0, px, py), (gap, px, py)]) } else { at(px / wide, py / high).tap(); at(px / wide, py / high).tap() }
+            case "two" where (s["apart"] as? Bool) ?? false:   // each touch an event of its own
+                let h = NSClassFromString("AMDuetFinger") as? NSObject.Type, go = clock
+                _ = h?.perform(NSSelectorFromString("fingers:side:"), with: [[[0.0, qx, qy], [0.05, qx, qy]]] as NSArray, with: NSNumber(value: 1))
+                nap(gap - (clock - go)); let second = clock - go
+                _ = h?.perform(NSSelectorFromString("fingers:side:"), with: [[[0.0, px, py], [0.05, px, py]]] as NSArray, with: NSNumber(value: 1)); say(String(format: "      the second was sent %.2f s after the first", second))
+            case "two": if own { finger([(0, qx, qy), (gap, px, py)]) } else { at(px / wide, py / high).tap(); at(px / wide, py / high).tap() }
             case "keys": keys(codes, gap)
             default: if own { finger([(0, px, py)]) } else { at(px / wide, py / high).tap() }
             }
