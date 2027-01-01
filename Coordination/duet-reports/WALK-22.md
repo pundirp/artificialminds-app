@@ -80,11 +80,18 @@ So neither the app nor the page causes it. An idea for Astra, which I did not tr
 
 ## Job 3. The search test that lost the app
 
-It is running.
+**All 27 rounds passed, and the app never ended in the middle of one.** So I have no reason to show for the lost app of run 53000864087.
+
+- I played `SpokenTests/testSearchSaysHowManyResultsItFound` on main `98d64d3d`, nine times on each of three iPad Pro 13-inch in the Simulator with iOS 27.3, side by side on the owner's Mac.
+- Each round said "52 results" once and opened the article of the result. The article showed within 1.5 seconds.
+- The system's log was recorded for every iPad. I looked in it for a reason whenever a round failed, and no round failed. Its last lines show only the test's own program ending of its own will.
+- The run is 53064729362 on the branch `fable/app-1231-m46-duet-spoken`. That branch is for this test alone and must not be merged.
+
+In the full run many more simulators worked at the same time. I did not try the test under that load. If the app is lost again, the same branch shows the system's reason in the log of the job.
 
 ## Job 4. The website
 
-Another session does this one. Its answer comes in WALK-22-WEBSITE.md.
+Another session does this whole job, the question about the Menu on iPhone SE included. Its answer comes in [WALK-22-WEBSITE.md](WALK-22-WEBSITE.md) in this folder.
 
 ## Job 5. The new icon
 
