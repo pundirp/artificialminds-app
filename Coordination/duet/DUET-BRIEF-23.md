@@ -18,3 +18,12 @@ What is new since build 68: the red television as the icon, the opening with the
 A real iPhone or iPad comes before the simulator, if you have one. Say what you could not test.
 
 As always: say how often you tried, and give a picture for every fault. The repository is public: no name, address, place or home folder in a picture or a file. No em-dash. Nothing goes to Apple, to the website or to main. One job at a time on the Macs, and give way to a run named "Merge gate". When all six parts are done, stop.
+
+## Part 7. Two pictures for the App Store (added 1 January, 14:45)
+
+After parts 1 to 6, or while a long run waits. Two of the store pictures show the old form of the experiment Where the Light Begins. Please take the new one from the app at main:
+
+1. iPhone 17 Pro, 1206 x 2622 pixels, the app's own screen with nothing over it: the experiment open in the app, the list of ten in sight, the black line below the bee, the red line beside the crow, and the text that belongs to them.
+2. iPad Pro 13-inch upright, 2064 x 2752, the same.
+
+Time 9:41, full battery, full signal, as Apple shows them (`simctl status_bar` does it). PNG at full size, no test label in sight, no finger. Please take each one also with both lines at rest before the first move. Put them on duet/shots under walk-23/store and name them in WALK-23.md. Astra builds the two store pictures from them.
