@@ -12,8 +12,8 @@ I walk main at `984a6a04`, the commit that build 69 was made from, in the Simula
 
 | | What | Where | Steps | How often | Picture | |
 |---|---|---|---|---|---|---|
-| 1 | A tap while the three dots bounce on white opens something that the reader cannot see. In the middle of the screen it is an essay. Lower down it is a card of Home. The opening ends, Home shows for a tenth of a second, and the essay comes up over it. While the television is in sight the same tap only ends the opening. | iPhone 17 Pro Max, where "Continue reading" stands in the middle of Home | Start the app. Tap the middle 3.2 to 4.4 s after the tap on the icon | The essay 6 of 6. A card 5 of 5 with the tap at three quarters of the height. iPhone SE 0 of 14, because no button lies there | [From the dots to the essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/opening-tap-white.jpg) | Can wait |
-| 2 | A turn while the television is in sight shows a torn picture for 0.3 to 0.9 s. The television is pulled long on iPad mini and the closed Duo, a part of the screen is black on the iPhones, and a white corner stands beside the red on all. Then the opening plays on as it should. | iPhone SE, iPhone 17 Pro Max, closed Duo, iPad mini | Start the app. Turn the device 0.7 to 2.6 s after the tap on the icon | 11 of 12. Later than that 0 of 9 | [Six pictures of it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/opening-turn.jpg) | Can wait |
+| 1 | A tap while the three dots bounce on white opens something that the reader cannot see. In the middle of the screen it is an essay. Lower down it is a card of Home. The opening ends, Home shows for a tenth of a second, and the essay comes up over it. While the television is in sight the same tap only ends the opening. | iPhone 17 Pro Max, where "Continue reading" stands in the middle of Home | Start the app. Tap the middle 3.2 to 4.4 s after the tap on the icon | The essay 6 of 6. A card 5 of 5 with the tap at three quarters of the height. iPhone SE 0 of 12, because no button lies there | [From the dots to the essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/opening-tap-white.jpg) | Can wait |
+| 2 | A turn while the television is in sight shows a torn picture for 0.3 to 0.9 s. The television is pulled long on iPad mini and the closed Duo, a part of the screen is black on the iPhones, and a white corner stands beside the red on all. Then the opening plays on as it should. | iPhone SE, iPhone 17 Pro Max, closed Duo, iPad mini | Start the app. Turn the device 0.7 to 2.6 s after the tap on the icon | 11 of 14. Later than that 0 of 7 | [Six pictures of it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/opening-turn.jpg) | Can wait |
 | 3 | The way back to an essay shows four screens in two seconds: the television, the name alone in the middle, Home, and then the essay from below. The television fades through the name, so the name stands on the eyes for a moment. | Every device | End the app in an essay. Start it again | 12 of 12 on iPhone 17 Pro Max | [Back to an essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/back-to-essay.jpg) | Can wait. The essay and its place are right |
 | 4 | The television stands double for 0.05 to 0.15 s. The system's launch picture fades out while the app's own television already moves. | iPhone SE, iPhone 17 Pro Max, iPad mini upright | Start the app | 5 of about 110 starts that I could measure, 0 of 20 on iPad mini on its side | [Double](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/opening-double.jpg) | Can wait |
 | 5 | The red gets a little darker when the app takes over from the launch picture, from 185 to 169 of 255, within a tenth of a second. | Every device | Start the app | Every start | The same picture | Can wait. It may be the Simulator's colors |
@@ -26,7 +26,7 @@ I walk main at `984a6a04`, the commit that build 69 was made from, in the Simula
 | The same on the Duo | 40 closed, 20 open | Home, 60 of 60. In 20 of the closed starts I took 13 pictures a second: no white and no black picture |
 | The same with a start by the test tool | 20 each on iPhone SE, iPhone 17 Pro Max and iPad mini upright | Home, 60 of 60. No flash |
 | Measured where the name stands in each picture at the end | The 140 films of the iPhones and iPad mini | Its last steps get smaller and smaller, for example 14, then 7, then 2 points, and then it rests. No jump |
-| Tapped the middle 0.6 to 4.4 s after the tap on the icon | 17 on iPhone SE, 20 on iPhone 17 Pro Max, 8 on iPad mini, 4 on the closed Duo | The opening ends and Home stands there. Fault 1 is the one exception |
+| Tapped the middle, or lower down, 0.6 to 4.4 s after the tap on the icon | 23 on iPhone SE, 19 on iPhone 17 Pro Max, 8 on iPad mini, 4 on the closed Duo | The opening ends and Home stands there. Fault 1 is the one exception |
 | Left for the Home Screen 0.5 to 4.2 s after the tap on the icon and came back | 6 on iPhone SE, 6 on iPhone 17 Pro Max, 4 on iPad mini, 3 on the closed Duo | Home at once, without the opening, 19 of 19 |
 | Turned the device 0.7 to 4.1 s after the tap on the icon | 6 each on iPhone SE, iPhone 17 Pro Max and iPad mini, 3 on the closed Duo | The opening plays on and ends on Home, right on its side and upright again, 21 of 21. Fault 2 shows on the way |
 | Opened the closed Duo 1, 2 and 3.3 s after the tap on the icon | 3 | Home stands right on the open screen, 3 of 3 |
@@ -43,20 +43,51 @@ I walk main at `984a6a04`, the commit that build 69 was made from, in the Simula
 
 | What I did | How often | What I saw |
 |---|---|---|
-| Scrolled Home down, tapped the logo, and turned the device 0.10, 0.25, 0.40 or 0.55 s later, while the list still ran | 10 on iPad mini, 10 on iPhone 17 Pro Max | At the top after the turn and after the turn back, 20 of 20 |
+| Scrolled Home down, tapped the logo, and turned the device 0.10, 0.25, 0.40 or 0.55 s later, while the list still ran | 10 each on iPad mini, the closed Duo and iPhone 17 Pro Max | At the top after the turn and after the turn back, 30 of 30 |
 | The same, and opened or closed the Duo in place of the turn | 10 | At the top, 10 of 10 |
-| Opened the lowest card, then turned the device and turned it back | 10 on iPad mini, 10 on iPhone 17 Pro Max | The card stays open and comes back to the same place, 20 of 20 |
+| Opened a card low on Home, then turned the device and turned it back | 10 each on iPad mini, the closed Duo and iPhone 17 Pro Max | The card stays open and comes back to the same place, 30 of 30 |
+| Opened a card low on Home on the closed Duo, then opened the Duo and closed it | 1 | The card stays open, and its row shows in the list beside it |
 
-The turns of the closed and the open Duo come next.
+The open Duo comes next.
 
 ## Part 3. Your place in a long essay
 
-**The place is kept.** On iPhone SE and iPhone 17 Pro Max it came back within a few lines. The one exception is an app that is killed in front at full speed: then it can be up to two and a half screens behind.
+**The place is kept.** After the App Switcher the essay comes back at the same point.
 
 | What I did | How often | What I saw |
 |---|---|---|
-| Threw the page with two to seven flicks, went to the Home Screen by the button while it still glided, and ended the app 0.9 to 1.9 s later | 5 on iPhone SE | Back within 90 points, 5 of 5 |
-| The same with the app ended at once in front, in the middle of the glide | 5 on iPhone SE | Back 90, 143, 350, 1,046 and 1,761 points above the last picture. The two large ones were at 3,000 points a second and more, so the app keeps the place about twice a second |
-| Left by a swipe up while the page still glided, then ended the app | 10 on iPad mini, 6 on iPhone 17 Pro Max | Back at the same point 12 of 16, within 64 points 3 of 16, and 183 points higher at the very end of an essay once |
+| Threw the page with two to seven flicks, opened the App Switcher while it still glided, and threw the app away there. Then started it again | 10 on iPad mini | Back at the same point 9 of 10. At the very end of an essay 183 points higher, 1 of 1 |
+| The same | 6 on iPhone 17 Pro Max | Back at the same point, 5 of 5. Once I ended the app before the essay had loaded, so I could not see its place |
+| The same flicks, then the Home button while the page glided, and the app ended 0.9 to 1.9 s later. iPhone SE has a button, and my test cannot press it twice fast enough for the App Switcher | 5 on iPhone SE | Back within 90 points, 5 of 5 |
+| The app ended at once in front, in the middle of the glide. A reader cannot do this, but the system can | 5 on iPhone SE | Back 90, 143, 350, 1,046 and 1,761 points above the last picture. The two large ones were at 3,000 points a second and more, so the app keeps the place about twice a second |
+| Left by a swipe up to the Home Screen while the page still glided, then ended the app | 10 on iPad mini, 6 on iPhone 17 Pro Max | Within 64 points 15 of 16, and 183 points higher at the very end of an essay once |
 
-The App Switcher itself comes next.
+One small thing beside it: who stands at the very end of an essay comes back 183 points higher on iPad mini and 475 points higher on iPhone SE. That was 3 of 3 times. The list "Continue reading" is still in sight. It can wait.
+
+## Part 5. The first start with no network
+
+**It works.** I removed the app, installed it, cut it off from the network before its first start, and started it by its icon. The app sent no request, and the log of the website's copy shows none.
+
+| What I did | Where | What I saw |
+|---|---|---|
+| First start | iPhone SE | The opening, then Home with its drawings and the line "No connection. What is kept still opens." |
+| Artificial Minds and the Law, from top to end | iPhone SE | Whole, with its pictures |
+| Folding a Protein, Folding a Shirt, the top and the contents | iPhone SE | Whole |
+| The Mirror Search, Human or Machine? and The Grammar Trap, played to the end | iPhone SE | Each works to its last page |
+| Search for "octopus" | iPhone SE | 2 results, and the first is "Artificial Minds and the Law" |
+| Gallery, Latest, Experiments | iPhone SE | All three are there, and the Gallery has today's picture |
+
+The Simulator has no Airplane Mode. I used the app's own switch for no connection and turned off the website's copy as well.
+
+## Part 6. The widget
+
+**Right in every size.** Each widget opens the picture that it shows.
+
+| What I did | Where | What I saw |
+|---|---|---|
+| Added the widget in small, medium and large | iPhone SE, iPhone 17 Pro Max, the closed Duo | "Before It Falls" in each, whole, with its name |
+| Added it in small, medium, large and extra-large | iPad mini | The same |
+| Tapped it with the app closed and with the app running | Each size twice on iPhone SE, iPhone 17 Pro Max and iPad mini, the small one once on the closed Duo | "Before It Falls" opens, 21 of 21, after about 2.6 s closed and 1.5 s running |
+| Looked at it with dark, clear and tinted icons | iPhone SE, iPhone 17 Pro Max, iPad mini | The picture keeps its colors. Its border is light in default and dark, and glass in clear and tinted |
+
+My test could not tap the medium and the large widget on the Duo.
