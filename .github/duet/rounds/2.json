@@ -3,7 +3,7 @@
 {"do": "h-flicks", "name": "likely", "title": "A Likely Story", "n": 2, "k": 10}
 ],
 "duo": [
-
+{"do": "h-rows", "name": "lik", "title": "A Likely Story", "n": 5}
 ],
 "max": [
 {"do": "swap", "to": "rim", "name": "swap-rim", "settle": 1, "shot": false},

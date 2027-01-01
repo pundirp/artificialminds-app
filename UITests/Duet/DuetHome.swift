@@ -366,7 +366,8 @@ final class DuetHome {
         toTop(); for k in 0..<12 {
             let e = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND label BEGINSWITH %@", title)).firstMatch
             if e.exists, e.frame.midY > 80, e.frame.midY < high - 90 { tap(CGPoint(x: e.frame.minX + e.frame.width * 0.7, y: e.frame.midY)); nap(1.3); still(0.3); let r = app.buttons["open-card-read"].firstMatch; if r.waitForExistence(timeout: 3) { tap(CGPoint(x: r.frame.midX, y: r.frame.midY)); return app.buttons["reader-home"].firstMatch.waitForExistence(timeout: 8) } }
-            if k > 0 { slide(column, high * 0.7, high * 0.4, 0.3, hold: 0.1); nap(0.4) }
+            if e.exists, e.frame.midY > 80, e.frame.midY < high - 90 { nap(0.5); continue }   // it was there and the tap only stopped the list
+            slide(column, high * 0.7, high * 0.45, 0.4, hold: 0.35); nap(0.6); still(0.3)
         }
         return false
     }
@@ -424,7 +425,7 @@ final class DuetHome {
         let screen = XCUIApplication(bundleIdentifier: "com.apple.springboard").frame; wide = Double(screen.width); high = Double(screen.height)
         func rows() -> [XCUIElementSnapshot] {
             guard let snap = try? safari.webViews.firstMatch.snapshot() else { return [] }; var all: [XCUIElementSnapshot] = [], on = false
-            func go(_ e: XCUIElementSnapshot) { if e.elementType == .button, !e.label.isEmpty { let l = e.label.replacingOccurrences(of: "\u{00A0}", with: " "); if l.hasPrefix(first) { on = true }; if on, e.frame.width > wide * 0.6, e.frame.height > 30, e.frame.height < 120, all.count < 6 { all.append(e) } }; e.children.forEach(go) }
+            func go(_ e: XCUIElementSnapshot) { if e.elementType == .button, !e.label.isEmpty { let l = e.label.replacingOccurrences(of: "\u{00A0}", with: " "); if l.contains(first) { on = true }; if on, e.frame.width > wide * 0.6, e.frame.height > 30, e.frame.height < 120, all.count < 6 { all.append(e) } }; e.children.forEach(go) }
             go(snap); return all
         }
         func state() -> String { let r = rows(); guard r.count > 1 else { return "no rows" }   // the part that is open makes room under its row
@@ -438,6 +439,7 @@ final class DuetHome {
                     let k = max(-0.45, min(0.45, d / high)), y = k > 0 ? 0.72 : 0.3; safari.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: y)).press(forDuration: 0.02, thenDragTo: safari.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: y - k)), withVelocity: 500, thenHoldForDuration: 0.25); nap(0.7) }
                 r = rows() }
             guard r.count > 1 else { none += 1; shot("\(name)-\(i + 1)-none"); say("      safari \(i + 1): no rows (\(went))"); continue }
+            for up in [true, false] { let a = up ? 0.6 : 0.5, b = up ? 0.5 : 0.6; safari.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: a)).press(forDuration: 0.02, thenDragTo: safari.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: b)), withVelocity: 900, thenHoldForDuration: 0); nap(2.2) }   // two small flicks, as a reader makes them
             nap(1); r = rows(); framed("\(name)-\(i + 1)", r.map { $0.frame }); let k = i % min(3, r.count), want = r[k].label.replacingOccurrences(of: "\u{00A0}", with: " "), all = r.map { "\(Int($0.frame.minY))+\(Int($0.frame.height))" }.joined(separator: " ")
             _ = (NSClassFromString("AMDuetSpeak") as? NSObject.Type)?.perform(NSSelectorFromString("start"))
             let did = String((((NSClassFromString("AMDuetSpeak") as? NSObject.Type)?.perform(NSSelectorFromString("press:"), with: r[k])?.takeUnretainedValue() as? String) ?? "?").prefix(14)); nap(1.5); let got = state(); shot("\(name)-\(i + 1)-vo"); if got != want { wrongVO += 1 }
