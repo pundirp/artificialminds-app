@@ -1,0 +1,22 @@
+{
+"duo": [
+{"do": "o-ready", "name": "ready"},
+{"do": "o-mid", "name": "tap", "how": "tap", "times": [0.9, 1.6, 2.7, 3.6]},
+{"do": "o-mid", "name": "leave", "how": "leave", "times": [1.0, 2.0, 3.3]},
+{"do": "o-mid", "name": "turn", "how": "turn", "times": [1.0, 2.0, 3.3]},
+{"do": "duo", "degrees": 180, "name": "hinge-180", "settle": 1.5, "shot": true},
+{"do": "o-mid", "name": "wtap", "how": "tap", "times": [0.9, 1.6, 2.7, 3.6]},
+{"do": "o-mid", "name": "wleave", "how": "leave", "times": [1.0, 2.0, 3.3]},
+{"do": "o-mid", "name": "wturn", "how": "turn", "times": [1.0, 2.0, 3.3]},
+{"do": "duo", "degrees": 0, "name": "hinge-0", "settle": 1.5, "shot": true}
+],
+"mini": [
+
+],
+"max": [
+
+],
+"se": [
+
+]
+}

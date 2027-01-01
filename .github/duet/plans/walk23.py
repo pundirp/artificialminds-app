@@ -68,6 +68,13 @@ def wid(sizes,looks=True):
     for k in sizes: a+=[w.ROOT,g.HOME,g.TAP(k,"wi-warm%d"%k),g.CLOSE("wi-shut%d"%k)]
     return a+([x for to in ("Dark","Clear","Tinted") for x in (g.LOOK("k-"+to.lower(),to),g.LISTW("wi-"+to.lower(),pages=4))]+[g.LOOK("k-def","Default")] if looks else [])
 P["icon"]=[{"max":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+icons(),"mini":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+icons(),"se":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+icons(),"duo":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+wid([0,1,2])},{"max":wid([0,1,2]),"mini":wid([0,1,2,3]),"se":wid([0,1,2]),"duo":[DUO(180),dict(do="i-home",name="i-open"),g.LISTW("wi-opened",pages=4),DUO(0)]}]
+DMID=lambda: [MID("wtap",TAPS,times=[.9,1.6,2.7,3.6]),MID("wleave",LEAVES,times=[1.0,2.0,3.3]),MID("wturn",TURNS,times=[1.0,2.0,3.3])]
+CMID=lambda: [MID("tap",TAPS,times=[.9,1.6,2.7,3.6]),MID("leave",LEAVES,times=[1.0,2.0,3.3]),MID("turn",TURNS,times=[1.0,2.0,3.3])]
+P["mix"]=[{"duo":BEGIN()+[GO("shut")],"mini":[w.FRESH]+home2(),"max":[w.FRESH]+home2(),"se":glide(True)},
+ {"duo":[READY(),DUO(180),GO("wide"),DUO(0)],"mini":pad_(glide(False)),"max":glide(False,TEN[:6]),"se":[READY()]+plane()},
+ {"duo":home2(),"mini":[READY()]+pad_(plane()),"max":[READY()]+plane(),"se":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+icons()},
+ {"duo":home2(True)+[DUO(0)],"mini":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+icons(),"max":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+icons(),"se":home2()},
+ {"duo":[READY()]+CMID()+[DUO(180)]+DMID()+[DUO(0)],"mini":[],"max":[],"se":[]}]
 def write(rounds,out):
     os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

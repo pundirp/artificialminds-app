@@ -1,46 +1,43 @@
 {
-"se": [
-
-],
-"max": [
-
-],
 "duo": [
-{"do": "o-ready", "name": "ready"},
-{"do": "host", "what": "motion", "to": "reduced", "name": "motion-reduced", "settle": 1.2, "shot": false},
-{"do": "o-go", "name": "calm", "n": 3},
-{"do": "host", "what": "motion", "to": "full", "name": "motion-full", "settle": 1.2, "shot": false},
-{"do": "host", "what": "textsize", "to": "accessibility-extra-extra-extra-large", "name": "textsize-accessibility-extra-extra-extra-large", "settle": 1.2, "shot": false},
-{"do": "o-go", "name": "large", "n": 3},
-{"do": "host", "what": "textsize", "to": "large", "name": "textsize-large", "settle": 1.2, "shot": false},
-{"do": "host", "what": "load", "to": "on", "name": "load-on", "settle": 1.2, "shot": false},
-{"do": "o-go", "name": "busy", "n": 2, "secs": 9},
-{"do": "host", "what": "load", "to": "on", "name": "load-on", "settle": 1.2, "shot": false},
-{"do": "o-go", "name": "busyb", "n": 2, "secs": 9},
-{"do": "o-switches", "name": "sw", "to": "-uiTestingForce SLOWSTART", "tool": "SLOWSTART"},
-{"do": "o-go", "name": "slow", "n": 2, "secs": 15},
-{"do": "o-switches", "name": "sw2"},
-{"do": "o-link", "name": "link", "urls": ["https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html", "https://artificial-minds.org/stillpoint/stillpoint.html", "https://artificial-minds.org/can-artificial-minds-feel/c05-grammar-trap.html"]},
-{"do": "o-tree", "name": "tree"},
-{"do": "o-look", "name": "look"}
+{"do": "duo", "degrees": 180, "name": "hinge-180", "settle": 1.5, "shot": true},
+{"do": "h-glass", "name": "glass"},
+{"do": "h-in", "name": "in"},
+{"do": "h-turn", "name": "turn", "n": 10},
+{"do": "h-keep", "name": "turn"},
+{"do": "h-in", "name": "in2"},
+{"do": "h-open", "name": "open", "n": 10},
+{"do": "h-keep", "name": "open"},
+{"do": "duo", "degrees": 0, "name": "hinge-0", "settle": 1.5, "shot": true}
 ],
 "mini": [
+{"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
+{"do": "launch", "name": "a", "args": [], "settle": 3},
 {"do": "o-ready", "name": "ready"},
-{"do": "host", "what": "motion", "to": "reduced", "name": "motion-reduced", "settle": 1.2, "shot": false},
-{"do": "o-go", "name": "calm", "n": 3},
-{"do": "host", "what": "motion", "to": "full", "name": "motion-full", "settle": 1.2, "shot": false},
-{"do": "host", "what": "textsize", "to": "accessibility-extra-extra-extra-large", "name": "textsize-accessibility-extra-extra-extra-large", "settle": 1.2, "shot": false},
-{"do": "o-go", "name": "large", "n": 3},
-{"do": "host", "what": "textsize", "to": "large", "name": "textsize-large", "settle": 1.2, "shot": false},
-{"do": "host", "what": "load", "to": "on", "name": "load-on", "settle": 1.2, "shot": false},
-{"do": "o-go", "name": "busy", "n": 2, "secs": 9},
-{"do": "host", "what": "load", "to": "on", "name": "load-on", "settle": 1.2, "shot": false},
-{"do": "o-go", "name": "busyb", "n": 2, "secs": 9},
-{"do": "o-switches", "name": "sw", "to": "-uiTestingForce SLOWSTART", "tool": "SLOWSTART"},
-{"do": "o-go", "name": "slow", "n": 2, "secs": 15},
-{"do": "o-switches", "name": "sw2"},
-{"do": "o-link", "name": "link", "urls": ["https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html", "https://artificial-minds.org/stillpoint/stillpoint.html", "https://artificial-minds.org/can-artificial-minds-feel/c05-grammar-trap.html"]},
-{"do": "o-tree", "name": "tree"},
-{"do": "o-look", "name": "look"}
+{"do": "i-home", "name": "i-default"},
+{"do": "i-style", "name": "i-dark", "to": "Dark"},
+{"do": "i-style", "name": "i-clear", "to": "Clear"},
+{"do": "i-style", "name": "i-tinted", "to": "Tinted", "slide": [0.02, 0.95]},
+{"do": "i-style", "name": "i-tinted2", "to": "Tinted", "slide": [0.6, 0.95]},
+{"do": "i-style", "name": "i-back", "to": "Default"}
+],
+"max": [
+{"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
+{"do": "launch", "name": "a", "args": [], "settle": 3},
+{"do": "o-ready", "name": "ready"},
+{"do": "i-home", "name": "i-default"},
+{"do": "i-style", "name": "i-dark", "to": "Dark"},
+{"do": "i-style", "name": "i-clear", "to": "Clear"},
+{"do": "i-style", "name": "i-tinted", "to": "Tinted", "slide": [0.02, 0.95]},
+{"do": "i-style", "name": "i-tinted2", "to": "Tinted", "slide": [0.6, 0.95]},
+{"do": "i-style", "name": "i-back", "to": "Default"}
+],
+"se": [
+{"do": "h-in", "name": "in"},
+{"do": "h-turn", "name": "turn", "n": 10},
+{"do": "h-keep", "name": "turn"},
+{"do": "h-in", "name": "in2"},
+{"do": "h-open", "name": "open", "n": 10},
+{"do": "h-keep", "name": "open"}
 ]
 }

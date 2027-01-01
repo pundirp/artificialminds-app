@@ -20,10 +20,13 @@ final class DuetOpen {
 
     private func homeScreen() { XCUIDevice.shared.press(.home); nap(0.9); if ours.state == .runningForeground { board.activate(); nap(1.2) } }
     private func there() -> XCUIElement? {
-        let i = board.icons["Artificial Minds"].firstMatch
-        guard i.exists else { looked.append("none"); return nil }
-        let f = i.frame, w = board.frame, hit = i.isHittable; looked.append("\(Int(f.minX)),\(Int(f.minY)) of \(Int(w.width))x\(Int(w.height))\(hit ? "" : " not hittable")")
-        return hit && f.minX >= 0 && f.maxX <= max(w.width, duoOpen ? w.height : 0) + 1 ? i : nil
+        // The App Library has the same icon a second time, off the screen.
+        let all = board.icons.matching(NSPredicate(format: "label == 'Artificial Minds'")).allElementsBoundByIndex, w = board.frame; var said: [String] = []
+        for i in all.prefix(6) where i.exists {
+            let f = i.frame, hit = i.isHittable; said.append("\(Int(f.minX)),\(Int(f.minY))\(hit ? "" : " not hittable")")
+            if hit, f.minX >= 0, f.minY >= 0, f.maxX <= max(w.width, duoOpen ? w.height : 0) + 1 { return i }
+        }
+        looked.append(said.isEmpty ? "none" : said.joined(separator: " and ")); return nil
     }
     private var looked: [String] = []
     private func icon() -> XCUIElement? {
