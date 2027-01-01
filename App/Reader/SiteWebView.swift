@@ -459,7 +459,8 @@ struct SiteWebView: UIViewRepresentable {
         function out() {
           const at = field.getBoundingClientRect(), room = window.visualViewport ? window.visualViewport.height : window.innerHeight;
           const gap = Math.max(0, Math.min(8, (room - at.height) / 2));     // in a low room 8 points over the field push it out below
-          return at.top < 0 ? at.top - gap : at.bottom > room && at.height < room ? at.bottom - room + gap : 0;
+          // The page itself may put the field at the very edge of a low room, where it is a fraction of a point out (the site's 4eb11f3).
+          return at.top < -1 ? at.top - gap : at.bottom > room + 1 && at.height < room ? at.bottom - room + gap : 0;
         }
         const by = out();
         if (!by) stood = field.getBoundingClientRect().top;

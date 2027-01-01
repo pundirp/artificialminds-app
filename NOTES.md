@@ -1309,6 +1309,7 @@ Two faults of Duet's twentieth walk.
 - An article's place was told when the page stood still and written at most every two seconds, and what came sooner was not written at all. An app that ended in front within two seconds of
   a scroll had lost it, 68 of 68. `reader.js` now tells the place every 0.4 seconds on the way too (`moving`). `PlaceBook.pass` keeps it and counts nothing as read by it. The app writes at
   most twice a second, the last one always, and at once as it leaves the front (`inactive`).
+  No automatic test sees the app drop or delay such a place: XCUITest waits until the page rests. To look again, end the app with `simctl terminate` while it glides.
 - In The Mirror Search on an iPhone SE WebKit moves the page once more after a turn back with the keyboard up, and the box went under the bar for up to half a second. The app's script put
   it back when all had been still for 0.4 seconds. A box that stood in sight after the turn is now put back in the same scroll event.
 
