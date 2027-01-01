@@ -88,7 +88,7 @@ final class SiteOutlineTests: XCTestCase {
 
     func testMemoryShrinksTheMap() throws {
         let (r, items) = found("memory")
-        XCTAssertEqual(r.countLine, "32 results")
+        XCTAssertEqual(r.countLine, "33 results")
         XCTAssertEqual(items.filter { $0.kind == .article }.map(\.number), ["2", "4", "6", "7", "9", "10", "12"])
         let four = outline.articles[3].id
         XCTAssertEqual(items.first { $0.kind == .more && $0.articleID == four }?.text, "Show 11 more")

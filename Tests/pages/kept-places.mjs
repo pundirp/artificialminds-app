@@ -8,7 +8,7 @@
 //     iPad, when the update has reworded the very words the reader was at: less than two screens away, and less than one
 //     for the places in OLD, whose words stand elsewhere on the page too.
 //   A page that is busy for longer than a reader's scroll counts as theirs, and then stands still (STILL): the place comes all the
-//     same. A scroll is told once. A place the app put back does not come back as the reader's own at their first touch, and after a
+//     same. A scroll is told once, and one that goes on is told on the way too. A place the app put back does not come back as the reader's own at their first touch, and after a
 //     tap alone the page's own movement is not theirs.
 //   A page whose drawings move as they come into sight (PINS) is read once with motion on, as most readers have it. Every other look at a page is
 //     with Reduce Motion, where that script does nothing. When all has moved, no paragraph, card or picture stands elsewhere than without motion, and a place comes back to it.
@@ -162,6 +162,19 @@ export async function still(o, p) {
   for (let k = 0; k < 2; k++) if (!await told('busy', 1500)) wrong.push('the place is lost when the page is busy after a scroll and then stands still');
   if (!await told('wheel', 1500)) wrong.push('the place is lost when the page is busy after a wheel and then stands still');
   const once = await told('scroll', 1500), tap = await told('tap', 1500), back = await told('put back', 1500);
+  const way = await o.page.evaluate(async () => {
+    const rest = (ms) => new Promise((f) => setTimeout(f, ms)), places = (moving) => window.__am.filter((x) => x.type === 'place' && !!x.moving === moving).length;
+    await rest(3000);
+    window.__am.length = 0;
+    ['touchstart', 'touchmove'].forEach((t) => dispatchEvent(new Event(t)));
+    const down = scrollY < 9000 ? 40 : -40;
+    for (let k = 0; k < 40; k++) { scrollBy({ top: down, behavior: 'instant' }); await rest(40); }
+    const moving = places(true);
+    await rest(600);
+    return [moving, places(false)];
+  });
+  if (way[0] < 2) wrong.push(`a page that moves for a second and a half tells its place ${way[0]} times on the way`);
+  if (way[1] !== 1) wrong.push(`and ${way[1]} times once it stands`);
   if (once !== 1) wrong.push(`one scroll is told ${once} times`);
   if (tap) wrong.push('after a tap alone the page has moved by itself, and the place is sent as the reader\'s own');
   if (back) wrong.push('a touch sends the place that the app had put back, as if the reader had scrolled there');

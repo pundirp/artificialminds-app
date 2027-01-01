@@ -1303,6 +1303,18 @@ And the package of the same day (site commit 4792923), another full refresh:
 
 After Load more in the Menu no card takes a finger for 0.8 seconds (`MenuCards.swift`). On an iPad the Menu grows from its middle, so one of the first cards comes under the finger.
 
+## The place on the way, and the box after a turn, 31 December 2026
+
+Two faults of Duet's twentieth walk.
+- An article's place was told when the page stood still and written at most every two seconds, and what came sooner was not written at all. An app that ended in front within two seconds of
+  a scroll had lost it, 68 of 68. `reader.js` now tells the place every 0.4 seconds on the way too (`moving`). `PlaceBook.pass` keeps it and counts nothing as read by it. The app writes at
+  most twice a second, the last one always, and at once as it leaves the front (`inactive`).
+  No automatic test sees the app drop or delay such a place: XCUITest waits until the page rests. To look again, end the app with `simctl terminate` while it glides.
+- In The Mirror Search on an iPhone SE WebKit moves the page once more after a turn back with the keyboard up, and the box went under the bar for up to half a second. The app's script put
+  it back when all had been still for 0.4 seconds. A box that stood in sight after the turn is now put back in the same scroll event.
+  Since the site's 4eb11f3 the page keeps the box, the warning and the black button above the keyboard by itself, and on the SE the box stood still in one run without this too. The app's
+  script acts only when the box is more than a point out of sight, where the page never puts a box that fits, so the two do not pull at the page together.
+
 ## Home goes to its top by the clock, 31 December 2026
 
 A tap on the logo closes Home's open card and brings the list to its top. Two times in 100 the card closed and the list stayed at its end. SwiftUI drops a request to scroll now and then
@@ -1330,6 +1342,7 @@ Every page check opens the pages with Reduce Motion, so none of them saw this sc
 `Gloss.icon` at the top of the repository is Astra's red television, in the layered form of Apple's Icon Composer: seven pictures of 1024 by 1024 in four groups, and `icon.json`.
 `project.yml` names the file and the icon (`ASSETCATALOG_COMPILER_APPICON_NAME: Gloss`). The old set `AppIcon`, the paper brain on red, is out of the app: Xcode takes one
 icon by its name, and git keeps the other. Older drawings that these notes call the app icon are history.
+All four groups are drawn 6 percent larger (`position`, scale 1.06): Apple's rounded mask is wider than the painted rim, and at its own size the rim was cut into four loose lines.
 - **In `icon.json` the first group, and the first layer of a group, is the front one.** The file came with its lists the other way round. The black screen then lay over the eyes, and
   Apple's tools drew an empty television without a word. The lists were turned round, and no picture was changed.
 - To see it as Apple draws it, on a Mac: `ictool`, inside Xcode in `Contents/Applications/Icon Composer.app/Contents/Executables`, takes `Gloss.icon --export-image --platform iOS

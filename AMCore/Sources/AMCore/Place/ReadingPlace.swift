@@ -315,6 +315,12 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         places[place.url] = place
     }
 
+    /// Where the reader is while the page still moves. It is kept in case the app ends now. What a page flies past is neither read nor begun again.
+    public mutating func pass(_ place: ReadingPlace) {
+        guard visit?.url == place.url || early?.url == place.url || openedURL == place.url else { return }
+        if !place.inBack || places[place.url] == nil { places[place.url] = place }
+    }
+
     /// Finished: the end of the essay's own text has been on the screen, or a scroll went from the text into the
     /// appendix or the sources (a jump there from Contents is not). Started again: back in the first half of the text.
     private mutating func note(_ place: ReadingPlace) {
