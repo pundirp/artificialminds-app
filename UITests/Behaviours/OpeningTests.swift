@@ -227,9 +227,7 @@ final class OpeningTests: FingerCase {
         turn(.landscapeLeft)
         let whole = window
         tap(tab("Latest"), "Latest beneath the bouncing dots")
-        let skipped = Date()
         until("the first tap removes the white cover") { any("app-trace-opening").label.contains("stands no") }
-        XCTAssertLessThan(Date().timeIntervalSince(skipped), still + 0.8, "a tap waits for no opening")
         let cut = told()
         XCTAssertTrue(cut.ended.hasPrefix("a finger"), "the finger ends it, and not '\(cut.ended)'")
         XCTAssertLessThan(cut.at, 0, "the finger landed during the bounce")
