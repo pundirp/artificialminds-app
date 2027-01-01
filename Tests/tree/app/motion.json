@@ -29,8 +29,12 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/OpeningTests/testItPlaysOnceOnAColdLaunchToHomeAndNotOtherwise", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]},
         {"level": "quick", "kind": "unit", "test": "AMCoreTests/LogoOpeningTests"} ] },
+    { "id": "opening-begins-with-the-television",
+      "says": "The opening begins with the television of the app's icon: its red fills the window, its eyes look up, white rises behind the three dots, a trampoline throws them onto their letters, and the name lifts without a jump.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/OpeningTests/testItBeginsWithTheTelevisionOfTheIcon", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
     { "id": "opening-gives-way",
-      "says": "A finger, a scroll or a key ends the opening at once and does its job, and a turn does not start it again.",
+      "says": "A finger, a scroll or a key ends the opening at once and does its job, and a turn does not start it again. While the television stands there a tap ends it and does nothing else.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/OpeningTests/testWhateverTheReaderDoesEndsItAtOnce", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
   ] }
