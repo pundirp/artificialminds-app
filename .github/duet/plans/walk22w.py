@@ -96,6 +96,14 @@ def _groups(a):
     return g
 P["six"]=[{k:sum(hum(k),[])+sum([x for x in _groups(mends(k)) if any("-menu" in str(y.get("name","")) and str(y.get("name","")).startswith("h") for y in x)][:6],[]) for k in("se","duo","mini")}]
 P["minilive"]=[{"mini":again("canon","live",(.3,.6),3,"L")}]
+def lens(k):
+    a=[]
+    for r in(1,2):
+        for g in("law","canon","story"): a+=[HOME(),GO(g),HOLD("l%d-%s"%(r,g),has="Search the site"),S("l%d-%s-later"%(r,g),settle=6)]
+    for g in(.2,.35,.5,.8):
+        n="y-m%d"%round(g*100); a+=[HOME(),PG("story","humanizers",n+"-p")]+[DOWN(n+"-pull%d"%i,y1=.8,y2=.25,speed=500,hold=.3,settle=2.5,shot=False) for i in(1,2)]+[SPT(None,has="Humanize the mixed",type="button",bring=False),S(n+"-before",settle=.3),SEQ(n,at("#l",0),at("#l",g),apart=True,settle=1.8,shot=True)]
+    return a
+P["lens"]=[{k:lens(k) for k in("se","duo")}]
 P["rest27"]=[{k:again("still","open",(.35,.66,.88),4,shot=False)+again("still","live",(.5,.88),3,"L")+again("canon","open",(.35,.88),3)+[SP("t-pic",37),S("t-pic0"),ROT("left"),S("t-pic1"),ROT("portrait"),S("t-pic2")] for k in("se","duo","mini")},{k:mends(k)+human(k) for k in("se","duo","mini")}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
