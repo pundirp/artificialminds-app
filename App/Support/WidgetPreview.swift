@@ -18,31 +18,25 @@ struct WidgetPreview: View {
         UIDevice.current.userInterfaceIdiom == .pad ? [.small, .medium, .large, .wide] : [.small, .medium, .large]
     }
 
+    /// Scratch, never to be merged: three sizes side by side, for the support page's picture.
+    private func look(_ kind: WidgetPosters.Kind, _ id: String) -> some View {
+        let size = design(kind), shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
+        return TodayView(entry: WidgetData.entries(kind, size: size, count: 1, posters: [id]).first ?? .placeholder)
+            .frame(width: size.width, height: size.height)
+            .background(TodayView.gray).clipShape(shape).containerShape(shape)
+    }
+
     var body: some View {
-        GeometryReader { g in
-            ScrollView {
-                VStack(spacing: 22) {
-                    ForEach(tiles) { tile in
-                        let shape = RoundedRectangle(cornerRadius: 26 * tile.size.width / design(tile.id).width, style: .continuous)
-                        TodayView(entry: tile.entry)
-                            .frame(width: tile.size.width, height: tile.size.height)
-                            .background(TodayView.gray)
-                            .clipShape(shape)
-                            .containerShape(shape)
-                            .accessibilityIdentifier("widget-\(tile.id.rawValue)")
-                    }
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 24)
+        HStack(alignment: .top, spacing: 24) {
+            VStack(spacing: 42) {
+                look(.medium, "pink-where-it-should-be-dark")
+                HStack(spacing: 24) { look(.small, "every-door-it-has-been"); look(.small, "suds") }
             }
-            .task { read(room: g.size.width - 24) }
+            look(.large, "how-to-hold-a-river")
         }
-        .background(Color(red: 0.88, green: 0.89, blue: 0.91).ignoresSafeArea())
-        .overlay(alignment: .bottom) {
-            Text(told)
-                .font(.system(size: 1)).opacity(0.01)
-                .accessibilityIdentifier("widget-bundle-only")
-        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.white.ignoresSafeArea())
+        .overlay(alignment: .bottom) { Text("read").font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("widget-bundle-only") }
     }
 
     private func design(_ kind: WidgetPosters.Kind) -> CGSize {

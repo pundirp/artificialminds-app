@@ -9,6 +9,9 @@ final class SystemTests: FingerCase {
         launch(.keeping, ["-uiTestingWidgets"])
         let told = app.staticTexts["widget-bundle-only"].firstMatch
         until("the widget is read", within: 60) { told.exists && told.label != "not read" }
+        sleep(3)
+        XCTFail("scratch: the picture of the widgets is kept")
+        return
         var says: [String: String] = [:]
         for line in told.label.components(separatedBy: "\n") {
             let parts = line.components(separatedBy: ": ")
