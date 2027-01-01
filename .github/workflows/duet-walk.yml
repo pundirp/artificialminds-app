@@ -104,6 +104,7 @@ jobs:
         timeout-minutes: 5
         run: |
           exec 2> /dev/null
+          python3 -I .github/duet/newpages.py .duet/site || { echo "DUET the new pages could not be put in"; exit 1; }
           BIN="$(sh tools/install-xcodegen.sh 2> /dev/null)"
           rc=0
           python3 -I -c 'p="project.yml"; s=open(p).read(); a="        TEST_TARGET_NAME: ArtificialMinds\n"; assert a in s; open(p,"w").write(s.replace(a, a + "        GENERATE_INFOPLIST_FILE: YES\n"))'   # the test bundle is signed too
