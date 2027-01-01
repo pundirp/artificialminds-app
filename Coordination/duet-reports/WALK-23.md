@@ -43,9 +43,9 @@ I walk main at `984a6a04`, the commit that build 69 was made from, in the Simula
 
 | What I did | How often | What I saw |
 |---|---|---|
-| Scrolled Home down, tapped the logo, and turned the device 0.10, 0.25, 0.40 or 0.55 s later, while the list still ran | 10 each on iPad mini, the closed Duo, the open Duo and iPhone 17 Pro Max | At the top after the turn and after the turn back, 40 of 40 |
+| Scrolled Home down, tapped the logo, and turned the device 0.10, 0.25, 0.40 or 0.55 s later, while the list still ran | 10 each on iPad mini, the closed Duo, the open Duo, iPhone SE and iPhone 17 Pro Max | At the top after the turn and after the turn back, 50 of 50 |
 | The same, and opened or closed the Duo in place of the turn | 10 | At the top, 10 of 10 |
-| Opened a card low on Home, then turned the device and turned it back | 10 each on iPad mini, the closed Duo, the open Duo and iPhone 17 Pro Max | The card stays open and comes back to the same place, 40 of 40. On the open Duo the list beside it comes back 151 points higher, so the red row of the open card stands just below the screen, 10 of 10. It can wait |
+| Opened a card low on Home, then turned the device and turned it back | 10 each on iPad mini, the closed Duo, the open Duo and iPhone 17 Pro Max, 8 on iPhone SE | The card stays open and comes back to the same place, 48 of 48. On the open Duo the list beside it comes back 151 points higher, so the red row of the open card stands just below the screen, 10 of 10. It can wait |
 | Opened a card low on Home on the closed Duo, then opened the Duo and closed it | 1 | The card stays open, and its row shows in the list beside it |
 
 ## Part 3. Your place in a long essay
@@ -68,12 +68,12 @@ One small thing beside it: who stands at the very end of an essay comes back 183
 
 | What I did | Where | What I saw |
 |---|---|---|
-| First start | iPhone SE | The opening, then Home with its drawings and the line "No connection. What is kept still opens." |
-| Artificial Minds and the Law, from top to end | iPhone SE | Whole, with its pictures |
-| Folding a Protein, Folding a Shirt, the top and the contents | iPhone SE | Whole |
-| The Mirror Search, Human or Machine? and The Grammar Trap, played to the end | iPhone SE | Each works to its last page |
-| Search for "octopus" | iPhone SE | 2 results, and the first is "Artificial Minds and the Law" |
-| Gallery, Latest, Experiments | iPhone SE | All three are there, and the Gallery has today's picture |
+| First start | iPhone SE, iPhone 17 Pro Max, iPad mini, once each | The opening, then Home with its drawings and the line "No connection. What is kept still opens." |
+| Artificial Minds and the Law, from top to end | The same | Whole, with its pictures |
+| Folding a Protein, Folding a Shirt, the top and the contents | The same | Whole |
+| All five experiments, played to the end | iPhone 17 Pro Max, iPad mini. The first three on iPhone SE, where my finger missed the other two | Each works to its last page |
+| Search for "octopus" | The same three devices | 2 results, and the first is "Artificial Minds and the Law", 3 of 3 |
+| Gallery, Latest, Experiments | The same | All three are there, and the Gallery has today's picture |
 
 The Simulator has no Airplane Mode. I used the app's own switch for no connection and turned off the website's copy as well.
 
