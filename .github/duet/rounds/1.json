@@ -3,32 +3,24 @@
 {"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
 {"do": "launch", "name": "a-open", "args": [], "settle": 3},
 {"do": "o-ready", "name": "ready"},
-{"do": "o-go", "name": "go", "n": 3},
-{"do": "o-mid", "name": "tap", "how": "tap", "times": [1.2, 2.6]},
-{"do": "o-mid", "name": "leave", "how": "leave", "times": [2.0]}
+{"do": "o-go", "name": "go", "n": 20}
 ],
 "max": [
 {"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
 {"do": "launch", "name": "a-open", "args": [], "settle": 3},
 {"do": "o-ready", "name": "ready"},
-{"do": "o-go", "name": "go", "n": 3},
-{"do": "o-mid", "name": "tap", "how": "tap", "times": [1.2, 2.6]},
-{"do": "o-mid", "name": "leave", "how": "leave", "times": [2.0]}
+{"do": "o-go", "name": "go", "n": 20}
 ],
 "duo": [
 {"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
 {"do": "launch", "name": "a-open", "args": [], "settle": 3},
 {"do": "o-ready", "name": "ready"},
-{"do": "o-go", "name": "go", "n": 3},
-{"do": "o-mid", "name": "tap", "how": "tap", "times": [1.2, 2.6]},
-{"do": "o-mid", "name": "leave", "how": "leave", "times": [2.0]}
+{"do": "o-go", "name": "shut", "n": 20}
 ],
 "mini": [
 {"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
 {"do": "launch", "name": "a-open", "args": [], "settle": 3},
 {"do": "o-ready", "name": "ready"},
-{"do": "o-go", "name": "go", "n": 3},
-{"do": "o-mid", "name": "tap", "how": "tap", "times": [1.2, 2.6]},
-{"do": "o-mid", "name": "leave", "how": "leave", "times": [2.0]}
+{"do": "o-go", "name": "up", "n": 20}
 ]
 }

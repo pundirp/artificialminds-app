@@ -1,8 +1,8 @@
-Brief 23, part 1: the opening from the icon, first try
+Brief 23, part 1: twenty cold starts each, filmed, and what comes between
 app: 984a6a0
 devices: se max duo mini
 commit: 984a6a0454de3d2f1eed98864e3f64074ea05453
 site: 4eb11f324f234fb903644d9e7c7226aa665d9ca1
-wait: 420
+wait: 120
 where: mac
-try: 181803
+try: 182513

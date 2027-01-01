@@ -20,7 +20,7 @@ def special(k=4):   # Reduce Motion, the largest text, a busy machine, an app th
     a=[HOST("motion","reduced"),GO("calm",k),HOST("motion","full"),HOST("textsize","accessibility-extra-extra-extra-large"),GO("large",k),HOST("textsize","large")]
     a+=[HOST("load","on"),GO("busy",2,secs=9),HOST("load","on"),GO("busyb",2,secs=9)]
     a+=[O("switches","sw",to="-uiTestingForce SLOWSTART",tool="SLOWSTART"),GO("slow",2,secs=15),O("switches","sw2")]
-    return a+[O("link","link",urls=LINKS),O("tree","tree")]
+    return a+[O("link","link",urls=LINKS),O("tree","tree"),O("look","look")]
 SIDE=[{"do":"home","name":"h","settle":1,"shot":False},ROT("left")]; UP=[ROT("portrait")]
 P["open"]=[{"se":BEGIN()+[GO("go")],"max":BEGIN()+[GO("go")],"duo":BEGIN()+[GO("shut")],"mini":BEGIN()+[GO("up")]},
  {"se":[READY(),MID("tap",TAPS),MID("leave",LEAVES),MID("turn",TURNS)],"max":[READY(),MID("tap",TAPS),MID("leave",LEAVES),MID("turn",TURNS)],"duo":[READY(),DUO(180),GO("wide")],"mini":SIDE+[READY(),GO("side")]+UP},
@@ -31,6 +31,43 @@ IN=lambda n="in",**k: H("in",n,**k)
 def home2(wide=False,n=10): return ([DUO(180),H("glass","glass")] if wide else [])+[IN(),H("turn","turn",n=n),KEEP("turn"),IN("in2"),H("open","open",n=n),KEEP("open")]
 def folds2(): return sum([[IN("f%d"%i,start=i==0),H("fold","fold%d"%i,to=180 if i%2==0 else 0,g=(.05,.2,.35,.5)[i//2%4])] for i in range(10)],[])+[KEEP("fold"),DUO(0),IN("fo"),H("open","openfold",n=5,fold=True),KEEP("openfold"),DUO(0)]
 P["home"]=[{"duo":[w.FRESH]+home2(),"mini":[w.FRESH]+home2(),"max":[w.FRESH]+home2()},{"duo":home2(True)+[DUO(0)],"mini":[ROT("left"),IN("s"),H("open","sideopen",n=5),ROT("portrait")],"max":[]},{"duo":folds2(),"mini":[],"max":[]}]
+# ---- part 3, the place in an essay that still glides as the app is ended from the App Switcher ----
+TEN=[("10",4,0),("10",5,.3),("6a",3,0),("10",4,.8),("2b",6,.2),("10",2,0),("6a",7,.1),("4",5,.5),("10",6,0),("3",4,.2)]
+def glide(button,tries=TEN,x=""):
+    a=[w.FRESH]
+    for j,(i,k,d) in enumerate(tries,1):
+        n="g%s%02d"%(x,j)
+        a+=[w.LAUNCH(n+"-open",settle=2.5),w.ROOT]+w.newmenu(w.OPENP(i,n+"-in",shot=False))+[w.FILM("op-"+n)]+[z.FLICK(n+"-f%d"%m,settle=.35) for m in range(1,k)]+[z.FLICK(n+"-last")]+([w.WAIT(d)] if d else [])
+        if button: a+=[O("two",n+"-two")]
+        else: a+=[PG("drag",n+"-away",x1=.5,x2=.5,y1=.997,y2=.6,secs=.4,rest=0,hold=.7,settle=.3),w.S(n+"-cards",settle=0),PG("drag",n+"-throw",aslast=True,x1=.5,x2=.5,y1=.5,y2=.03,secs=.15,rest=0,hold=0,settle=1.2),w.S(n+"-gone",settle=.2)]
+        a+=[w.CUT,w.LAUNCH(n+"-back",settle=3.5),w.S(n+"-kept",settle=0)]
+    return a+[KEEP("glide"),w.ROOT]
+P["glide"]=[{"se":glide(True),"mini":pad_(glide(False)),"max":glide(False,TEN[:6]),"duo":[]}]
+# ---- part 4, each essay and each experiment in the app ----
+ESS=("2a","2b","3","4","5","6a","6b","7","8","9","10")
+def essay(i):   # its top, four places further down, its end, and back to the tabs
+    n="e"+i; return w.newmenu(w.OPENP(i,n+"-top"))+[x for k in range(1,5) for x in [w.DOWN("d",shot=False,settle=.4) for _ in range(2)]+[w.S(n+"-%d"%k,settle=1)]]+[w.END(n+"-end",45,settle=1.8),w.ROOT]
+ESSAYS=lambda ids=ESS: sum([essay(i) for i in ids],[])
+FIVE=lambda p: conv(y.all5(p,(2,2,2,2,2)))+[w.ROOT]
+P["pages"]=[{"se":A_+ESSAYS(),"mini":pad_(A_+ESSAYS()),"max":A_+FIVE("x"),"duo":A_+FIVE("x")},{"se":FIVE("x"),"mini":pad_(FIVE("x")),"max":[],"duo":[DUO(180)]+ESSAYS(("2a","5","7","10"))+[DUO(0)]}]
+# ---- part 5, the first start with no network ----
+def plane(pad=False):
+    a=[HOST("net","none"),w.FRESH,HOST("kept","before"),O("switches","sw",to="-uiTestingOffline"),O("go","first",n=1,secs=8),w.S("n-home"),HOST("asked","first")]
+    a+=w.newmenu(w.OPENP("2b","n-law"))+[w.DOWN("n-law1"),w.DOWN("n-law2"),w.END("n-law-end",45,settle=1.8),w.ROOT]+w.newmenu(w.OPENP("9","n-fold"))+[w.DOWN("n-fold1"),w.ROOT]
+    a+=conv(y.short5("n"))+[w.ROOT]
+    for q_ in ("octopus","memory"): a+=[w.ROOT]+w.H()+[w.B("Search","s",shot=False,settle=1.4),w.FIELD,w.TYPE(q_,"n-"+q_,settle=1.8),LS("n-"+q_+"-l")]
+    a+=[w.ROOT]+w.H()+[w.B("Search","s",shot=False,settle=1.4),w.FIELD,w.TYPE("octopus","n-oct2",settle=1.8),w.T("n-oct-go",id="search-row",wait=2,settle=3),w.ROOT,w.tab("Gallery","n-gallery",settle=2),w.tab("Latest","n-latest",settle=2),w.tab("Experiments","n-exp",settle=2),HOST("asked","all"),HOST("kept","after"),HOST("net","fast"),O("switches","sw2")]
+    return a
+P["plane"]=[{"se":[READY()]+plane(),"mini":[READY()]+pad_(plane()),"max":[READY()]+plane(),"duo":[READY()]+plane()}]
+# ---- part 6, the icon and the widget ----
+STY=lambda n,to,**k: dict(do="i-style",name=n,to=to,**k)
+def icons(): return [dict(do="i-home",name="i-default"),STY("i-dark","Dark"),STY("i-clear","Clear"),STY("i-tinted","Tinted",slide=[.02,.95]),STY("i-tinted2","Tinted",slide=[.6,.95]),STY("i-back","Default")]
+def wid(sizes,looks=True):
+    a=[w.LAUNCH("wi-open",settle=4),g.TODAY("wi-gallery0")]+[g.ADD(k,"wi-add%d"%k,stay=1.5) for k in sizes]+[g.LISTW("wi-list",pages=4)]
+    for k in sizes: a+=[w.QUIT("q"),g.TAP(k,"wi-tap%d"%k),g.CLOSE("wi-close%d"%k)]
+    for k in sizes: a+=[w.ROOT,g.HOME,g.TAP(k,"wi-warm%d"%k),g.CLOSE("wi-shut%d"%k)]
+    return a+([x for to in ("Dark","Clear","Tinted") for x in (g.LOOK("k-"+to.lower(),to),g.LISTW("wi-"+to.lower(),pages=4))]+[g.LOOK("k-def","Default")] if looks else [])
+P["icon"]=[{"max":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+icons(),"mini":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+icons(),"se":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+icons(),"duo":[w.FRESH,w.LAUNCH("a",settle=3),READY()]+wid([0,1,2])},{"max":wid([0,1,2]),"mini":wid([0,1,2,3]),"se":wid([0,1,2]),"duo":[DUO(180),dict(do="i-home",name="i-open"),g.LISTW("wi-opened",pages=4),DUO(0)]}]
 def write(rounds,out):
     os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

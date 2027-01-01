@@ -1,0 +1,58 @@
+{
+"se": [
+{"do": "o-ready", "name": "ready"},
+{"do": "host", "what": "motion", "to": "reduced", "name": "motion-reduced", "settle": 1.2, "shot": false},
+{"do": "o-go", "name": "calm", "n": 4},
+{"do": "host", "what": "motion", "to": "full", "name": "motion-full", "settle": 1.2, "shot": false},
+{"do": "host", "what": "textsize", "to": "accessibility-extra-extra-extra-large", "name": "textsize-accessibility-extra-extra-extra-large", "settle": 1.2, "shot": false},
+{"do": "o-go", "name": "large", "n": 4},
+{"do": "host", "what": "textsize", "to": "large", "name": "textsize-large", "settle": 1.2, "shot": false},
+{"do": "host", "what": "load", "to": "on", "name": "load-on", "settle": 1.2, "shot": false},
+{"do": "o-go", "name": "busy", "n": 2, "secs": 9},
+{"do": "host", "what": "load", "to": "on", "name": "load-on", "settle": 1.2, "shot": false},
+{"do": "o-go", "name": "busyb", "n": 2, "secs": 9},
+{"do": "o-switches", "name": "sw", "to": "-uiTestingForce SLOWSTART", "tool": "SLOWSTART"},
+{"do": "o-go", "name": "slow", "n": 2, "secs": 15},
+{"do": "o-switches", "name": "sw2"},
+{"do": "o-link", "name": "link", "urls": ["https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html", "https://artificial-minds.org/stillpoint/stillpoint.html", "https://artificial-minds.org/can-artificial-minds-feel/c05-grammar-trap.html"]},
+{"do": "o-tree", "name": "tree"},
+{"do": "o-look", "name": "look"},
+{"do": "o-mid", "name": "card", "how": "tap", "y": 0.72, "times": [0.8, 1.4, 2.2, 3.0, 3.8, 4.4]}
+],
+"max": [
+{"do": "o-ready", "name": "ready"},
+{"do": "host", "what": "motion", "to": "reduced", "name": "motion-reduced", "settle": 1.2, "shot": false},
+{"do": "o-go", "name": "calm", "n": 4},
+{"do": "host", "what": "motion", "to": "full", "name": "motion-full", "settle": 1.2, "shot": false},
+{"do": "host", "what": "textsize", "to": "accessibility-extra-extra-extra-large", "name": "textsize-accessibility-extra-extra-extra-large", "settle": 1.2, "shot": false},
+{"do": "o-go", "name": "large", "n": 4},
+{"do": "host", "what": "textsize", "to": "large", "name": "textsize-large", "settle": 1.2, "shot": false},
+{"do": "host", "what": "load", "to": "on", "name": "load-on", "settle": 1.2, "shot": false},
+{"do": "o-go", "name": "busy", "n": 2, "secs": 9},
+{"do": "host", "what": "load", "to": "on", "name": "load-on", "settle": 1.2, "shot": false},
+{"do": "o-go", "name": "busyb", "n": 2, "secs": 9},
+{"do": "o-switches", "name": "sw", "to": "-uiTestingForce SLOWSTART", "tool": "SLOWSTART"},
+{"do": "o-go", "name": "slow", "n": 2, "secs": 15},
+{"do": "o-switches", "name": "sw2"},
+{"do": "o-link", "name": "link", "urls": ["https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html", "https://artificial-minds.org/stillpoint/stillpoint.html", "https://artificial-minds.org/can-artificial-minds-feel/c05-grammar-trap.html"]},
+{"do": "o-tree", "name": "tree"},
+{"do": "o-look", "name": "look"},
+{"do": "o-mid", "name": "card", "how": "tap", "y": 0.72, "times": [0.8, 1.4, 2.2, 3.0, 3.8, 4.4]}
+],
+"duo": [
+{"do": "duo", "degrees": 180, "name": "hinge-180", "settle": 1.5, "shot": true},
+{"do": "o-ready", "name": "ready"},
+{"do": "o-mid", "name": "wtap", "how": "tap", "times": [0.9, 1.6, 2.7, 3.6]},
+{"do": "o-mid", "name": "wleave", "how": "leave", "times": [1.0, 2.0, 3.3]},
+{"do": "o-mid", "name": "wturn", "how": "turn", "times": [1.0, 2.0, 3.3]},
+{"do": "duo", "degrees": 0, "name": "hinge-0", "settle": 1.5, "shot": true},
+{"do": "o-mid", "name": "leave", "how": "leave", "times": [1.0, 2.0, 3.3]},
+{"do": "o-mid", "name": "turn", "how": "turn", "times": [1.0, 2.0, 3.3]}
+],
+"mini": [
+{"do": "o-ready", "name": "ready"},
+{"do": "o-mid", "name": "tap", "how": "tap", "times": [0.6, 0.9, 1.2, 1.6, 2.1, 2.7, 3.3, 4.0]},
+{"do": "o-mid", "name": "leave", "how": "leave", "times": [1.0, 1.6, 2.4, 3.3]},
+{"do": "o-mid", "name": "turn", "how": "turn", "times": [0.7, 1.3, 1.9, 2.6, 3.4, 4.1]}
+]
+}

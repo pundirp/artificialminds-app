@@ -10,7 +10,7 @@ final class DuetOpen {
     init(say: @escaping (String) -> Void, shot: @escaping (String) -> Void, host: @escaping (String) -> String, film: @escaping (String) -> String, start: @escaping ([String]) -> Void) {
         self.say = say; self.shot = shot; self.host = host; self.film = film; self.start = start
     }
-    private func nap(_ t: Double) { if t > 0 { Thread.sleep(forTimeInterval: t) } }
+    private func nap(_ t: Double) { if t > 0 { RunLoop.current.run(until: Date().addingTimeInterval(t)) } }   // the loop runs on, so that XCTest hears that the app started or left
     private func num(_ s: [String: Any], _ k: String, _ d: Double) -> Double { (s[k] as? NSNumber)?.doubleValue ?? d }
     private var clock: Double { CACurrentMediaTime() }
     private var ours: XCUIApplication { XCUIApplication(bundleIdentifier: "org.artificial-minds.app") }
@@ -27,6 +27,7 @@ final class DuetOpen {
         if let i = there() { return i }
         homeScreen(); if let i = there() { return i }
         homeScreen()
+        if ProcessInfo.processInfo.environment["DUET_KEY"] == "duo" { for _ in 0..<5 { if let i = there() { return i }; at(0.15, 0.7).press(forDuration: 0.05, thenDragTo: at(0.85, 0.7)); nap(1.3) } }   // it stays on the page it was on
         for _ in 0..<5 { if let i = there() { return i }; at(0.9, 0.7).press(forDuration: 0.05, thenDragTo: at(0.1, 0.7)); nap(1.5) }
         return nil
     }
@@ -108,13 +109,18 @@ final class DuetOpen {
         case "o-tree":    // what VoiceOver could find while the opening plays
             guard let t = begin("op-\(name)") else { return "NO ICON" }
             var out: [String] = []
-            for d in (s["times"] as? [NSNumber] ?? [1.5, 3.0, 6.0]).map(\.doubleValue) {
-                wait(t, d); let a = clock - t; var k: [String] = []
+            for d in (s["times"] as? [NSNumber] ?? [1.0, 3.0, 6.5]).map(\.doubleValue) {
+                wait(t, d); let a = clock - t; var k: [String] = []; shot("\(name)-at-\(Int(d * 10))")
                 if let snap = try? ours.snapshot() { func go(_ e: XCUIElementSnapshot) { if !e.label.isEmpty || !e.identifier.isEmpty { k.append("\(e.elementType.rawValue) \(e.identifier) '\(e.label.prefix(40))'") }; e.children.forEach(go) }; go(snap) }
                 out.append(String(format: "%.1f to %.1f s: %d things: ", a, clock - t, k.count) + k.prefix(14).joined(separator: "; "))
             }
             _ = host("cut"); for o in out { say("      " + o) }
             return "looked"
+        case "o-look":    // pictures of the screen itself as fast as the test can take them, beside the film
+            guard let t = begin("op-\(name)") else { return "NO ICON" }
+            var when: [String] = []
+            while clock - t < num(s, "secs", 3) { when.append(String(format: "%.2f", clock - t)); shot("\(name)-\(when.count < 10 ? "0" : "")\(when.count)") }
+            wait(t, 6.5); _ = host("cut"); return "pictures at " + when.joined(separator: " ")
         case "o-link":    // the app is ended and started for an address
             for (k, u) in (s["urls"] as? [String] ?? []).enumerated() {
                 guard let url = URL(string: u), u.hasPrefix("https://artificial-minds.org/"), !u.contains("about") else { return "REFUSED" }
