@@ -1312,6 +1312,8 @@ Two faults of Duet's twentieth walk.
   No automatic test sees the app drop or delay such a place: XCUITest waits until the page rests. To look again, end the app with `simctl terminate` while it glides.
 - In The Mirror Search on an iPhone SE WebKit moves the page once more after a turn back with the keyboard up, and the box went under the bar for up to half a second. The app's script put
   it back when all had been still for 0.4 seconds. A box that stood in sight after the turn is now put back in the same scroll event.
+  Since the site's 4eb11f3 the page keeps the box, the warning and the black button above the keyboard by itself, and on the SE the box stood still in one run without this too. The app's
+  script acts only when the box is more than a point out of sight, where the page never puts a box that fits, so the two do not pull at the page together.
 
 ## Home goes to its top by the clock, 31 December 2026
 
