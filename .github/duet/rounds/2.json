@@ -1,0 +1,124 @@
+{
+"se": [
+{
+"do": "host",
+"name": "site-site2",
+"ask": "site site2",
+"settle": 0
+},
+{
+"do": "open",
+"name": "old-o",
+"path": "stillpoint/collection.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 2
+},
+{
+"do": "goto",
+"name": "old-goto",
+"part": 0.6,
+"settle": 1.5
+},
+{
+"do": "tries",
+"name": "old-soon",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 0.15
+},
+{
+"do": "spy",
+"name": "old-soon",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "old-mid",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 0.9
+},
+{
+"do": "spy",
+"name": "old-mid",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "old-late",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 3
+},
+{
+"do": "spy",
+"name": "old-late",
+"settle": 0
+},
+{
+"do": "open",
+"name": "plain-o",
+"path": "duet/plain.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 2
+},
+{
+"do": "goto",
+"name": "plain-goto",
+"part": 0.6,
+"settle": 1.5
+},
+{
+"do": "tries",
+"name": "plain-soon",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"rest": 0.15
+},
+{
+"do": "spy",
+"name": "plain-soon",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "plain-mid",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"rest": 0.9
+},
+{
+"do": "spy",
+"name": "plain-mid",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "plain-late",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"rest": 3
+},
+{
+"do": "spy",
+"name": "plain-late",
+"settle": 0
+}
+]
+}

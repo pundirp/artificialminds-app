@@ -1,9 +1,9 @@
-Brief 22, job 4: a tap while the page still glides, on the site and on a plain page
+Brief 22, job 4: the Menu button on iOS 27.3, old version and new
 app: artificial-minds.org, live
-devices: se max
+devices: se
 site: 5be1b1f48f1dbfb01d1e34dbb88e3b4a39bc69ff
 old: 6239efff2ba05d7d1c8c45ef1b21ae3c1c6dcacf
-wait: 900
-where: hosted
+wait: 60
+where: mac
 also-publish: 
-try: 235200
+try: 000945
