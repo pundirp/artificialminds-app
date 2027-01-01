@@ -1,8 +1,8 @@
-Brief 24, points 2, 3 and 5: taps in the lift, two quick taps, keys
+Brief 24, point 4 again with a quieter Mac, and two quick taps on a thing
 app: 4b311d1
-devices: max se duo mini
+devices: max mini se
 commit: 4b311d11737baaafd74f71cfd26a2cc91b3f2d9b
 site: 4eb11f324f234fb903644d9e7c7226aa665d9ca1
-wait: 20
+wait: 10
 where: mac
-try: 231330
+try: 233225

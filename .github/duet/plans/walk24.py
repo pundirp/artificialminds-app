@@ -17,4 +17,5 @@ P["one"]=[{"max":HM()+ONE(),"se":HM()+ONE(),"duo":HM()+[D1]+ONE(),"mini":HM()+ON
 AIM=lambda x,a: T("aim"+x,aim=a)   # ten times on a thing that can be pressed, where the middle of the screen has none
 P["two"]=[{"max":HM()+LIFT(),"se":HM()+[AIM("read","continue-reading")]+TWO(),"duo":HM()+[D1]+LIFT(),"mini":HM()+[AIM("read","continue-reading")]+LIFT()},
  {"max":[READY()]+TWO(),"se":[READY()]+LIFT("",("continue-reading",)),"duo":[D1,READY()]+TWO()+[DA],"mini":[READY()]+TWO()+[AIM("band","band-8"),TRACE,T("command",how="keys",codes=[227],times=[3.3,3.7,4.1]),T("f",how="keys",codes=[9],times=[3.5,3.9]),T("keywhite",how="keys",times=[3.2,3.4,3.6,3.8],gap=.15),PLAIN]}]
+P["three"]=[{"max":HM()+[GO("go",20)],"mini":HM()+[GO("go",10)],"se":[]},{"max":[],"mini":[TRACE,T("twoaim",how="two",aim="continue-reading",times=[3.2,3.35,3.5,3.65,3.8]*2),PLAIN],"se":HM()+[TRACE,T("twoaim",how="two",aim="continue-reading",times=[3.2,3.35,3.5,3.65,3.8]*2),PLAIN]}]
 if __name__=="__main__": write(P[sys.argv[1]],sys.argv[2])
