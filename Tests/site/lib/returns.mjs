@@ -72,7 +72,7 @@ export async function estimate(t) {
 export async function pictureShare(t) {
   await t.press('#pob');
   await t.expect(async () => await t.at('#po').isVisible() &&
-    /Still Point Gallery,?\s*artificial-minds\.org/.test(await t.words('#po .sp-host')),
+    /Still Point Gallery\s*,?\s*artificial-minds\.org\b/.test(await t.words('#po .sp-host')),
     'The picture share card does not credit Still Point Gallery and artificial-minds.org');
   await t.key('Escape', 350);
   await t.expect(async () => !await t.at('#po').isVisible() && await t.at('#box').isVisible(), 'Escape did not return to the picture');

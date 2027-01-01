@@ -104,7 +104,13 @@ def _(s): s.sub(COL,'<span>Still Point Gallery<i>,</i></span> <span>artificial-m
 def _(s): s.sub(FINCH,'if(place(r))start(c);else rest(c,part(r));','if(r.top+r.height*.33<=innerHeight)start(c);else rest(c,part(r));')
 
 @p('Dec31: Text pulls the pin out of shape','site-moving-drawings',FINCH)
-def _(s): s.sub(FINCH,'border-width:calc(var(--w)*.11) 0 calc(var(--w)*.083333);','border-width:4rem 0 3rem;')
+def _(s):
+    # The new page prints the pin on a strip. Stretch the printed art with
+    # the type, retaining the original plant for the bundled reference site.
+    if '.placard::before{top:0;height:var(--strip);' in s.read(FINCH):
+        css(s,FINCH,'@media(max-width:400px){.col .placard::before{height:4rem!important;background-size:100% 20rem!important}}')
+    else:
+        s.sub(FINCH,'border-width:calc(var(--w)*.11) 0 calc(var(--w)*.083333);','border-width:4rem 0 3rem;')
 
 @p('Dec31: The hidden band still paints','site-bar',LORA)
 def _(s): s.sub(LORA,'var(--am-top, 0px)));opacity:0;pointer-events:none}', 'var(--am-top, 0px)))}')
@@ -545,6 +551,39 @@ def _(s): css(s,PRIV,'main,article,section,.wrap,.page,.sheet,.leaf,.col,p,li{ma
 def _(s): s.head(CANON,'<script>history.pushState=function(){}</script>')
 
 
+def findings(folder, walks, options, page):
+    # Use the same report format for the unchanged page and the isolated mutation.
+    result = []
+    with tempfile.TemporaryDirectory(prefix="site-plant-out-") as out:
+        r = subprocess.run(["node", os.path.join(HERE, "run.mjs"), "--site", folder,
+                            "--out", out, "--walks", walks, *options], capture_output=True, text=True)
+        for engine in options[options.index("--engines") + 1].split(","):
+            path = os.path.join(out, engine + ".json")
+            if r.returncode not in (0, 1) or not os.path.isfile(path):
+                raise ValueError("incomplete run: " + (r.stderr or r.stdout).strip()[-300:])
+            with open(path, encoding="utf-8") as f:
+                report = json.load(f)
+            if report.get("error"):
+                raise ValueError(report["error"])
+            for y in report["faults"]:
+                if y["key"] == "STOPPED" or y["page"] == "the browser":
+                    raise ValueError(y["says"])
+                if "could not go on" not in y["says"] and not re.search(r"^NOTHING$|\bnever$", y["key"], re.I):
+                    result.append((y["id"], y["says"], engine, y["page"], y["key"]))
+            for y in report["changes"]:
+                if y["page"] == page or not page:
+                    result.append(("site-outcomes", y["says"], engine, y["page"], y["says"]))
+    return result
+
+
+def new_findings(changed, clean):
+    # A different measurement can change the wording without changing the fault.
+    keys = {(t, e, p, k) for t, msg, e, p, k in clean}
+    messages = {(t, e, p, msg) for t, msg, e, p, k in clean}
+    return [(t, msg) for t, msg, e, p, k in changed
+            if (t, e, p, k) not in keys and (t, e, p, msg) not in messages]
+
+
 def main():
     global SITE
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -560,28 +599,29 @@ def main():
     later = set(re.findall(r"^test\('(site-[\w-]+)', \{.*\blater: true", code, re.M))
     untried = set(json.loads(subprocess.check_output([sys.executable, "-c", "import sys, json; sys.path.insert(0, sys.argv[1]); import test; print(json.dumps(list(test.tree())))", HERE]))) - {x[1] for x in P}
     print(f"{len(P)} plants" + (f"; no plant tries {', '.join(sorted(untried))}" if untried else ", one at least for each test"), flush=True)
+    controls = {}
     for k, (name, test, page, engine, other, change) in enumerate(P):
         if k % parts != part - 1 or f": {name} [" in had or a.words and not any(w.lower() in name.lower() for w in a.words):
             continue
-        n, began, out, s, found = n + 1, time.time(), tempfile.mkdtemp(prefix="site-plant-out-"), None, []
+        n, began, s, found = n + 1, time.time(), None, []
         try:
             s = S(name)
             change(s)
             more = ["--engines", engine, "--only", test, "--page", page] if test in later else ["--old", SITE, "--cut", "yes", "--engines", "files," + engine]
-            r = subprocess.run(["node", os.path.join(HERE, "run.mjs"), "--site", s.d, "--out", out, "--walks", a.walks, *more], capture_output=True, text=True)
-            for f in os.listdir(out):
-                if f.endswith(".json"):
-                    x = json.load(open(os.path.join(out, f), encoding="utf-8"))
-                    found += [(y["id"], y["says"]) for y in x.get("faults", []) if "could not go on" not in y["says"] and not re.search(r"^NOTHING$|\bnever$", y["key"], re.I)] + [("site-outcomes", y["says"]) for y in x.get("changes", []) if y["page"] == page or not page]
-            if not os.path.exists(os.path.join(out, engine + ".json")):
-                raise ValueError("the browser did not run: " + (r.stderr or r.stdout).strip()[-300:])
+            # A clean copy has no changed pages. Explicitly visit the planted page
+            # with the same engines. Global file checks need no browser visits.
+            options = more if test in later or not page else [*more, "--page", page]
+            key = tuple(options)
+            if key not in controls:
+                controls[key] = findings(SITE, a.walks, options, page)
+            changed = findings(s.d, a.walks, more, page)
+            found = new_findings(changed, controls[key])
             mine = [y for y in found if y[0] == test]
             ids = {y[0] for y in found}
-            verdict, words = (("READ" if ids == {"site-outcomes"} else "FAIL") if mine or other in ids else "ANOTHER TEST ALONE" if found else "MISSED"), " || ".join(y[1][:230] for y in (mine or found)[:2]) or r.stdout.strip()[-300:]
+            verdict, words = (("READ" if ids == {"site-outcomes"} else "FAIL") if mine or other in ids else "ANOTHER TEST ALONE" if found else "MISSED"), " || ".join(y[1][:230] for y in (mine or found)[:2]) or ("no new finding beyond the clean control" if changed else "no finding")
         except (AssertionError, AttributeError, ValueError, IndexError) as e:
             verdict, words = "DOES NOT FIT", str(e)[:300]
         finally:
-            shutil.rmtree(out, ignore_errors=True)
             if s:
                 shutil.rmtree(s.d, ignore_errors=True)
         if verdict in ("MISSED", "ANOTHER TEST ALONE", "DOES NOT FIT"):
