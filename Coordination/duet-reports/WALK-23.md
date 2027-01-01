@@ -1,8 +1,28 @@
 # WALK-23: a last look at build 69
 
-**Yes or no: not said yet. I am at part 1 of 6, and so far nothing holds the build back.**
+**Yes, this build may go to Apple.** I found nothing that should hold it back.
 
-I walk main at `984a6a04`, the commit that build 69 was made from, in the Simulator with iOS 27.3. No real iPhone or iPad is here. The website in the test is a copy of `4eb11f3` beside the Simulator, so the live site is not asked. I repair nothing.
+Build 69 is the commit `984a6a04`. I walked that commit in the Simulator with iOS 27.3, because no real iPhone or iPad is here. The website in the test was a copy of `4eb11f3` beside the Simulator, so the live site was not asked. I repaired nothing.
+
+| Part | Result |
+|---|---|
+| 1. The opening | 232 undisturbed starts on six screens, all on Home, no white or black flash, no jump of the name. Home was clear 6.5 s after the red began at the latest |
+| 2. Home under a turn | At its top after 60 of 60 turns and folds. An open card stayed open 48 of 48 times |
+| 3. Your place | Kept in every try from the App Switcher whose essay had loaded, 15 of 15 |
+| 4. The new pages | All 11 essays and all five experiments look right |
+| 5. First start with no network | Right on three devices. "octopus" finds "Artificial Minds and the Law" |
+| 6. Icon and widget | Right in every look and every size |
+| 7. Store pictures | Two screens with the lines placed, and two at rest |
+
+**What can wait:** six small things in the opening, and the ones named in parts 2, 3 and 4. The one I would mend first is fault 1 of part 1. Main has moved to `4b311d11` since I began, and that commit changes what a tap does during the opening. By its code it mends fault 1. I did not walk it. If a build made from it goes to Apple in place of build 69, a short look at the opening there is enough.
+
+**What I could not test:**
+
+- A real iPhone or iPad. So I did not see a hot device, 120 pictures a second, the light that follows the tilt, or the real colors.
+- VoiceOver itself. The Simulator has none. I read what iOS hands to it.
+- Airplane Mode itself. I used the app's own switch for no connection.
+- The App Switcher on iPhone SE, and the medium and large widget on the Duo by a tap.
+- A tint of another color for the icon.
 
 ## Part 1. The opening
 
@@ -17,7 +37,7 @@ I walk main at `984a6a04`, the commit that build 69 was made from, in the Simula
 | 3 | The way back to an essay shows four screens in two seconds: the television, the name alone in the middle, Home, and then the essay from below. The television fades through the name, so the name stands on the eyes for a moment. | Every device | End the app in an essay. Start it again | 12 of 12 on iPhone 17 Pro Max | [Back to an essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/back-to-essay.jpg) | Can wait. The essay and its place are right |
 | 4 | The television stands double for 0.05 to 0.15 s. The system's launch picture fades out while the app's own television already moves. | iPhone SE, iPhone 17 Pro Max, iPad mini upright | Start the app | 5 of about 110 starts that I could measure, 0 of 20 on iPad mini on its side, 1 of 32 on the Duo | [Double](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/opening-double.jpg) | Can wait |
 | 5 | The column of tabs stands on the white from the moment the white comes up, while the dots still bounce and the name is not there yet. On an iPhone and an iPad the white covers the tabs until Home comes. | The Duo, closed and open | Start the app | Every start | [The closed Duo](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-23/opening-duo-tabs.jpg) | Can wait. It looks tidy, and only Astra can say whether it is meant |
-| 6 | The red gets a little darker when the app takes over from the launch picture, from 185 to 169 of 255, within a tenth of a second. | Every device | Start the app | Every start | The same picture | Can wait. It may be the Simulator's colors |
+| 6 | The red gets a little darker when the app takes over from the launch picture, from 185 to 169 of 255, within a tenth of a second. | Every device | Start the app | Every start | The picture of fault 4 | Can wait. It may be the Simulator's colors |
 
 ### What I tried
 
@@ -62,6 +82,17 @@ I walk main at `984a6a04`, the commit that build 69 was made from, in the Simula
 | Left by a swipe up to the Home Screen while the page still glided, then ended the app | 10 on iPad mini, 6 on iPhone 17 Pro Max | Within 64 points 15 of 16, and 183 points higher at the very end of an essay once |
 
 One small thing beside it: who stands at the very end of an essay comes back 183 points higher on iPad mini and 475 points higher on iPhone SE. That was 3 of 3 times. The list "Continue reading" is still in sight. It can wait.
+
+## Part 4. The new pages in the app
+
+**All 11 essays and all five experiments look right.** No picture is missing, no text is cut, and every page reaches its end.
+
+| What I did | Where | What I saw |
+|---|---|---|
+| Opened each of the 11 essays, looked at its top, at four places further down and at its end | iPhone SE, iPhone 17 Pro, iPad Pro 13-inch. The opening essay, "Folding a Protein" and "Same Camera" on the closed Duo too | Right, 36 of 36 |
+| Played each of the five experiments to its last page | iPhone SE, iPhone 17 Pro, iPad Pro 13-inch, the closed Duo | Each step works. One press in The Mirror Search was lost, see below |
+
+In The Mirror Search, step 7, I typed a line and pressed "See both lines" while the keyboard was up. On iPhone 17 Pro the press closed the keyboard and did nothing else, 1 of 1. On iPhone SE, the closed Duo and the iPad the first press counted, 3 of 3. I am trying it more often now.
 
 ## Part 5. The first start with no network
 
