@@ -28,8 +28,8 @@ I walk main at `984a6a04`, the commit that build 69 was made from, in the Simula
 | Tapped the middle 0.6 to 4.0 s after the tap on the icon | 8 on iPhone SE, 7 on iPhone 17 Pro Max, 8 on iPad mini | The opening ends and Home stands there. Fault 1 is the one exception |
 | Left for the Home Screen 0.5 to 4.2 s after the tap on the icon and came back | 6 on iPhone SE, 4 on iPad mini | Home at once, without the opening, 10 of 10 |
 | Turned the phone 0.7 to 4.1 s after the tap on the icon | 6 on iPhone SE, 6 on iPad mini | The opening plays on and ends on Home, right on its side and upright again, 12 of 12. Fault 2 shows on the way |
-| Reduce Motion on | 3 on iPhone SE | No opening. The television fades through the name to Home in 1.5 s |
-| The largest text | 3 on iPhone SE | The opening ends on Home with the large text, 3 of 3 |
-| Kept the Mac's processor busy | 4 on iPhone SE | The opening takes up to a second longer and ends on Home, 4 of 4 |
-| Made the app take 8 s to load | 2 on iPhone SE | The name waits in the middle until Home is there, and Home is clear 10.9 s after the red began, 2 of 2. The opening did not stand over a Home that was ready |
-| Started the app by a link to an essay, to the gallery and to an experiment | 3 on iPhone SE | No opening, and the named page each time |
+| Reduce Motion on | 3 each on iPhone SE and iPad mini | No opening. The television fades through the name to Home in 1.6 s |
+| The largest text | 3 each on iPhone SE and iPad mini | The opening ends on Home with the large text, 6 of 6 |
+| Kept the Mac's processor busy | 4 each on iPhone SE and iPad mini | The opening takes up to a second longer and ends on Home, 8 of 8 |
+| Made the app take 8 s to load | 2 each on iPhone SE and iPad mini | The name waits in the middle until Home is there, and Home is clear 10.9 s after the red began, 4 of 4. The opening did not stand over a Home that was ready |
+| Started the app by a link to an essay, to the gallery and to an experiment | 3 each on iPhone SE and iPad mini | No opening, and the named page each time |
