@@ -1,6 +1,6 @@
 import XCTest
 
-/// duet/app24: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF-24.md).
+/// duet/app25: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF-24.md).
 ///
 /// One long test. It waits for DUET_DIR/in/<n>.json (a list of steps), performs each step with real taps, swipes and
 /// typing, saves a picture after each to DUET_DIR/out/<n>/, and writes DUET_DIR/out/<n>/DONE. It ends when
@@ -886,6 +886,9 @@ final class DuetWalkTests: XCTestCase {
         if ProcessInfo.processInfo.environment["DUET_KEY"] == "duo" {
             let turned = XCUIDevice.shared.orientation.isLandscape
             if turned && !duoOpen { return XCUIScreen.main.screenshot().image }
+            if turned, duoOpen {   // the screen that is lit, whole
+                return XCUIScreen.screens.map { $0.screenshot().image }.max { $0.size.width * $0.size.height * $0.scale * $0.scale < $1.size.width * $1.size.height * $1.scale * $1.scale } ?? app.screenshot().image
+            }
             return app.windows.firstMatch.exists ? app.screenshot().image : XCUIScreen.main.screenshot().image
         }
         return XCUIScreen.main.screenshot().image
@@ -903,13 +906,13 @@ final class DuetWalkTests: XCTestCase {
     private let writer = DispatchQueue(label: "duet.pictures", qos: .userInitiated)
     private func write(_ img: UIImage, _ name: String, _ count: Int, _ dir: String) {
         let long = max(img.size.width, img.size.height) * img.scale
-        let want: CGFloat = 1500
+        let want: CGFloat = 2200   // large enough to read each word of an iPad's screen
         let k = min(1, want / long)
         let size = CGSize(width: img.size.width * img.scale * k, height: img.size.height * img.scale * k)
         let f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = true
         let small = UIGraphicsImageRenderer(size: size, format: f).image { _ in img.draw(in: CGRect(origin: .zero, size: size)) }
         let safe = name.replacingOccurrences(of: "[^A-Za-z0-9._-]", with: "-", options: .regularExpression)
-        try? small.jpegData(compressionQuality: 0.72)?.write(to: URL(fileURLWithPath: dir + "/" + String(format: "%03d-", count) + safe + ".jpg"))
+        try? small.jpegData(compressionQuality: 0.8)?.write(to: URL(fileURLWithPath: dir + "/" + String(format: "%03d-", count) + safe + ".jpg"))
     }
 
     /// A small grey print of the screen without the status bar, to know when a page has stopped moving.

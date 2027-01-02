@@ -1,8 +1,8 @@
-Brief 24, the open Duo again: taps on things under the white
+Every screen upright: iPhone, iPad Pro, iPad mini, the open Duo
 app: 4b311d1
-devices: duo
+devices: pro ipad mini duo
 commit: 4b311d11737baaafd74f71cfd26a2cc91b3f2d9b
 site: 4eb11f324f234fb903644d9e7c7226aa665d9ca1
 wait: 10
 where: mac
-try: 001652
+try: 033745

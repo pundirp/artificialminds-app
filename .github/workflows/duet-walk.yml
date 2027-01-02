@@ -1,5 +1,5 @@
-# Duet's walk for brief 24 of the unchanged app (the rules of Coordination/duet/DUET-BRIEF-24.md).
-# Runs only on a push to duet/app24 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no
+# Duet's walk of 1 January 2027, build 70: every screen on iPhone, iPad and the open Duo, of the unchanged app.
+# Runs only on a push to duet/app25 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no
 # certificate, nothing uploaded to Apple. Pattern of gate/dd24f65 (6362b7a) and of Astra's walkthrough: a quiet fetch, every
 # printed line through a filter, everything inside the job's workspace, simulators named am-ci-<run id>-<key>, only
 # those deleted. run.txt names the commit of the app that is walked; this branch lends it only UITests/Duet and .github/duet.
@@ -7,11 +7,11 @@
 # "where: mac" is the owner's Mac (a job under 30 minutes, one at a time); "where: hosted" is GitHub's own Mac.
 # The builds are signed for this machine alone ("-", no certificate), so that the app and its widget share their folder as on
 # a phone; pictures and lists go out sealed, and are looked at before any is shown; the entitlement for links from the live site is taken out, so no simulator asks about that site.
-name: duet-app24
+name: duet-app25
 
 on:
   push:
-    branches: ['duet/app24']
+    branches: ['duet/app25']
     paths: ['.github/duet/run.txt']
   workflow_dispatch:
 
@@ -39,7 +39,7 @@ jobs:
     runs-on: ${{ fromJSON(needs.plan.outputs.on) }}
     timeout-minutes: ${{ fromJSON(needs.plan.outputs.minutes) }}
     concurrency:
-      group: duet-app24-${{ needs.plan.outputs.where }}
+      group: duet-app25-${{ needs.plan.outputs.where }}
       cancel-in-progress: false
     env:
       WHERE: ${{ needs.plan.outputs.where }}

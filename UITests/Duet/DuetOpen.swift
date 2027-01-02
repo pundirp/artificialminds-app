@@ -1,6 +1,6 @@
 import XCTest
 
-/// duet/app24, briefs 23 and 24: the app's opening as a reader meets it. The app is ended, its icon on the Home Screen is tapped, and the simulator's
+/// duet/app25, briefs 23 and 24: the app's opening as a reader meets it. The app is ended, its icon on the Home Screen is tapped, and the simulator's
 /// own film runs from before the tap until Home stands. In the middle of it a finger, a turn or the Home button, when a step asks for one.
 /// A start by the icon gets its switches from .github/duet/start.m, so it asks this machine's copy of the site.
 final class DuetOpen {
