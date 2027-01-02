@@ -35,7 +35,7 @@ final class DuetFilm {
             if y > h * lo && y < h * hi && f.height > 8 { return f }
             let d = max(-h * 0.4, min(h * 0.4, h * (lo + hi) / 2 - y)), was = y
             drag(web, Double(f.midX), d < 0 ? h * 0.72 : h * 0.3, d)
-            if let g = band(web, n), abs(Double(g.midY) - was) < 2 { return y > h * 0.09 && y < h * 0.9 ? g : nil }   // the list is at its end
+            if let g = band(web, n), abs(Double(g.midY) - was) < 2 { return y > h * 0.09 && y < h * 0.97 ? g : nil }   // the list is at its end
         }
         return nil
     }
@@ -91,7 +91,7 @@ final class DuetFilm {
             var last = n
             if next > 0 {
                 // the next card, where it stands now; a scroll to it if it is out of sight
-                if let g = band(web, next), g.midY > W.height * 0.1, g.midY < W.height * 0.88 { f = g } else if let g = reach(web, next, 0.25, 0.8) { f = g; log += " (scrolled)" } else { log += "; NEXT NOT FOUND" }
+                if let g = band(web, next), g.midY > W.height * 0.1, g.midY < W.height * (web ? 0.88 : W.width > 700 ? 0.97 : 0.88) { f = g } else if let g = reach(web, next, 0.25, 0.8) { f = g; log += " (scrolled)" } else { log += "; NEXT NOT FOUND" }
                 log += "; next card \(next) finger \(now)"
                 pt(web, CGPoint(x: web && !columns ? Double(f.minX) + Double(f.width) * 0.3 : Double(f.midX), y: f.midY)).press(forDuration: 0.06); log += " to \(now)"; last = next
                 nap(num(s, "after", 3))
