@@ -29,7 +29,7 @@ while let s = output.copyNextSampleBuffer() {
             let k = min(1, long / Double(max(w, h)))
             w2 = Int(Double(w) * k) / 2 * 2; h2 = Int(Double(h) * k) / 2 * 2
             let settings: [String: Any] = [AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: w2, AVVideoHeightKey: h2,
-                AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: long > 1000 ? 3_500_000 : 2_600_000, AVVideoAllowFrameReorderingKey: false] as [String: Any]]
+                AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: long > 1000 ? (CMTimeGetSeconds(asset.duration) > 40 ? 1_800_000 : 3_500_000) : 2_600_000, AVVideoAllowFrameReorderingKey: false] as [String: Any]]
             let i = AVAssetWriterInput(mediaType: .video, outputSettings: settings)
             i.expectsMediaDataInRealTime = false
             i.mediaTimeScale = 6000

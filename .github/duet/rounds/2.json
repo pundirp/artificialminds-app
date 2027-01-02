@@ -1,5 +1,18 @@
 {
-"end": [
-
+"pro": [
+{"do": "f-card", "name": "fl-app-07", "n": 7, "next": 8, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-08", "n": 8, "next": 9, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-09", "n": 9, "next": 10, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-10", "n": 10, "next": 11, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-11", "n": 11, "next": 12, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-12", "n": 12, "next": 11, "web": false, "columns": false, "secs": 62, "after": 5}
+],
+"ipad": [
+{"do": "f-card", "name": "fl-app-07", "n": 7, "next": 8, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-08", "n": 8, "next": 9, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-09", "n": 9, "next": 10, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-10", "n": 10, "next": 11, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-11", "n": 11, "next": 12, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-12", "n": 12, "next": 11, "web": false, "columns": false, "secs": 62, "after": 5}
 ]
 }

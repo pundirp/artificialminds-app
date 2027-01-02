@@ -3,25 +3,22 @@
 {"do": "host", "what": "motion", "to": "full", "name": "motion-full", "settle": 1.2, "shot": false},
 {"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
 {"do": "launch", "name": "open", "args": [], "settle": 6, "shot": false},
-{"do": "f-card", "name": "fl-app-02", "n": 2, "next": 3, "web": false, "columns": false, "secs": 6},
-{"do": "f-press", "name": "fl-press", "y": 0.45},
-{"do": "f-probe", "name": "probe"},
-{"do": "f-browse", "name": "b"},
-{"do": "f-card", "name": "fl-web-02", "n": 2, "next": 3, "web": true, "columns": false, "secs": 6}
+{"do": "f-card", "name": "fl-app-01", "n": 1, "next": 2, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-02", "n": 2, "next": 3, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-03", "n": 3, "next": 4, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-04", "n": 4, "next": 5, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-05", "n": 5, "next": 6, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-06", "n": 6, "next": 7, "web": false, "columns": false, "secs": 62, "after": 5}
 ],
 "ipad": [
 {"do": "host", "what": "motion", "to": "full", "name": "motion-full", "settle": 1.2, "shot": false},
 {"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
 {"do": "launch", "name": "open", "args": [], "settle": 6, "shot": false},
-{"do": "f-card", "name": "fl-app-02", "n": 2, "next": 3, "web": false, "columns": false, "secs": 6},
-{"do": "f-hover", "name": "fl-hov", "cards": [1, 3, 5]},
-{"do": "f-probe", "name": "probe"},
-{"do": "f-browse", "name": "b"},
-{"do": "f-card", "name": "fl-web-02", "n": 2, "next": 3, "web": true, "columns": false, "secs": 6},
-{"do": "f-hover", "name": "fl-webhov", "web": true, "cards": [1, 3, 5]},
-{"do": "rotate", "to": "left", "name": "turn-left", "settle": 2, "shot": false},
-{"do": "f-browse", "name": "b2"},
-{"do": "f-card", "name": "fl-webside-02", "n": 2, "next": 3, "web": true, "columns": true, "secs": 6},
-{"do": "rotate", "to": "portrait", "name": "turn-portrait", "settle": 2, "shot": false}
+{"do": "f-card", "name": "fl-app-01", "n": 1, "next": 2, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-02", "n": 2, "next": 3, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-03", "n": 3, "next": 4, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-04", "n": 4, "next": 5, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-05", "n": 5, "next": 6, "web": false, "columns": false, "secs": 62, "after": 5},
+{"do": "f-card", "name": "fl-app-06", "n": 6, "next": 7, "web": false, "columns": false, "secs": 62, "after": 5}
 ]
 }
