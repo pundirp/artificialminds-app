@@ -102,7 +102,9 @@ final class DuetFilm {
             log += "; end \(now)"; let c = host("cut"); if !c.hasPrefix("ok") { log += " CUT \(c)" }
             return log
         case "f-press":   // a finger on the open card that slides off again, so nothing opens
-            let y = num(s, "y", 0.4), x = num(s, "x", 0.5); let got = film(name); t0 = Date(); nap(1)
+            let y = num(s, "y", 0.4), x = num(s, "x", 0.5)
+            if let o = s["open"] as? NSNumber, let f = reach(web, o.intValue, 0.15, 0.85) { nap(0.8); pt(web, CGPoint(x: Double(f.minX) + Double(f.width) * 0.3, y: f.midY)).press(forDuration: 0.06); nap(2.5) }
+            let got = film(name); t0 = Date(); nap(1)
             let p = pt(web, CGPoint(x: Double(W.width) * x, y: Double(W.height) * y)); var log = "finger \(now)"
             p.press(forDuration: 1.0, thenDragTo: p.withOffset(CGVector(dx: 0, dy: -160)), withVelocity: XCUIGestureVelocity(rawValue: 700), thenHoldForDuration: 0.1); log += " to \(now)"; nap(1.2); _ = host("cut")
             return log + (got.hasPrefix("ok") ? "" : " NO FILM")
