@@ -87,4 +87,4 @@ On iPad mini, with the keys of a hardware keyboard.
 
 - A real iPhone or iPad, a real keyboard, and VoiceOver.
 - iPad Pro. The keys were tried on iPad mini alone.
-- Two quick taps and the lift on the open Duo.
+- Two quick taps and the lift on the open Duo. In point 1 the finger there fell on the words "Continue reading" by their place in the picture. I could not repeat it on a card, because my test no longer found the app's icon on the open screen.
