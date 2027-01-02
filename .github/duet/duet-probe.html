@@ -1,0 +1,5 @@
+<!doctype html><meta name=viewport content="width=device-width"><title>probe</title><body style="font:20px serif"><p id=a></p><p id=b>no pointer yet</p><script>
+function m(q){return matchMedia(q).matches?1:0}
+function t(){a.textContent='hover '+m('(hover:hover)')+' fine '+m('(pointer:fine)')+' anyhover '+m('(any-hover:hover)')+' anyfine '+m('(any-pointer:fine)')+' reduced '+m('(prefers-reduced-motion:reduce)')+' wide '+innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio+' webgl '+(document.createElement('canvas').getContext('webgl')?1:0)}
+t();setInterval(t,300);var n=0;['pointermove','pointerover','mousemove'].forEach(function(k){addEventListener(k,function(e){n++;b.textContent='events '+n+' last '+k+' '+(e.pointerType||'')+' '+Math.round(e.clientX)+','+Math.round(e.clientY)})})
+var l=0,c=0,w=0;function f(x){if(l){c++;w=Math.max(w,x-l)}l=x;requestAnimationFrame(f)}requestAnimationFrame(f);</script>

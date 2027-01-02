@@ -1,29 +1,5 @@
 {
-"pro": [
-{"do": "rotate", "to": "portrait", "name": "turn-portrait", "settle": 2, "shot": false},
-{"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
-{"do": "film", "name": "film-pro", "settle": 0.5, "shot": false},
-{"do": "launch", "name": "open", "args": [], "settle": 9, "shot": false},
-{"do": "cut", "name": "cut", "settle": 0.5, "shot": false},
-{"do": "shot", "name": "home", "settle": 1.2, "dump": true}
-],
-"ipad": [
-{"do": "rotate", "to": "portrait", "name": "turn-portrait", "settle": 2, "shot": false},
-{"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
-{"do": "film", "name": "film-ipad", "settle": 0.5, "shot": false},
-{"do": "launch", "name": "open", "args": [], "settle": 9, "shot": false},
-{"do": "cut", "name": "cut", "settle": 0.5, "shot": false},
-{"do": "shot", "name": "home", "settle": 1.2, "dump": true}
-],
-"mini": [
-{"do": "rotate", "to": "portrait", "name": "turn-portrait", "settle": 2, "shot": false},
-{"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
-{"do": "film", "name": "film-mini", "settle": 0.5, "shot": false},
-{"do": "launch", "name": "open", "args": [], "settle": 9, "shot": false},
-{"do": "cut", "name": "cut", "settle": 0.5, "shot": false},
-{"do": "shot", "name": "home", "settle": 1.2, "dump": true}
-],
-"duo": [
+"end": [
 
 ]
 }
