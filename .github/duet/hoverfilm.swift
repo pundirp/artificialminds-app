@@ -3,7 +3,7 @@
 import AppKit
 import WebKit
 let port = CommandLine.arguments[1], base = CommandLine.arguments[2]
-final class Win: NSWindow { override var canBecomeKey: Bool { true }; override func constrainFrameRect(_ r: NSRect, to s: NSScreen?) -> NSRect { r } }
+final class Win: NSWindow { override var canBecomeKey: Bool { true }; override var isKeyWindow: Bool { true }; override var isMainWindow: Bool { true }; override func constrainFrameRect(_ r: NSRect, to s: NSScreen?) -> NSRect { r } }
 let app = NSApplication.shared; app.setActivationPolicy(.regular); app.activate(ignoringOtherApps: true)
 let conf = WKWebViewConfiguration(); conf.websiteDataStore = .nonPersistent(); conf.applicationNameForUserAgent = "Version/27.0 Safari/605.1.15"
 let win = Win(contentRect: NSRect(x: 0, y: 0, width: 1032, height: 1290), styleMask: [.borderless], backing: .buffered, defer: false)
@@ -13,7 +13,10 @@ win.contentView!.addSubview(web); win.makeKeyAndOrderFront(nil); win.makeFirstRe
 final class Nav: NSObject, WKNavigationDelegate { var done: (() -> Void)?; func webView(_ w: WKWebView, didFinish n: WKNavigation!) { done?(); done = nil } }
 let nav = Nav(); web.navigationDelegate = nav
 var at = NSPoint(x: 5, y: 5)
+var how = 0
 func move(_ x: Double, _ y: Double) { at = NSPoint(x: x, y: y)
+    if how == 1 { let top = Double(NSScreen.screens[0].frame.height) - Double(win.frame.maxY); let p = CGPoint(x: x, y: top + y); CGWarpMouseCursorPosition(p); CGEvent(mouseEventSource: nil, mouseType: .mouseMoved, mouseCursorPosition: p, mouseButton: .left)?.post(tap: .cghidEventTap); return }
+    if how == 2, web.responds(to: NSSelectorFromString("_simulateMouseMove:")), let e = NSEvent.mouseEvent(with: .mouseMoved, location: NSPoint(x: x, y: Double(web.bounds.height) - y), modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: win.windowNumber, context: nil, eventNumber: 0, clickCount: 0, pressure: 0) { web.perform(NSSelectorFromString("_simulateMouseMove:"), with: e); return }
     if let e = NSEvent.mouseEvent(with: .mouseMoved, location: NSPoint(x: x, y: Double(web.bounds.height) - y), modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: win.windowNumber, context: nil, eventNumber: 0, clickCount: 0, pressure: 0) { web.mouseMoved(with: e) } }
 func nap(_ s: Double) async { try? await Task.sleep(nanoseconds: UInt64(s * 1e9)) }
 @MainActor func js(_ s: String) async -> Any? { (try? await web.callAsyncJavaScript(s, arguments: [:], contentWorld: .page)) ?? nil }
@@ -35,6 +38,12 @@ func now() -> Double { (ProcessInfo.processInfo.systemUptime - t0) * 1000 }
 @MainActor func load(_ w: Double, _ h: Double) async { win.setFrame(NSRect(x: 0, y: 0, width: w, height: h), display: true); await withCheckedContinuation { c in nav.done = { c.resume() }; web.load(URLRequest(url: URL(string: "http://127.0.0.1:\(port)/index.html")!)) }; await nap(5)
     print("HOVER page", await js("return [innerWidth,innerHeight,devicePixelRatio,matchMedia('(prefers-reduced-motion:reduce)').matches,matchMedia('(hover:hover) and (pointer:fine)').matches]") ?? "") }
 Task { @MainActor in
+    await load(1032, 1290)
+    for h in 0...2 { how = h; NotificationCenter.default.post(name: NSWindow.didBecomeKeyNotification, object: win); await nap(0.5); move(5, 1200); await nap(0.3)
+        if let p = await middle("#b-2") { await glide(p.x, p.y); await nap(0.7) }
+        let m = (await js("return [document.querySelector('#b-2').matches(':hover')?1:0,document.hasFocus()?1:0]") as? [Int]) ?? []
+        print("HOVER way \(h): reaches the card, page has focus: \(m) app active \(app.isActive) screen \(NSScreen.screens[0].frame.size)"); if m.first == 1 { break }
+        if h == 2 { exit(3) } }
     for k in 1...2 {
         await load(1032, 1290); await film("bands\(k)", ["#b-2", "#b-5", "#b-1", "#b-12"])
         await film("bar\(k)", [".am-band-home", ".am-band-btn .am-lens", ".am-band-share", ".am-burger", ".sitemap-link"])
