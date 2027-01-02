@@ -48,5 +48,21 @@ up=lambda **k: {"pro":walk(False,False,False,True,**k),"ipad":walk(True,True,Fal
 side=lambda **k: {"pro":[ROT("left")]+walk(True,False,True,True,**k),"ipad":[ROT("left")]+walk(True,True,True,**k),"mini":[ROT("left")]+walk(True,True,True,**k),"duo":[DUO(180),ROT("left")]+walk(True,False,True,**k)}
 P["up"]=[up(parts="abc"),up(parts="de")]
 P["side"]=[side(parts="abc"),side(parts="de")]
+def gaps(wide,phone=False):
+    """What the first two runs left: the story under the gallery, a wide picture, the Home tab pressed again three times."""
+    DOWN=w.DOWN("d",**Q); UPHOME={"do":"dragel","id":"band-4","dy":-.35,"name":"homelist","settle":1.2,"shot":False}
+    a=[w.FRESH,w.LAUNCH("open",settle=6,shot=False),tab("Gallery",settle=3.5),w.T("story",label="About Still Point",type="button",wait=2,settle=1.8,**Q),SH("gallery-story"),w.T("story2",label="About Still Point",type="button",wait=2,settle=1.6,**Q)]
+    a+=[{"do":"until","label":"Held Up to the Window","type":"button","name":"pic","max":8,"from":.7,"to":.35,"shot":False},w.T("pict",label="Held Up to the Window",type="button",wait=3,settle=3,**Q),w.T("n1",has="Next picture, 4",wait=2,settle=1.5,**Q),w.T("n2",has="Next picture, 5",wait=2,settle=2.2,**Q),SH("picture-wide"),w.T("vc",id="viewer-close",wait=3,settle=1.5,**Q),tab("Home")]
+    for i in "123": a+=([UPHOME] if wide else [DOWN])+[HAS("h%s-down"%i,id="band-1"),tab("Home",settle=2.2),HAS("h%s-again"%i,id="band-1")]
+    a+=w.newmenu(w.OPENP("2a","feel",**Q))+[DOWN]*6+[SH("essay-figure"),w.ROOT,tab("Home")]
+    if phone: a+=[w.T("x",id="intro-close",wait=3,settle=1.5,**Q),SH("closed-upright"),ROT("left"),SH("closed-turned",2),HAS("turned-intro",has="Getting to know"),HAS("turned-x",id="intro-close"),ROT("portrait"),SH("closed-back",2),HAS("back-intro",has="Getting to know")]
+    return a
+def turnedhome(phone=False):
+    """On its side: the Home tab pressed again three times, and a card chosen with a finger clear of the tab bar."""
+    b="band-2" if phone else "band-4"
+    a=[w.FRESH,w.LAUNCH("open",settle=6,shot=False)]
+    for i in "123": a+=[{"do":"dragel","id":b,"dy":-.25,"name":"homelist","settle":1.5,"shot":False},SH("home-down") if i=="1" else w.WAIT(.1),HAS("h%s-down"%i,id=b),tab("Home",settle=2.2),HAS("h%s-again"%i,id=b)]
+    return a+[w.T("bt",id="band-2",wait=2,settle=2.5,**Q),SH("home-card"),HAS("h-intro-card",has="Getting to know"),HAS("h-read-card",id="open-card-read"),w.T("logo",id="bar-title",wait=3,settle=2,**Q),SH("home-logo"),HAS("h-intro-logo",has="Getting to know")]
+P["gaps"]=[{"pro":[ROT("left")]+turnedhome(True),"ipad":[ROT("left")]+turnedhome(),"mini":[ROT("left")]+turnedhome(),"duo":[DUO(180),ROT("left")]+turnedhome()},{"pro":gaps(False,True),"ipad":gaps(True),"mini":gaps(True),"duo":[DUO(180)]+gaps(True)}]
 P["end"]=[{"end":[]}]
 if __name__=="__main__": write(P[sys.argv[1]],sys.argv[2])
