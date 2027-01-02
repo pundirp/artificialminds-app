@@ -1,31 +1,13 @@
 import SwiftUI
 import AMCore
 
-/// Home, drawn by the app from the index (mock round 7, "Home, drawn by the app"). Two layouts by
-/// window width: bands under 600, and from 600 the titled list beside the open card.
-/// The mock's columns from 1000 points are gone: on an iPad they were strips of pictures 44 points wide with no titles
-/// and no introduction (Duet's B8). Every iPad now has the list with its titles, as the iPhone has.
-///
-/// Not yet to the mock: the slices are cropped centred, because the website's hand framing
-/// (`frame`, `ink`, `bs`...) and the gallery's six-picture mosaic are not in the index yet; the
-/// card motions (CardFX) are not played (mock "Not yet right").
 struct HomeView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
         let cards = model.index.map(HomeList.cards) ?? []
-        // The width comes from a GeometryReader, not from state set by onGeometryChange: on the
-        // iPhone simulator that feedback re-ran this body without end and the app never went idle
-        // (sitting 2, CI run 1).
         GeometryReader { g in
-            let width = g.size.width.rounded()
-            Group {
-                switch Layout.home(width: Double(width)) {
-                case .bands: HomeBands(cards: cards, width: width, height: g.size.height)
-                case .split, .columns: HomeSplit(cards: cards, width: width, height: g.size.height)
-                }
-            }
-            .frame(width: g.size.width, height: g.size.height)
+            SpringHome(cards: cards, width: g.size.width, height: g.size.height)
         }
         .refreshable { await model.pullToRefresh() }
     }
@@ -36,12 +18,15 @@ struct HomeView: View {
 struct HomeIntro: View {
     var copy: HomeCopy
     var large = false
+    var headingSize: CGFloat = 26
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(copy.heading)
-                .font(Theme.serif(large ? 40 : 26, relativeTo: .title))
+                .font(Theme.serif(headingSize, relativeTo: .title))
                 .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
+                .padding(.trailing, 40)
+            if large { Spacer(minLength: 16) }
             ForEach(copy.intro, id: \.self) { p in
                 Text(p).font(Theme.serif(17)).lineSpacing(17 * 0.5 - 4).foregroundStyle(Theme.inkSoft)
             }
@@ -53,6 +38,7 @@ struct HomeIntro: View {
 }
 
 struct ContinueStrip: View {
+    var compact = true
     @Environment(AppModel.self) private var model
     var body: some View {
         if let c = model.homeStrip {
@@ -62,19 +48,23 @@ struct ContinueStrip: View {
                 model.go(.reader(pieceID: c.piece.id, fragment: nil))
                 model.nextReaderAtTop = false
             } label: {
-                VStack(alignment: .leading, spacing: 5) {
+                let axis = compact ? AnyLayout(VStackLayout(alignment: .leading, spacing: 5)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 16))
+                axis {
                     SmallCapsLabel(text: Words.continueReading)
-                    Text(c.piece.title).font(Theme.serif(17)).foregroundStyle(Theme.ink).multilineTextAlignment(.leading)
-                    if !c.isNext {
-                        GeometryReader { g in
-                            ZStack(alignment: .leading) {
-                                Rectangle().fill(Theme.hair)
-                                Rectangle().fill(Theme.ink).frame(width: g.size.width * c.progress)
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(c.piece.title).font(Theme.serif(17)).foregroundStyle(Theme.ink).multilineTextAlignment(.leading)
+                        if !c.isNext {
+                            GeometryReader { g in
+                                ZStack(alignment: .leading) {
+                                    Rectangle().fill(Theme.hair)
+                                    Rectangle().fill(Theme.ink).frame(width: g.size.width * c.progress)
+                                }
                             }
+                            .frame(height: 2)
+                            .accessibilityHidden(true)
                         }
-                        .frame(height: 2)
-                        .accessibilityHidden(true)
                     }
+                    .fixedSize(horizontal: !compact, vertical: true)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 12)
@@ -97,45 +87,51 @@ func monthLine(_ d: PieceDate?) -> String? {
     return "\(months[d.month - 1]) \(d.year)"
 }
 
-/// The open card, on a phone and beside the iPad's list: the drawing, the title, the words, and one line with the date,
-/// the minutes and Read at its right end (the owner, 22 December 2026; Read had a line of its own before).
-/// The whole card is one button: a tap anywhere on it opens the piece, and under a finger all of it turns grey, the
-/// drawing too. A finger that scrolls Home opens nothing.
+/// The selected card keeps its place. Selecting it again folds it. Read enters the article.
 struct OpenCardPanel: View {
     @Environment(AppModel.self) private var model
     var card: HomeCard
     var titleSize: CGFloat = 26
-    /// The drawing's largest height, where the introduction stands over the card: Read then stays on the screen.
+    var horizontal = false
     var drawingHeight: CGFloat = .infinity
-    /// The height the whole card may take, on a phone; none beside the iPad's list, where the card scrolls by itself.
     var room: CGFloat = .infinity
-    /// The card's own margins, which take the tap and the grey too.
     var margins = EdgeInsets()
-    var corner: CGFloat = 0
-    /// The drags of the list the card stands in.
     var drag: DragGuard
-    @State private var pressed = false
+    var close: () -> Void
     /// Goes up with each tap: the chevron beside Read moves once.
     @State private var plays = 0
 
     var body: some View {
         let art = model.homeArt.card(for: card.piece.url)
-        DrawingOverWords(room: room - margins.top - margins.bottom) {
-            VStack(alignment: .leading, spacing: 0) { drawing(art) }
-            VStack(alignment: .leading, spacing: 0) { words(art) }.fixedSize(horizontal: false, vertical: true)
+        Group {
+            if horizontal {
+                HStack(alignment: .top, spacing: 18) {
+                    drawingButton(art)
+                    wordsColumn(art)
+                }
+            } else {
+                DrawingOverWords(room: room - margins.top - margins.bottom) {
+                    VStack(alignment: .leading, spacing: 0) { drawingButton(art) }
+                    wordsColumn(art)
+                }
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(margins)
-        .overlay {
-            RoundedRectangle(cornerRadius: corner).fill(Theme.ink.opacity(pressed ? 0.07 : 0))
-                .animation(.easeOut(duration: 0.12), value: pressed)
-                .allowsHitTesting(false).accessibilityHidden(true)
+    }
+
+    private func wordsColumn(_ art: HomeArt.Card?) -> some View {
+        VStack(alignment: .leading, spacing: 0) { words(art) }
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func drawingButton(_ art: HomeArt.Card?) -> some View {
+        Button { drag.tap { close() } } label: {
+            drawing(art).contentShape(Rectangle())
         }
-        .overlay {
-            Button { drag.tap { open() } } label: { Color.clear.contentShape(Rectangle()) }
-                .buttonStyle(PressTold(pressed: $pressed))
-                .accessibilityHidden(true)
-        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Words.close)
+        .accessibilityIdentifier("card-close")
     }
 
     @ViewBuilder private func drawing(_ art: HomeArt.Card?) -> some View {
@@ -152,24 +148,23 @@ struct OpenCardPanel: View {
     }
 
     @ViewBuilder private func words(_ art: HomeArt.Card?) -> some View {
-        // The title and Read stay controls for VoiceOver, a keyboard and Voice Control; a finger meets the button
-        // that lies over the whole card.
-        Button { open() } label: {
+        Button { drag.tap { close() } } label: {
             Text(openTitle(art))
-                .padding(.top, titleSize * 0.875)
+                .padding(.top, horizontal ? 0 : titleSize * 0.875)
                 .padding(.bottom, titleSize * 0.375)
                 .frame(minHeight: 44).contentShape(Rectangle())
         }
             .buttonStyle(.plain).multilineTextAlignment(.leading)
-            .accessibilityIdentifier(card.opensGallery ? Words.openGallery : Words.read)
+            .accessibilityIdentifier("open-card-title")
             .font(Theme.serif(titleSize, relativeTo: .title2))
             .lineSpacing(titleSize * 0.12)
             .foregroundStyle(Theme.red)
-            .accessibilityAddTraits([.isHeader, .isLink])
+            .accessibilityAddTraits(.isHeader)
             .modifier(OpeningWords())
         if let line = card.piece.card?.line ?? card.piece.description {
             Text(line).font(Theme.serif(16)).lineSpacing(16 * 0.6 - 4).foregroundStyle(Theme.inkSoft)
                 .accessibilityIdentifier("open-card-line")
+                .contentShape(Rectangle()).onTapGesture { drag.tap { close() } }
                 .modifier(OpeningWords())
         }
         foot(art).padding(.top, 10).modifier(OpeningWords())
@@ -199,11 +194,11 @@ struct OpenCardPanel: View {
     }
 
     private var wayIn: some View {
-        Button { open() } label: {
+        Button { drag.tap { open() } } label: {
             HStack(spacing: 4) {
                 Text(card.opensGallery ? Words.openGallery : Words.read).font(Theme.sans(17, weight: .semibold))
                 MovingInk("am-chevron-right", size: 16, plays: plays)
-            }
+            }.frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .foregroundStyle(Theme.ink)
@@ -306,14 +301,6 @@ private struct OpeningWords: ViewModifier {
     }
 }
 
-/// Tells the view around a button when a finger is on it.
-private struct PressTold: ButtonStyle {
-    @Binding var pressed: Bool
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label.onChange(of: configuration.isPressed) { _, down in pressed = down }
-    }
-}
-
 /// A band's closed title as the website sets it (its own breaks for cards 7 and 12).
 func closedTitle(_ card: HomeCard, _ art: HomeArt.Card?) -> String {
     if card.opensGallery { return card.piece.title }
@@ -334,6 +321,7 @@ struct BandRow: View {
     var height: CGFloat
     var sliceWidth: CGFloat
     var titleSize: CGFloat
+    var numbered = false
     var isOpen = false
     /// First paint: the slice is drawn from the top down once `unrolled` turns true, after `unrollDelay`.
     var unrolled = true
@@ -376,14 +364,23 @@ struct BandRow: View {
 
     private func words(_ art: HomeArt.Card?) -> some View {
         HStack(alignment: .top, spacing: 0) {
-            Text(closedTitle(card, art)).padding(.leading, 12)
-                .font(Theme.serif(titleSize).leading(.tight))
-                .foregroundStyle(isOpen ? Theme.red : Theme.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.vertical, 10)
-                .padding(.trailing, 10)
-                .accessibilityIdentifier("band-title-\(card.number)")
+            if numbered {
+                Text(card.number).font(Theme.serif(titleSize)).frame(width: 42)
+            }
+            VStack(alignment: .leading, spacing: 3) {
+                Text(closedTitle(card, art))
+                    .font(Theme.serif(titleSize).leading(.tight))
+                    .foregroundStyle(isOpen ? Theme.red : Theme.ink)
+                    .accessibilityIdentifier("band-title-\(card.number)")
+                if numbered, let date = art?.when ?? monthLine(card.piece.date) {
+                    SmallCapsLabel(text: date)
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 10)
+            .padding(.leading, numbered ? 0 : 12)
+            .padding(.trailing, 10)
         }
         .fixedSize(horizontal: false, vertical: true)
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
@@ -405,7 +402,7 @@ struct BandRow: View {
         .fixedSize()
         .hidden()
         .accessibilityHidden(true)
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { wordsFloor = $0 + 13 }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { wordsFloor = $0 + (numbered ? 43 : 13) }
     }
 
     private func slice(_ art: HomeArt.Card?, rowHeight: CGFloat, width sliceWidth: CGFloat) -> some View {
@@ -579,94 +576,180 @@ func sliceWidth(_ card: HomeCard, rowWidth: CGFloat, band: CGFloat, pr: Double, 
     return min(band * CGFloat(pr), max(0, rowWidth - minWords))
 }
 
-// MARK: - Phones: the website's bands, opening in place
+// MARK: - One Home, with a single selection and a separate, explicit preference
 
-struct HomeBands: View {
+private struct SpringHome: View {
     @Environment(AppModel.self) private var model
-    var cards: [HomeCard]
-    var width: CGFloat
-    /// The part of the screen the list has between the bar and the tab bar.
-    var height: CGFloat
-    @State private var open: String?
-    @AppStorage("introDismissed") private var introDismissed = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// First paint: the slices unroll from the top, one after another (the website's hm-unroll).
+    @Environment(\.dynamicTypeSize) private var typeSize
+    let cards: [HomeCard]
+    let width: CGFloat
+    let height: CGFloat
+    @AppStorage("introDismissed") private var introDismissed = false
     @State private var unrolled = false
     @State private var drag = DragGuard()
     @State private var list = ListHandle()
 
-    var bandHeight: CGFloat { CGFloat(model.homeArt.bandHeight(width: Double(width))) }
+    private var open: String? { cards.first { $0.id == model.openHomeCard }?.id }
+    private var tucked: Bool { introDismissed || open != nil }
+    private var bandHeight: CGFloat { model.homeArt.bandHeight(width: width) }
+    private var layout: HomeGeometry {
+        HomeGeometry(width: width, height: height, count: cards.count, largeText: typeSize > .large,
+                     tucked: tucked, selected: open != nil)
+    }
 
     var body: some View {
+        Group {
+            if layout.columns {
+                VStack(spacing: 0) {
+                    TabOfflineNotice()
+                    ContinueStrip(compact: false)
+                    GeometryReader { g in
+                        shelf(height: max(380, g.size.height))
+                    }
+                }
+                .padding(.horizontal, layout.margin)
+                .padding(.vertical, 16)
+            } else {
+                rows
+            }
+        }
+        .onAppear { unrolled = true }
+        .onChange(of: model.backToTop) { _, r in
+            guard r.tab == .home else { return }
+            if r.collapse { model.openHomeCard = nil }
+            model.homeTopCard = nil
+            if !layout.columns {
+                list.go(to: .top, reduceMotion ? .atOnce : r.collapse ? .withACard : .usual) { model.homeTopCard = nil }
+            }
+        }
+    }
+
+    private func introduction(side: Bool) -> some View {
+        HomeIntro(copy: model.index?.home ?? .fallback, large: side,
+                  headingSize: height >= 760 && width >= 700 && layout.introduction >= 340 ? 40 : 26)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, side ? 18 : 10)
+            .padding(.vertical, 16)
+            .overlay(alignment: .topTrailing) {
+                Button { introDismissed = true } label: {
+                    ZStack {
+                        ForEach([-45, 45], id: \.self) { angle in
+                            Capsule().fill(Theme.red).frame(width: 20, height: 1.5).rotationEffect(.degrees(Double(angle)))
+                        }
+                    }
+                    .frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .padding(.trailing, side ? 6 : 0).padding(.top, side ? 6 : 10)
+                .accessibilityLabel(Words.close)
+                .accessibilityIdentifier("intro-close")
+            }
+    }
+
+    private func tab(side: Bool) -> some View {
+        IntroductionTab(side: side) {
+            model.openHomeCard = nil
+            model.homeTopCard = nil
+            introDismissed = false
+            if !side { list.go(to: .top, .atOnce) }
+        }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+    }
+
+    private var rows: some View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     Color.clear.frame(height: 0).id(BackToTop.anchor)
                     TabOfflineNotice()
-                    if !introDismissed {
-                        HStack(alignment: .top) {
-                            HomeIntro(copy: model.index?.home ?? .fallback)
-                            Button { introDismissed = true } label: {
-                                InkIcon("am-close", size: 24).frame(width: 44, height: 44).contentShape(Rectangle())   // tester A10
-                            }
-                                .frame(width: 44, height: 44)
-                                .accessibilityLabel(Words.close)
-                                .accessibilityIdentifier("intro-close")
-                        }
-                        .padding(.horizontal, Layout.side)
-                        .padding(.top, 16)
-                    }
-                    ContinueStrip().padding(.horizontal, Layout.side)
-                    if !introDismissed {
-                        // The mock's hairline between the introduction and the bands.
-                        Rectangle().fill(Theme.hair).frame(height: 1)
-                            .padding(.horizontal, Layout.side).padding(.top, 18)
+                    ContinueStrip(compact: width < 740 || typeSize > .large).padding(.horizontal, width < 600 ? Layout.side : layout.margin)
+                    if tucked {
+                        tab(side: false).padding(.leading, layout.margin + 18).padding(.top, 8)
+                    } else {
+                        introduction(side: false).padding(.horizontal, layout.margin)
                     }
                     VStack(spacing: 0) {
                         ForEach(Array(cards.enumerated()), id: \.element.id) { i, card in
                             VStack(spacing: 0) {
                                 if i > 0 { Rectangle().fill(Theme.hair).frame(height: 1) }
                                 if open == card.id {
-                                    OpenBand(card: card, drag: drag, room: height).transition(openTransition)
+                                    expanded(card, room: height, side: false).transition(openTransition)
                                 } else {
                                     closedBand(card, index: i).transition(closedTransition)
                                 }
                             }
-                            // A card that opens moves with its place in the list, as the bands do. Without this it stood at
-                            // its last place at once, and the bands slid over its picture.
-                            .geometryGroup()
-                            .id(card.id)
-                            .listRow(card.id)
+                            .geometryGroup().id(card.id).listRow(card.id)
                         }
                     }
                     .scrollTargetLayout()
-                    .background(Theme.paper)
-                    .clipShape(RoundedRectangle(cornerRadius: 13))
-                    .overlay(RoundedRectangle(cornerRadius: 13).stroke(Theme.hair, lineWidth: 1))
-                    .padding(.horizontal, 12)
-                    .padding(.top, 12)
+                    .paperDeck()
+                    .padding(.horizontal, layout.margin)
                     .padding(.bottom, 24)
                 }
-                .watchesDrags(drag)
-                .knownTo(list)
+                .watchesDrags(drag).knownTo(list)
             }
             .modifier(NoteHomeTop(cards: cards, list: list))
-            .onAppear {
-                // Back to the band that was at the top before the layout changed (a turn of the phone, a relaunch).
-                if let top = model.homeTopCard { DispatchQueue.main.async { if model.homeTopCard == top { proxy.scrollTo(top, anchor: .top) } } }
-            }
-            .onChange(of: model.backToTop) { _, r in
-                guard r.tab == .home else { return }
-                // The logo: every card closed, and the top. A tap on Home when Home is shown: back to the introduction (review S-29).
-                if r.collapse { withAnimation(reduceMotion ? nil : Theme.change(HomeMotion.open)) { open = nil } }
-                model.homeTopCard = nil
-                list.go(to: .top, reduceMotion ? .atOnce : r.collapse ? .withACard : .usual) { model.homeTopCard = nil }
+            .task(id: width) {
+                guard let id = model.homeTopCard ?? open else { return }
+                await Task.yield()
+                if !Task.isCancelled && id == (model.homeTopCard ?? open) { proxy.scrollTo(id, anchor: .top) }
             }
         }
-        .onAppear {
-            open = model.openHomeCard
-            if !unrolled { unrolled = true }
+    }
+
+    private func shelf(height: CGFloat) -> some View {
+        let size = layout
+        return HStack(alignment: .top, spacing: 0) {
+            if tucked { tab(side: true).padding(.top, 33) }
+            HStack(spacing: 0) {
+                if !tucked {
+                    ScrollView {
+                        introduction(side: true).frame(minHeight: height)
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
+                    .frame(width: size.introduction)
+                }
+                ForEach(cards) { card in
+                    Group {
+                        if card.id == open {
+                            ScrollView {
+                                expanded(card, room: height, side: true).frame(minHeight: height)
+                            }
+                            .scrollBounceBehavior(.basedOnSize)
+                            .frame(width: size.expanded)
+                        } else {
+                            Button { toggle(card) } label: {
+                                BookSpine(card: card, width: size.book, height: height)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("band-\(card.number)")
+                        }
+                    }
+                    .overlay(alignment: .leading) { Rectangle().fill(Theme.hair).frame(width: 1).allowsHitTesting(false) }
+                }
+            }
+            .frame(height: height)
+            .paperDeck()
         }
+        .watchesDrags(drag)
+    }
+
+    private func expanded(_ card: HomeCard, room: CGFloat, side: Bool) -> some View {
+        let short = !side && height < 450 && width >= 600
+        let pad: CGFloat = side ? 22 : 16
+        return OpenCardPanel(card: card, titleSize: short ? 22 : 26, horizontal: short,
+                             drawingHeight: side ? room * 0.58 : short ? height * 0.64 : min(510, height * 0.52),
+                             room: room, margins: EdgeInsets(top: width >= 600 ? 32 : 16, leading: pad, bottom: 16, trailing: pad),
+                             drag: drag, close: { toggle(card) })
+            .overlay(alignment: .top) { Rectangle().fill(Theme.red).frame(height: 2).allowsHitTesting(false) }
+            .overlay(alignment: .topLeading) {
+                if width >= 600 {
+                    Text(card.number).font(Theme.serif(22)).foregroundStyle(Theme.red)
+                        .frame(height: 44).padding(.top, 6).padding(.leading, 12)
+                        .allowsHitTesting(false)
+                }
+            }
     }
 
     /// The card opens with its picture there and its words after; closing, it goes at once, inside its shrinking place.
@@ -682,141 +765,30 @@ struct HomeBands: View {
     }
 
     private func closedBand(_ card: HomeCard, index i: Int) -> some View {
-        let slice: CGFloat = sliceWidth(card, rowWidth: width - 24, band: bandHeight,
-                                        pr: model.homeArt.pr, pr1: model.homeArt.pr1, minWords: 140)
-        // The website's closed title: clamp(.77rem, 4.1vw, .94rem) at its phone size of 17 px (index.html `.c-title`).
-        let title: CGFloat = max(13.09, min(width * 0.041, 15.98))
-        return BandRow(card: card, height: bandHeight, sliceWidth: slice, titleSize: title,
-                       unrolled: unrolled || reduceMotion, unrollDelay: HomeMotion.unrollDelay(index: i), rowWidth: width - 24)
-            .onTapGesture { toggle(card) }
+        let slice = sliceWidth(card, rowWidth: layout.deck, band: bandHeight,
+                               pr: model.homeArt.pr, pr1: model.homeArt.pr1, minWords: width >= 600 ? 280 : 140)
+        let title = width >= 600 ? 21 : max(13.09, min(width * 0.041, 15.98))
+        return Button { toggle(card) } label: {
+            BandRow(card: card, height: bandHeight, sliceWidth: slice, titleSize: title, numbered: width >= 600,
+                    unrolled: unrolled || reduceMotion, unrollDelay: HomeMotion.unrollDelay(index: i), rowWidth: layout.deck)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("band-\(card.number)")
     }
 
-    /// A tap on a closed band opens it (700 ms on the website's curve; a close starts 120 ms late). Reduce Motion:
-    /// at once, with no travel.
-    func toggle(_ card: HomeCard) {
-        let closing = open == card.id, id = card.id, noted = id == cards.first?.id ? nil : id
-        if reduceMotion {
-            open = closing ? nil : id
-            model.openHomeCard = open
-            // Once the page has its new length.
-            list.go(to: .row(id), .atOnce, after: 0.05)
-            // The page has just changed its length, so NoteHomeTop does not take the jump for a move.
-            model.homeTopCard = noted
-            return
+    private func toggle(_ card: HomeCard) {
+        let id = card.id, closing = open == id
+        let destination = closing ? nil : id
+        withAnimation(reduceMotion ? nil : Theme.change(HomeMotion.open)) {
+            model.openHomeCard = destination
         }
-        let change = Theme.change(HomeMotion.open)
-        model.openHomeCard = closing ? nil : id
-        if closing {
-            withAnimation(change.delay(HomeMotion.closeDelay)) { open = nil }
-        } else {
-            withAnimation(change) { open = id }
-            // As on the website: the scroll goes with the opening. It starts a moment later, once the new layout (one card closing, another
-            // opening) is laid out. A list is no longer than it is at that moment, and a card low in it has its place at the top of the screen
-            // only once it has all of its height: the way goes on until then.
-            list.go(to: .row(id), .withACard, after: 0.05) { if open == id { model.homeTopCard = noted } }
+        let top = id == cards.first?.id ? nil : id
+        model.homeTopCard = top
+        if !layout.columns {
+            list.go(to: .row(id), reduceMotion ? .atOnce : .withACard, after: 0.05) {
+                if open == destination { model.homeTopCard = top }
+            }
         }
-    }
-}
-
-// MARK: - 600 and up: the list at the left, the open card beside it
-
-struct HomeSplit: View {
-    @Environment(AppModel.self) private var model
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.dynamicTypeSize) private var typeSize
-    var cards: [HomeCard]
-    var width: CGFloat
-    var height: CGFloat
-    @State private var open: String?
-    /// How often the logo has closed the card: the side beside the list starts at its top again each time.
-    @State private var closed = 0
-    @State private var drag = DragGuard()
-    @State private var list = ListHandle()
-    /// How far the open card's grey reaches past its words.
-    private let reach: CGFloat = 12
-
-    var body: some View {
-        let listWidth = width >= 1000 ? min(520, width * 0.4) : min(400, max(300, width * 0.42))
-        let band = CGFloat(width >= 1000 ? Layout.wideBandHeight : Layout.splitBandHeight)
-        // Room for the introduction and a card: every iPad. A phone on its side has the introduction alone until a
-        // card is chosen, and the chosen card alone after.
-        let roomy = height >= 700
-        // The introduction stays over the card the reader chooses where both fit (an iPad held upright).
-        let bothFit = height >= 1000 && typeSize <= .xLarge
-        let shown = cards.first { $0.id == open } ?? (roomy ? cards.first : nil)
-        HStack(alignment: .top, spacing: 28 - reach) {
-            ScrollViewReader { proxy in
-            ScrollView {
-                Color.clear.frame(height: 0).id(BackToTop.anchor)
-                TabOfflineNotice()
-                VStack(spacing: 0) {
-                    ForEach(Array(cards.enumerated()), id: \.element.id) { i, card in
-                        if i > 0 { Rectangle().fill(Theme.hair).frame(height: 1) }
-                        BandRow(card: card, height: band,
-                                sliceWidth: sliceWidth(card, rowWidth: listWidth, band: band,
-                                                       pr: Layout.splitPicturePerBand, pr1: Layout.splitGalleryPicturePerBand, minWords: 112),
-                                titleSize: width >= 1000 ? 18 : 15.75, isOpen: shown?.id == card.id, rowWidth: listWidth)
-                            .onTapGesture {
-                                guard open != card.id else { return }
-                                model.openHomeCard = card.id
-                                if reduceMotion { open = card.id } else { withAnimation(Theme.change()) { open = card.id } }   // S-17
-                            }
-                            .id(card.id)
-                            .listRow(card.id)
-                    }
-                }
-                .scrollTargetLayout()
-                .clipShape(RoundedRectangle(cornerRadius: 13))
-                .overlay(RoundedRectangle(cornerRadius: 13).stroke(Theme.hair, lineWidth: 1))
-                .padding(.top, 16)
-                .padding(.bottom, 24)
-                .knownTo(list)
-            }
-            .modifier(NoteHomeTop(cards: cards, list: list))
-            .onAppear { if let top = model.homeTopCard { DispatchQueue.main.async { if model.homeTopCard == top { proxy.scrollTo(top, anchor: .top) } } } }
-            .onChange(of: model.backToTop) { _, r in
-                // The logo: no card chosen, the introduction beside the list, both at their tops.
-                // Reselecting Home scrolls the list but leaves the chosen card open.
-                guard r.tab == .home else { return }
-                if r.collapse { withAnimation(reduceMotion ? nil : Theme.change()) { open = nil; closed += 1 } }
-                model.homeTopCard = nil
-                list.go(to: .top, reduceMotion ? .atOnce : r.collapse ? .withACard : .usual) { model.homeTopCard = nil }
-            }
-            }
-            .frame(width: listWidth)
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    if open == nil || bothFit {
-                        HomeIntro(copy: model.index?.home ?? .fallback, large: true)
-                            .accessibilityElement(children: .contain)
-                            .accessibilityIdentifier("home-intro")
-                    }
-                    ContinueStrip()
-                    if let shown {
-                        OpenCardPanel(card: shown, titleSize: 30, drawingHeight: open == nil || bothFit ? 330 : .infinity,
-                                      margins: EdgeInsets(top: reach, leading: reach, bottom: reach, trailing: reach), corner: 10, drag: drag)
-                            .padding(-reach)
-                    }
-                }
-                .watchesDrags(drag)
-                .frame(maxWidth: 640, alignment: .leading)
-                .padding(.horizontal, reach)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, 22)
-                .padding(.bottom, 24)
-            }
-            // Each selection needs a fresh viewport, not just a new panel inside a
-            // scrolled viewport. Keep the list and the current card stable on Back.
-            .background(Theme.paper)      // one card at a time, also in the frame where they change places
-            .id("\(open ?? "") \(closed)")
-            // The side before goes at once. Removed with no transition of its own, its words stood under the new ones for the
-            // whole change.
-            .transition(reduceMotion ? .identity : .asymmetric(insertion: AnyTransition(CardOpening(from: nil)),
-                                                               removal: AnyTransition.opacity.animation(.linear(duration: 0.01))))
-        }
-        .padding(.leading, 16)
-        .padding(.trailing, 28 - reach)
-        .onAppear { open = model.openHomeCard }
     }
 }
 
@@ -875,19 +847,6 @@ struct Lamp: View {
 }
 
 /// The mock's open band: the red line over it, its number in red, then the open card.
-struct OpenBand: View {
-    var card: HomeCard
-    var drag: DragGuard
-    /// The height of the list's window: a taller card has a smaller drawing, so that Read is on the screen with it.
-    var room: CGFloat
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Rectangle().fill(Theme.red).frame(height: 2)
-            OpenCardPanel(card: card, titleSize: 26, room: room - 3, margins: EdgeInsets(top: 14, leading: 16, bottom: 20, trailing: 16), drag: drag)
-        }
-    }
-}
-
 /// Notes which band is at the top of a Home list, for a turn of the phone and a relaunch (A04, C-21). It only notes;
 /// it never drives the scroll, so nothing fights the opening of a card (review S-10). Band 1 at the top is noted as
 /// the top itself, so the introduction and Continue reading come back with it (review S-09).
