@@ -45,7 +45,7 @@ final class DuetFilm {
     }
     private func close(_ web: Bool, _ n: Int, columns: Bool) -> String {
         if !web { let l = app.buttons["bar-title"].firstMatch; guard l.exists else { return "NO LOGO" }; let f = l.frame; let a = now; pt(false, CGPoint(x: f.midX, y: f.midY)).press(forDuration: 0.06); return "logo \(a) to \(now)" }
-        if columns { let a = now; pt(true, CGPoint(x: Double(W.width) * 0.12, y: Double(W.height) * 0.72)).press(forDuration: 0.06); return "beside the cards \(a) to \(now)" }
+        if columns { let a = now; pt(true, CGPoint(x: Double(W.width) * 0.12, y: Double(W.height) * 0.3)).press(forDuration: 0.06); return "beside the cards \(a) to \(now)" }
         guard let f = band(true, n) else { return "NO BAND" }
         if f.midY < 110 { drag(true, Double(f.midX), Double(W.height) * 0.3, 190) }
         guard let g = band(true, n) else { return "NO BAND" }
