@@ -64,5 +64,9 @@ def turnedhome(phone=False):
     for i in "123": a+=[{"do":"dragel","id":b,"dy":-.25,"name":"homelist","settle":1.5,"shot":False},SH("home-down") if i=="1" else w.WAIT(.1),HAS("h%s-down"%i,id=b),tab("Home",settle=2.2),HAS("h%s-again"%i,id=b)]
     return a+[w.T("bt",id="band-2",wait=2,settle=2.5,**Q),SH("home-card"),HAS("h-intro-card",has="Getting to know"),HAS("h-read-card",id="open-card-read"),w.T("logo",id="bar-title",wait=3,settle=2,**Q),SH("home-logo"),HAS("h-intro-logo",has="Getting to know")]
 P["gaps"]=[{"pro":[ROT("left")]+turnedhome(True),"ipad":[ROT("left")]+turnedhome(),"mini":[ROT("left")]+turnedhome(),"duo":[DUO(180),ROT("left")]+turnedhome()},{"pro":gaps(False,True),"ipad":gaps(True),"mini":gaps(True),"duo":[DUO(180)]+gaps(True)}]
+FILM=lambda n: [{"do":"film","name":n,"settle":.5,"shot":False}]
+CUT=[{"do":"cut","name":"cut","settle":.5,"shot":False}]
+first=lambda n: [w.FRESH]+FILM(n)+[w.LAUNCH("open",settle=9,shot=False)]+CUT+[SH("home")]   # does Home draw its slices from the top down as it first shows?
+P["film"]=[{"pro":first("film-pro"),"ipad":first("film-ipad"),"mini":first("film-mini")}]
 P["end"]=[{"end":[]}]
 if __name__=="__main__": write(P[sys.argv[1]],sys.argv[2])
