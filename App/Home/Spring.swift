@@ -13,19 +13,16 @@ struct IntroductionTab: View {
                     if !side { dots }
                     SmallCapsLabel(text: "Introduction", color: Theme.ink)
                         .fixedSize()
-                    if side { dots.rotationEffect(.degrees(90)) }
+                    if side { dots.frame(width: 4).rotationEffect(.degrees(90)) }
                 }
                 .padding(.horizontal, 23)
                 .padding(.top, 6)
                 .frame(minWidth: 162, minHeight: 44)
-                .background {
+                .background(alignment: .bottom) {
                     Shoulder().fill(Theme.paper)
-                    Shoulder().stroke(Theme.hair, lineWidth: 1)
-                }
-                .overlay(alignment: .bottom) {
-                    // Cover only the seam between the two shoulders.
                     Rectangle().fill(Theme.paper).frame(height: 2)
-                        .padding(.horizontal, 1).offset(y: 1)
+                        .padding(.horizontal, 1).offset(y: 1.5)
+                    Shoulder().stroke(Theme.hair, lineWidth: 1)
                 }
                 .rotationEffect(.degrees(side ? -90 : 0))
             }
@@ -64,14 +61,14 @@ struct IntroductionTab: View {
                 CGPoint(x: x, y: y)
             }
             var p = Path()
-            p.move(to: pt(0,44))
-            p.addQuadCurve(to: pt(7,37), control: pt(7,44))
+            p.move(to: pt(0,44.5))
+            p.addQuadCurve(to: pt(7,37), control: pt(7,44.5))
             p.addLine(to: pt(7,16))
             p.addQuadCurve(to: pt(17,6), control: pt(7,6))
             p.addLine(to: pt(end-17,6))
             p.addQuadCurve(to: pt(end-7,16), control: pt(end-7,6))
             p.addLine(to: pt(end-7,37))
-            p.addQuadCurve(to: pt(end,44), control: pt(end-7,44))
+            p.addQuadCurve(to: pt(end,44.5), control: pt(end-7,44.5))
             return p
         }
     }
