@@ -1,0 +1,35 @@
+# Duet, walk 26: a mouse pointer over the website's Home, in the engine of Safari on GitHub's rented Mac. Runs only on a push to duet/app26 that changes .github/duet/hover.txt.
+name: duet-hover26
+on:
+  push:
+    branches: ['duet/app26']
+    paths: ['.github/duet/hover.txt']
+permissions:
+  contents: read
+jobs:
+  walk:
+    name: Walk
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - run: |
+          git init -q . && git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
+          mkdir -p .duet/w hover/round-1/mac; git init -q .duet/site && ( cd .duet/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git e738d3e57e59a2661ff88809dd710eda83aa821d && git checkout -q FETCH_HEAD )
+          for p in "com.apple.universalaccess reduceMotion" "com.apple.Accessibility ReduceMotionEnabled"; do defaults write $p -bool false || true; done; killall cfprefsd || true; notifyutil -p com.apple.accessibility.cache.reduce.motion; sleep 1
+          swiftc -swift-version 5 -O .github/duet/hoverfilm.swift -o .duet/hoverfilm
+          echo fast > .duet/w/net; nohup python3 -I .github/duet/site.py 49400 "$PWD/.duet/site" "$PWD/.duet/w" > /dev/null 2>&1 &
+          sleep 2; perl -e 'alarm shift; exec @ARGV' 400 .duet/hoverfilm 49400 "$PWD/hover/round-1/mac" | tee hover/round-1/mac/log.txt; ls hover/round-1/mac; du -sh hover
+          mkdir -p seal; tar -C hover -czf r.tgz round-1 && openssl smime -encrypt -aes256 -binary -outform DER -in r.tgz -out r.sealed .github/duet/lists.pem && split -b 40m r.sealed seal/sealed-
+      - uses: actions/upload-artifact@v7
+        with: { name: round-1, path: seal, retention-days: 1 }
+  publish:
+    name: Publish what is sealed
+    runs-on: ubuntu-24.04
+    needs: walk
+    timeout-minutes: 15
+    permissions: { contents: write, actions: read }
+    env: { REPO: "${{ github.repository }}", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - run: |
+          git init -q src && cd src && git fetch -q --depth 1 "https://github.com/$REPO.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
+          python3 -m pip install -q pillow imageio-ffmpeg; cd ..; python3 -u src/.github/duet/publish.py "$GITHUB_RUN_ID" --once
