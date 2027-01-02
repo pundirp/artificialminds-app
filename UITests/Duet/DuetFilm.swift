@@ -80,7 +80,8 @@ final class DuetFilm {
             return "tapped Home at " + out.joined(separator: ", ")
         case "f-card":
             let n = Int(num(s, "n", 1)), next = Int(num(s, "next", 0)), secs = num(s, "secs", 62), lo = num(s, "lo", 0.2), hi = num(s, "hi", 0.66)
-            guard var f = reach(web, n, lo, hi) else { return "NOT FOUND band \(n)" }
+            if web && !columns { for _ in 0..<2 { if let o = openNow(true) { _ = close(true, o, columns: false); nap(1.5) } } }
+            guard var f = reach(web, n, lo, hi) else { return "NOT FOUND band \(n)" }; nap(0.8)
             let got = film(name); t0 = Date(); if !got.hasPrefix("ok") { say("      NO FILM \(got)") }
             nap(num(s, "rest", 2))
             f = band(web, n) ?? f
@@ -94,6 +95,7 @@ final class DuetFilm {
                 if let g = band(web, next), g.midY > W.height * 0.1, g.midY < W.height * (web ? 0.88 : W.width > 700 ? 0.97 : 0.88) { f = g } else if let g = reach(web, next, 0.25, 0.8) { f = g; log += " (scrolled)" } else { log += "; NEXT NOT FOUND" }
                 log += "; next card \(next) finger \(now)"
                 pt(web, CGPoint(x: web && !columns ? Double(f.minX) + Double(f.width) * 0.3 : Double(f.midX), y: f.midY)).press(forDuration: 0.06); log += " to \(now)"; last = next
+                if web && !columns { nap(0.9); if let g = band(true, next), g.height > 58 { log += "; a second tap \(now)"; pt(true, CGPoint(x: Double(g.minX) + Double(g.width) * 0.3, y: g.midY)).press(forDuration: 0.06); log += " to \(now)" } }
                 nap(num(s, "after", 3))
             }
             log += "; closed by " + close(web, last, columns: columns); nap(2)
