@@ -1,13 +1,9 @@
 import SwiftUI
 import AMCore
 
-/// The four tabs (Home, Latest, Gallery, Experiments), Settings and Search in the top bar, and the
-/// reader, the picture viewer and an experiment over them. Under 1000 points a tab bar; from 1000
-/// the system's sidebar-adaptable tab view gives the rail and the sidebar (mock round 8).
+/// Phones keep the tab bar. Other windows use the same destinations through the Menu.
 struct RootView: View {
     @Environment(AppModel.self) private var model
-    /// The system's text size, read outside the tabs (TabBarTextCap).
-    @Environment(\.dynamicTypeSize) private var typeSize
     // Only Back from the reader reuses the last link. A tab notice supplies its own destination.
     @State private var settingsLink: SettingsView.Page?
     @State private var settingsReturn: SettingsView.Page?
@@ -21,7 +17,7 @@ struct RootView: View {
             case .ready where TestSwitch.plainTabs:
                 PlainTabsProbe()
             case .ready:
-                tabs.environment(\.settingsDestination, $settingsReturn)
+                destinations.environment(\.settingsDestination, $settingsReturn)
             case .loadingName:
                 FirstLaunchView(needsConnection: false)
             case .firstVisitNeedsConnection:
@@ -107,7 +103,7 @@ struct RootView: View {
         .onAppear {
             model.trace("root view appeared")
             _ = Keyboard.shared                // it listens from the start
-            if let t = LastPlace.read(LastPlace.tab).flatMap(AppTab.init(rawValue:)) { model.tab = t }
+            if let t = LastPlace.read(LastPlace.tab).flatMap(AppTab.init(rawValue:)) { model.tab = t == .latest && !model.usesPhoneTabs ? .home : t }
             if model.openHomeCard == nil { model.openHomeCard = LastPlace.read(LastPlace.homeOpen) }
             if model.homeTopCard == nil { model.homeTopCard = LastPlace.read(LastPlace.homeTop) }
         }
@@ -116,6 +112,25 @@ struct RootView: View {
         .onChange(of: model.openScreenKey) { _, k in
             LastPlace.save(k, LastPlace.openScreen)   // step 4, F18
             model.trace("screen saved for a quit: \(k ?? "none")")
+        }
+    }
+
+    private var home: some View {
+        TabScreen { HomeView() }
+            .environment(\.isHomeTab, true)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { Opening.shared.place(home: $0) }
+            .tint(Theme.ink)
+    }
+
+    @ViewBuilder private var destinations: some View {
+        if model.usesPhoneTabs {
+            tabs
+        } else {
+            switch model.tab {
+            case .home, .latest: home
+            case .gallery: TabScreen { GalleryView() }.tint(Theme.ink)
+            case .experiments: TabScreen { ExperimentsView() }.tint(Theme.ink)
+            }
         }
     }
 
@@ -132,59 +147,20 @@ struct RootView: View {
         })
         return TabView(selection: selection) {
             Tab(value: AppTab.home) {
-                TabScreen { HomeView() }
-                    .environment(\.isHomeTab, true)
-                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { Opening.shared.place(home: $0) }
-                    .tint(Theme.ink).modifier(TabText(size: typeSize))
+                home
             } label: { AppTabLabel(title: Words.Tab.home, icon: "am-home", selected: model.tab == .home) }
             Tab(value: AppTab.latest) {
-                TabScreen { LatestView() }.tint(Theme.ink).modifier(TabText(size: typeSize))
+                TabScreen { LatestView() }.tint(Theme.ink)
             } label: { AppTabLabel(title: Words.Tab.latest, icon: "am-latest", selected: model.tab == .latest) }
             Tab(value: AppTab.gallery) {
-                TabScreen { GalleryView() }.tint(Theme.ink).modifier(TabText(size: typeSize))
+                TabScreen { GalleryView() }.tint(Theme.ink)
             } label: { AppTabLabel(title: Words.Tab.gallery, icon: "am-gallery", selected: model.tab == .gallery) }
             Tab(value: AppTab.experiments) {
-                TabScreen { ExperimentsView() }.tint(Theme.ink).modifier(TabText(size: typeSize))
+                TabScreen { ExperimentsView() }.tint(Theme.ink)
             } label: { AppTabLabel(title: Words.Tab.experiments, icon: "am-experiments", selected: model.tab == .experiments) }
         }
-        .tabViewStyle(.sidebarAdaptable)
         .tint(Theme.red)
     }
-}
-
-/// The iPad's floating bar grows its names with the system's text until the last tab, Experiments, goes behind an arrow
-/// (Duet's item 13, on the iPad mini). The names stay at the usual size there; everything in the tab keeps the reader's.
-private struct TabText: ViewModifier {
-    var size: DynamicTypeSize
-    func body(content: Content) -> some View {
-        if UIDevice.current.userInterfaceIdiom == .pad {
-            content.background(TabBarTextCap(size: size).frame(width: 0, height: 0).accessibilityHidden(true))
-                .environment(\.dynamicTypeSize, size)
-        } else {
-            content
-        }
-    }
-}
-
-/// Holds the text size of the tab view controller above it, which draws the bar, at the usual size or under.
-private struct TabBarTextCap: UIViewControllerRepresentable {
-    var size: DynamicTypeSize
-
-    final class Finder: UIViewController {
-        var large = false { didSet { apply() } }
-        override func didMove(toParent parent: UIViewController?) { super.didMove(toParent: parent); apply() }
-        override func viewIsAppearing(_ animated: Bool) { super.viewIsAppearing(animated); apply() }
-        private func apply() {
-            guard let tabs = tabBarController else { return }
-            if large { tabs.traitOverrides.preferredContentSizeCategory = .large }
-            else if tabs.traitOverrides.contains(UITraitPreferredContentSizeCategory.self) {
-                tabs.traitOverrides.remove(UITraitPreferredContentSizeCategory.self)
-            }
-        }
-    }
-
-    func makeUIViewController(context: Context) -> Finder { Finder() }
-    func updateUIViewController(_ finder: Finder, context: Context) { finder.large = size > .large }
 }
 
 extension EnvironmentValues {
@@ -293,7 +269,6 @@ struct PlainTabsProbe: View {
             Tab(Words.Tab.gallery, systemImage: "photo") { Text(Words.Tab.gallery) }
             Tab(Words.Tab.experiments, systemImage: "flask") { Text(Words.Tab.experiments) }
         }
-        .tabViewStyle(.sidebarAdaptable)
         .accessibilityIdentifier("plain-tabs")
     }
 }

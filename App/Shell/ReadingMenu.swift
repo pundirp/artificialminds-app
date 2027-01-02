@@ -158,6 +158,9 @@ struct ReadingBar: View {
         let offersTop = top      // read here, so that the sheet never opens with the answer of the time before
         HStack(spacing: 0) {
             if let back, arrow { BarBack(action: back) }
+            else if back == nil && !model.usesPhoneTabs && model.tab != .home {
+                BarBack { model.tab = .home }
+            }
             BarLogo(label: back == nil ? Words.appName : Words.Tab.home, identifier: back == nil ? "bar-title" : "reader-home")
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // the logo stays a label at the largest text
                 .padding(.leading, back == nil ? 0 : arrow ? 12 : 14)        // the same 16 points from the edge as on the tabs

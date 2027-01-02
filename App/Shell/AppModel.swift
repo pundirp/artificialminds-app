@@ -81,6 +81,8 @@ final class AppModel {
     }
 
     // Navigation
+    // Device family stays constant through a fold, rotation or window resize.
+    let usesPhoneTabs = UIDevice.current.userInterfaceIdiom == .phone && !ProcessInfo.processInfo.isiOSAppOnMac
     var tab: AppTab = .home
     var readerPath: [ReaderTarget] = [] { didSet { readerMoved(from: oldValue) } }
     /// Continue reading counts the time an essay is on screen (PlaceBook), so it is told when a page closes, when
@@ -1121,7 +1123,7 @@ final class AppModel {
         }
         switch route {
         case .home: closeCovers(); tab = .home
-        case .latest: closeCovers(); tab = .latest
+        case .latest: closeCovers(); tab = usesPhoneTabs ? .latest : .home
         case .gallery:
             closeCovers()
             tab = .gallery
