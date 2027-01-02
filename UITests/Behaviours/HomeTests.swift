@@ -2,7 +2,7 @@ import XCTest
 
 final class HomeTests: FingerCase {
     /// A tap on a closed card opens it in its place and closes the one that was open, also when three are tapped within a second.
-    /// A tap on its words opens the essay, and a swipe back returns to the card, still open.
+    /// Read opens the essay, and a swipe back returns to the card, still open.
     func testACardOpensAndItsWordsOpenTheEssay() {
         launch()
         let essay = Essay.talkingMachine, all = cards()
@@ -135,31 +135,72 @@ final class HomeTests: FingerCase {
         XCTAssertTrue(titles.allSatisfy { $0.label.count > 3 }, "each card has its title: \(titles.map(\.label))")
         XCTAssertFalse(any("open-card-read").exists, "Home starts without an extra panel")
         XCTAssertGreaterThanOrEqual(min(close.frame.width, close.frame.height), 43.5, "Close is a finger's size")
-        let tab = any("intro-restore")
+        let tab = any("intro-restore"), menuItem = any("menu-introduction")
+        func checkMenu(hidden: Bool, restore: Bool = false) {
+            openMenu()
+            XCTAssertFalse(app.buttons["Close introduction"].exists, "only the X dismisses")
+            if !isPad && hidden {
+                appears(menuItem, "Show introduction in the phone menu")
+                XCTAssertEqual(menuItem.label, "Show introduction")
+                XCTAssertGreaterThanOrEqual(menuItem.frame.height, 43.5)
+            } else {
+                XCTAssertFalse(menuItem.exists, "no redundant introduction action")
+            }
+            if restore {
+                tap(menuItem, "Show introduction")
+                goes(menuItem, "the menu after restoring")
+            } else { closeMenu() }
+        }
+        func checkHidden(_ when: String) {
+            XCTAssertFalse(words.exists, "the introduction is hidden " + when)
+            if isPad {
+                appears(tab, "the folder " + when)
+                XCTAssertGreaterThanOrEqual(min(tab.frame.width, tab.frame.height), 43.5)
+            } else {
+                XCTAssertFalse(tab.exists, "no phone folder " + when)
+                XCTAssertTrue(self.tab("Home").exists, "the phone keeps Home " + when)
+            }
+        }
+        func restore() {
+            if isPad {
+                bring(tab, "the folder on the deck")
+                tap(tab, "restore from the folder")
+            } else {
+                checkMenu(hidden: true, restore: true)
+            }
+        }
+        checkMenu(hidden: false)
         // The fresh launch sets a command-line default. Exercise durable writes without that override.
         launch(.keeping)
-        if tab.exists { tap(tab, "restore the introduction before testing Close") }
+        if !close.exists { restore() }
         appears(close, "Close before explicit dismissal")
         tap(close, "Close beside the introduction")
         goes(words, "the introduction, after Close")
-        appears(tab, "the way back after Close")
-        XCTAssertGreaterThanOrEqual(min(tab.frame.width, tab.frame.height), 43.5)
+        checkHidden("after Close")
+        checkMenu(hidden: true)
         turn(.landscapeLeft)
-        appears(tab, "the tab after a turn")
-        XCTAssertFalse(words.exists, "turning does not reset Close")
+        checkHidden("after a turn")
+        checkMenu(hidden: true)
         turn(.portrait)
         launch(.keeping)
-        appears(tab, "the tab after restarting")
-        XCTAssertFalse(words.exists, "the introduction stays closed at the next start")
-        tap(tab, "restore the introduction")
+        checkHidden("after restarting")
+        restore()
         appears(words, "the restored introduction")
         goes(tab, "the tab while the introduction is open")
+        checkMenu(hidden: false)
         launch(.keeping)
         appears(words, "the explicit restoration survives a restart")
         openCard(.likelyStory)
         goes(words, "an open card temporarily tucks the introduction away")
-        bring(tab, "the tab beside the open deck")
-        tap(tab, "restore and close the card")
+        let drawing = any("card-close")
+        bring(drawing, "the open illustration")
+        tap(drawing, "fold without explicitly restoring")
+        appears(words, "folding restores the reader's preference")
+        launch(.keeping)
+        appears(words, "automatic tuck did not write a dismissal")
+        openCard(.likelyStory)
+        checkHidden("while reading a preview")
+        restore()
         appears(words, "the introduction after restoring from an article")
         goes(any("open-card-read"), "restoring closes the article")
     }
@@ -167,6 +208,7 @@ final class HomeTests: FingerCase {
     /// A turn and the turn back leave Home where it stood. A switched card replaces the previous one in place.
     func testHomeStandsWhereItWasAfterATurn() throws {
         launch()
+        let all = cards()
         openCard(.likelyStory)
         let list = any("band-3")
         if isPad { drag(-0.3 * readable.height, x: list.frame.midX) } else { drag(-0.7 * readable.height) }
@@ -184,7 +226,6 @@ final class HomeTests: FingerCase {
             return try aPhoneKeepsItsPlaceTurnAfterTurn()
         }
         appears(readOfCard(.likelyStory), "the open article survives both turns")
-        let all = cards().union(["band-5"])
         openCard(.talkingMachine)
         goes(readOfCard(.likelyStory), "the previous card after switching")
         oneCardIsOpen(of: all, "after switching to another article")
@@ -288,7 +329,8 @@ final class HomeTests: FingerCase {
             say("round \(round), \(way), delay \(visit.delay) ms, low card \(visit.low != nil), first \(topCard())")
             if byTab, let low = visit.low {
                 appears(readOfCard(low), "reselecting Home preserves the open card")
-                XCTAssertTrue(isInReach(any("intro-restore")), "the tab comes back to the top")
+                XCTAssertFalse(any("intro-restore").exists, "no folder on phones")
+                XCTAssertTrue(isInReach(any("band-1")), "the first band comes back to the top")
                 tap(app.buttons["bar-title"].firstMatch, "fold the card with the logo")
             }
             until("round \(round), \(way): the introduction is at its original height after turning there and back") {

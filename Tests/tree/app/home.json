@@ -14,7 +14,7 @@
       "tests": [
         {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/HomeTests/testALowCardOpensWholeAndInSight", "places": ["iPhone SE"]} ] },
     { "id": "home-introduction",
-      "says": "The introduction remembers dismissal and restoration across turns and restarts. Every piece has its card and title.",
+      "says": "The introduction remembers dismissal and restoration across turns and restarts. Restore from the Home menu on phones and from the folder on tablets. Every piece has its card and title.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/HomeTests/testAFirstVisitHasTheIntroductionUntilItIsClosed", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "home-turn-on-the-way",

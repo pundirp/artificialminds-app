@@ -73,24 +73,63 @@ final class ComingBackTests: FingerCase {
         return Set(everything().filter { $0.id.hasPrefix(prefix) && part.contains($0.middle) }.map(\.id))
     }
 
+    private func restored(_ name: String) -> Bool {
+        if !isPad { return tab(name).exists && tab(name).isSelected }
+        guard !app.tabBars.firstMatch.exists else { return false }
+        switch name {
+        case "Gallery": return any("reader-back").exists && (any("gallery-today").exists || !inSight("gallery-loaded-").isEmpty)
+        case "Experiments": return any("reader-back").exists && !inSight("experiment-").isEmpty
+        default: return any("band-1").exists && !any("reader-back").exists
+        }
+    }
+
+    private func galleryTop() {
+        if isPad {
+            let menu = openMenu()
+            let top = any("menu-top")
+            bring(top, "Top of page", in: menu)
+            tap(top, "Top of page")
+        } else {
+            tap(tab("Gallery"), "the Gallery tab once more")
+        }
+    }
+
     /// After a quit each tab comes back at the pictures or rows that were in sight, drawn at once. So do Latest and the Gallery after a look at
     /// another tab.
     func testATabComesBackWhereItWasLeft() {
         launch(.keeping, [Self.namedPictures])
-        for (name, prefix) in [("Latest", "latest-"), ("Gallery", "gallery-loaded-"), ("Experiments", "experiment-")] {
-            goTo(name)
+        let lists = [("Latest", "latest-"), ("Gallery", "gallery-loaded-"), ("Experiments", "experiment-")]
+        for (name, prefix) in lists {
+            if isPad && name != "Gallery" {
+                // Simulate a saved destination from the four-tab build before the upgrade.
+                launch(.comingBack, [Self.namedPictures, "-lastTab", name.lowercased()])
+                until("the saved destination for " + name, within: Self.patienceAtStart) { restored(name) }
+                if name == "Latest" {
+                    homeIsFresh("retired Latest opens Home")
+                    continue
+                }
+            } else {
+                goTo(name)
+            }
             settledLook(readable)
             let top = inSight(prefix)
             drag(-0.7 * readable.height)
             settledLook(readable)
             let before = inSight(prefix)
             quitAndComeBack([Self.namedPictures])
-            until("the \(name) tab is back", within: Self.patienceAtStart) { tab(name).exists && tab(name).isSelected }
+            until("the \(name) tab is back", within: Self.patienceAtStart) { restored(name) }
             XCTAssertTrue(comes(within: 1.5) { look(readable).ink > 0.03 }, "\(name) is drawn as soon as it is there")
             until("\(name) shows what it showed, \(before.sorted())") { before.intersection(inSight(prefix)).count * 2 >= before.count }
             say("\(name): \(before.count) things in sight before the quit, \(top.intersection(before).count) of them at its top")
         }
-        for (name, prefix) in [("Latest", "latest-"), ("Gallery", "gallery-loaded-")] {
+        if isPad { goTo("Home") }
+        for (name, prefix) in lists.prefix(2) {
+            if isPad && name == "Latest" {
+                openEssay(.likelyStory)
+                leaveTheReader()
+                appears(any("band-1"), "Home under the article from the Menu")
+                continue
+            }
             goTo(name)
             flick()
             flick()
@@ -112,16 +151,16 @@ final class ComingBackTests: FingerCase {
         flick()
         settledLook(readable)
         XCTAssertFalse(isInReach(app.buttons["gallery-today"].firstMatch), "the Gallery is far down")
-        tap(tab("Gallery"), "the Gallery tab once more")
+        galleryTop()
         let today = app.buttons["gallery-today"].firstMatch
         until("the Gallery is at its top") { isInReach(today) }
         quitAndComeBack()
-        until("the Gallery tab is back", within: Self.patienceAtStart) { tab("Gallery").exists && tab("Gallery").isSelected }
+        until("the Gallery tab is back", within: Self.patienceAtStart) { restored("Gallery") }
         sleep(3)                             // a late scroll to the old row can follow the first picture
         XCTAssertTrue(isInReach(today), "a list that was sent to its top comes back at its top")
         goTo("Home")
         quitAndComeBack()
-        until("Home is back", within: Self.patienceAtStart) { tab("Home").exists && tab("Home").isSelected }
+        until("Home is back", within: Self.patienceAtStart) { restored("Home") }
         sleep(3)
         // Until a reader closes it, the introduction stands over the first card.
         XCTAssertTrue(isInReach(any("intro-close")) || isInReach(any("band-1")), "Home comes back at its top")
@@ -141,7 +180,7 @@ final class ComingBackTests: FingerCase {
         turn(.landscapeLeft)
         until("the thumbnail of picture 50 is in sight after a turn too") { isInReach(far) }
         turn(.portrait)
-        tap(tab("Gallery"), "the Gallery tab once more")
+        galleryTop()
         until("the Gallery is at its top") { isInReach(app.buttons["gallery-today"].firstMatch) }
 
         guard let (tile, _, _) = openAPicture() else { return }
@@ -158,7 +197,7 @@ final class ComingBackTests: FingerCase {
         XCTAssertEqual(pictureName, tile.label, "the picture that was tapped last")
         closeThePicture()
         quitAndComeBack()
-        until("the Gallery tab is back", within: Self.patienceAtStart) { tab("Gallery").exists && tab("Gallery").isSelected }
+        until("the Gallery tab is back", within: Self.patienceAtStart) { restored("Gallery") }
         sleep(3)
         XCTAssertFalse(any("viewer-close").exists, "a picture that was closed stays closed")
 
@@ -168,6 +207,6 @@ final class ComingBackTests: FingerCase {
         quitAndComeBack()
         articleShown("About, after a quit", within: Self.patienceAtStart)
         leaveTheReader()
-        XCTAssertTrue(tab("Gallery").isSelected, "with the Gallery under it")
+        XCTAssertTrue(restored("Gallery"), "with the Gallery under it")
     }
 }

@@ -33,6 +33,20 @@ extension FingerCase {
     }
 
     func goTo(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
+        if isPad && name == "Gallery" {
+            let area = openMenu(file: file, line: line)
+            let tile = app.buttons["tile-1"].firstMatch
+            bring(tile, "Gallery in the Menu", in: area, file: file, line: line)
+            tap(tile, "Gallery in the Menu", file: file, line: line)
+            goes(tile, "the Menu after choosing Gallery", file: file, line: line)
+            appears(any("reader-back"), "Gallery back arrow", file: file, line: line)
+            return
+        }
+        if isPad && name == "Home" {
+            tap(any("bar-title"), "the Home logo", file: file, line: line)
+            appears(any("band-1"), "Home after the logo", file: file, line: line)
+            return
+        }
         tap(tab(name), "the \(name) tab", file: file, line: line)
         until("the \(name) tab is chosen", file: file, line: line) { tab(name).isSelected }
     }
@@ -45,6 +59,7 @@ extension FingerCase {
 
     /// Opens an essay from its row in Latest.
     func openEssay(_ essay: Essay, file: StaticString = #filePath, line: UInt = #line) {
+        if isPad { return openFromTheMenu(essay, file: file, line: line) }
         goTo("Latest", file: file, line: line)
         let row = app.buttons["latest-" + essay.id].firstMatch, what = "\(essay.title) in Latest"
         bring(row, what, file: file, line: line)
@@ -55,9 +70,11 @@ extension FingerCase {
     /// Opens an experiment from its row and returns where the row stood.
     @discardableResult
     func openExperiment(_ id: String, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
-        goTo("Experiments", file: file, line: line)
-        let row = app.buttons["experiment-" + id].firstMatch
-        let stood = bring(row, "the experiment \(id) in its list", file: file, line: line)
+        let area: CGRect?
+        if isPad { area = openMenu(file: file, line: line) }
+        else { goTo("Experiments", file: file, line: line); area = nil }
+        let row = app.buttons[(isPad ? "menu-" : "experiment-") + id].firstMatch
+        let stood = bring(row, "the experiment \(id) in its list", in: area, file: file, line: line)
         tap(row, "the experiment \(id)", file: file, line: line)
         let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'experiment-trace' AND label CONTAINS 'cover lifted'")).firstMatch
         appears(shown, "the page of the experiment \(id)", within: Self.patience, file: file, line: line)

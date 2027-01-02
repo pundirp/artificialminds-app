@@ -65,7 +65,7 @@ final class MenuTests: FingerCase {
 
     /// The Menu's rows over the articles, from the top down.
     private func actions() -> [Seen] {
-        let ids = ["menu-top", "menu-contents", "menu-map", "menu-about", "menu-still-point", "menu-settings"]
+        let ids = ["menu-introduction", "menu-top", "menu-contents", "menu-map", "menu-about", "menu-still-point", "menu-settings"]
         return everything().filter { $0.type == .button && ids.contains($0.id) }.sorted { $0.frame.minY < $1.frame.minY }
     }
 
@@ -105,7 +105,8 @@ final class MenuTests: FingerCase {
     func testTheRowsAreThoseOfThePageUnderTheMenu() {
         launch()
         let always = ["Full site map", "About Artificial Minds", "Settings"]
-        checkActions(always, over: "Home")
+        let home = isPad ? always : ["Show introduction"] + always
+        checkActions(home, over: "Home")
         closeMenu()
         openEssay(.law)
         drag(-0.4 * readable.height)
@@ -126,7 +127,7 @@ final class MenuTests: FingerCase {
         tap(app.readerLogo, "the logo")
         goes(app.readerLogo, "the page, after a tap on the logo")
         readPastOneScreen()
-        checkActions(always, over: "Home far down, which has no way to its top here")
+        checkActions(home, over: "Home far down, which has no way to its top here")
         closeMenu()
         goTo("Gallery")
         settledLook(readable)
@@ -378,7 +379,7 @@ final class MenuTests: FingerCase {
         }
         appears(app.buttons["tile-1"].firstMatch, "the cards, when the field is empty again")
         XCTAssertTrue(app.keyboards.firstMatch.exists, "the keyboard is still up")
-        XCTAssertEqual(actions().map(\.label), ["Full site map", "About Artificial Minds", "Settings"])
+        XCTAssertEqual(actions().map(\.label), (isPad ? [] : ["Show introduction"]) + ["Full site map", "About Artificial Minds", "Settings"])
         tap(app.buttons["menu-map"].firstMatch, "Full site map, with the keyboard up")
         appears(app.buttons["menu-articles"].firstMatch, "the whole site map")
         goes(app.keyboards.firstMatch, "the keyboard over the site map")

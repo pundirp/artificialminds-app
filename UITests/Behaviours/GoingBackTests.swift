@@ -49,19 +49,28 @@ final class GoingBackTests: FingerCase {
         leaveTheReader()
 
         openEssay(.likelyStory)
-        theArrowIsThere("in an essay from Latest")
+        if isPad { theLogoStandsAlone("in an essay from the Home menu") }
+        else { theArrowIsThere("in an essay from Latest") }
         openFromTheMenu(.law)
         tap(arrowBack, "the arrow")
         until("the first essay is back") { isPage(.likelyStory) }
-        tap(arrowBack, "the arrow once more")
+        if isPad { tap(app.readerLogo, "the logo back to Home") }
+        else { tap(arrowBack, "the arrow once more") }
         goes(app.readerLogo, "the essay, after the second tap")
-        XCTAssertTrue(tab("Latest").isSelected && isInReach(app.buttons["latest-" + Essay.likelyStory.id].firstMatch), "Latest, at the row")
+        if isPad { homeIsFresh("Home after the nested articles") }
+        else { XCTAssertTrue(tab("Latest").isSelected && isInReach(app.buttons["latest-" + Essay.likelyStory.id].firstMatch), "Latest, at the row") }
 
         openExperiment("mirror-search")
-        theArrowIsThere("in an experiment")
-        tap(arrowBack, "the arrow")
+        if isPad {
+            theLogoStandsAlone("in an experiment from Home")
+            tap(app.readerLogo, "the experiment logo")
+        } else {
+            theArrowIsThere("in an experiment")
+            tap(arrowBack, "the arrow")
+        }
         goes(app.readerLogo, "the experiment, after the arrow")
-        XCTAssertTrue(tab("Experiments").isSelected, "the list of experiments")
+        if isPad { homeIsFresh("Home after the experiment") }
+        else { XCTAssertTrue(tab("Experiments").isSelected, "the list of experiments") }
 
         let field = searchInFull(for: "toddler"), row = found("search-row")
         tap(row, "the first result")
