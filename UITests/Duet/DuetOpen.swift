@@ -127,6 +127,10 @@ final class DuetOpen {
             guard let t0 = begin(id, filmed: filmed) else { return "NO ICON after \(k - 1)" }
             wait(t0, d); let a = clock - t0
             switch how {
+            case "thing", "thingtwo":   // the open Duo: XCTest finds the thing itself under the white and taps its middle
+                let a = s["aim"] as? String ?? "", e = ours.buttons[a].firstMatch, m = e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)), g = clock
+                m.tap(); let one = clock - g
+                if how == "thingtwo" { m.tap(); say(String(format: "      the first tap took %.2f s, both %.2f s", one, clock - g)) }
             case "two" where (s["apart"] as? Bool) ?? false:   // each touch an event of its own
                 let h = NSClassFromString("AMDuetFinger") as? NSObject.Type, go = clock
                 _ = h?.perform(NSSelectorFromString("fingers:side:"), with: [[[0.0, qx, qy], [0.05, qx, qy]]] as NSArray, with: NSNumber(value: 1))

@@ -1,37 +1,20 @@
 {
-"max": [
-{"do": "launch", "name": "hm-open", "args": [], "settle": 3},
-{"do": "root", "name": "root", "shot": false, "settle": 0.8},
-{"do": "root", "name": "root", "shot": false, "settle": 0.8},
-{"do": "tap", "name": "h", "label": "Home", "type": "button", "settle": 1.5, "shot": false},
-{"do": "o-ready", "name": "ready"},
-{"do": "o-switches", "name": "trace", "to": "-uiTesting -uiTestingForce OPENING"},
-{"do": "o-touch", "name": "midcont", "y": 0.5, "times": [3.3, 3.5, 3.7, 3.9], "how": "two", "apart": true, "n": 8},
-{"do": "o-touch", "name": "lowcard", "y": 0.75, "times": [3.3, 3.5, 3.7, 3.9], "how": "two", "apart": true, "n": 8},
-{"do": "o-switches", "name": "plain"}
-],
 "duo": [
 {"do": "launch", "name": "hm-open", "args": [], "settle": 3},
 {"do": "root", "name": "root", "shot": false, "settle": 0.8},
 {"do": "root", "name": "root", "shot": false, "settle": 0.8},
 {"do": "tap", "name": "h", "label": "Home", "type": "button", "settle": 1.5, "shot": false},
 {"do": "o-ready", "name": "ready"},
-{"do": "host", "what": "display", "to": "1", "name": "display-1", "settle": 1.2, "shot": false},
+{"do": "duo", "degrees": 180, "name": "hinge-180", "settle": 1.5, "shot": true},
+{"do": "host", "what": "display", "to": "3", "name": "display-3", "settle": 1.2, "shot": false},
+{"do": "o-touch", "name": "atrest", "y": 0.5, "times": [8], "how": "thing", "aim": "continue-reading", "n": 2, "secs": 10.5},
+{"do": "o-touch", "name": "read", "y": 0.5, "times": [3.2, 3.35, 3.5, 3.6, 3.7, 3.85, 4.0, 4.1, 4.25, 4.4], "how": "thing", "aim": "continue-reading"},
+{"do": "o-touch", "name": "card", "y": 0.5, "times": [3.2, 3.5, 3.8, 4.1], "how": "thing", "aim": "band-3", "n": 5},
 {"do": "o-switches", "name": "trace", "to": "-uiTesting -uiTestingForce OPENING"},
-{"do": "o-touch", "name": "read", "y": 0.5, "times": [3.3, 3.5, 3.7, 3.9], "how": "two", "apart": true, "aim": "continue-reading", "n": 8},
-{"do": "o-touch", "name": "tab", "y": 0.5, "times": [3.3, 3.5, 3.7, 3.9], "how": "two", "apart": true, "aim": "Latest", "n": 4},
+{"do": "o-touch", "name": "lift", "y": 0.5, "times": [4.6], "how": "thing", "aim": "Latest", "lift": 2280, "n": 7},
+{"do": "o-touch", "name": "tworead", "y": 0.5, "times": [3.3, 3.6, 3.9], "how": "thingtwo", "aim": "continue-reading", "n": 6},
 {"do": "o-switches", "name": "plain"},
+{"do": "duo", "degrees": 0, "name": "hinge-0", "settle": 1.5, "shot": true},
 {"do": "host", "what": "display", "to": "any", "name": "display-any", "settle": 1.2, "shot": false}
-],
-"mini": [
-{"do": "launch", "name": "hm-open", "args": [], "settle": 3},
-{"do": "root", "name": "root", "shot": false, "settle": 0.8},
-{"do": "root", "name": "root", "shot": false, "settle": 0.8},
-{"do": "tap", "name": "h", "label": "Home", "type": "button", "settle": 1.5, "shot": false},
-{"do": "o-ready", "name": "ready"},
-{"do": "o-switches", "name": "trace", "to": "-uiTesting -uiTestingForce OPENING"},
-{"do": "o-touch", "name": "read", "y": 0.5, "times": [3.3, 3.5, 3.7, 3.9], "how": "two", "apart": true, "aim": "continue-reading", "n": 8},
-{"do": "o-touch", "name": "card", "y": 0.5, "times": [3.3, 3.5, 3.7, 3.9], "how": "two", "apart": true, "aim": "band-8", "n": 4},
-{"do": "o-switches", "name": "plain"}
 ]
 }
