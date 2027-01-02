@@ -24,5 +24,5 @@ P["four"]=[{"max":HM()+PROOF(),"se":HM()+PROOF()}]
 AP=lambda nm,**k: T(nm,how="two",apart=True,times=[3.3,3.5,3.7,3.9],**k)
 P["five"]=[{"max":HM()+[TRACE,AP("midcont",n=8),AP("lowcard",y=.75,n=8),PLAIN],"duo":HM()+[D1,TRACE,AP("read",aim="continue-reading",n=8),AP("tab",aim="Latest",n=4),PLAIN,DA],"mini":HM()+[TRACE,AP("read",aim="continue-reading",n=8),AP("card",aim="band-8",n=4),PLAIN]}]
 TH=lambda nm,a,how="thing",**k: T(nm,how=how,aim=a,**k)
-P["six"]=[{"duo":HM()+[DUO(180),D3,TH("atrest","continue-reading",times=[8],n=2,secs=10.5),TH("read","continue-reading"),TH("card","band-3",times=[3.2,3.5,3.8,4.1],n=5),TRACE,TH("lift","Latest",lift=2280,n=7,times=[4.6]),TH("tworead","continue-reading","thingtwo",times=[3.3,3.6,3.9],n=6),PLAIN,DUO(0),DA]}]
+P["six"]=[{"duo":HM()+[D1,GO("warm",2),w.LAUNCH("again",settle=3),DUO(180),D3,READY(),TH("atrest","continue-reading",times=[8],n=1,secs=10.5),TH("read","continue-reading"),TH("card","band-3",times=[3.2,3.5,3.8,4.1],n=5),TRACE,TH("lift","Latest",lift=2280,n=7,times=[4.6]),TH("tworead","continue-reading","thingtwo",times=[3.3,3.6,3.9],n=6),PLAIN,DUO(0),DA]}]
 if __name__=="__main__": write(P[sys.argv[1]],sys.argv[2])
