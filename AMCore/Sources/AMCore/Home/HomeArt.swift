@@ -120,14 +120,15 @@ public struct SlicePlacement: Sendable, Equatable {
 }
 
 public enum SliceFrame {
-    /// The website's `frameB(w, h, nw, nh, sub, ink, cover, fill)`, the rest pose only, line for line.
+    /// The website's `frameB(w, h, nw, nh, sub, ink, cover, fill)`, with the ink bounds recalculated at each endpoint.
     public static func band(w: Double, h: Double, nw: Double, nh: Double, sub: [Double]?, ink: [Double]?,
-                            cover: Bool, fill: Bool) -> SlicePlacement {
+                            cover: Bool, fill: Bool, hover: Bool = false) -> SlicePlacement {
         let sub = sub ?? [0, 0, 1, 1], ink = ink ?? [0, 0, 1, 1]
         let sw = (sub[2] - sub[0]) * nw, sh = (sub[3] - sub[1]) * nh
         var sMin = cover ? max(w / nw, h / nh) : 0
         if fill { sMin = max(sMin, w / ((ink[2] - ink[0]) * nw), h / ((ink[3] - ink[1]) * nh)) }
-        let s = max(fill ? max(h / sh, w / sw) : min(h / sh, w / sw), sMin)
+        let rest = max(fill ? max(h / sh, w / sw) : min(h / sh, w / sw), sMin)
+        let s = hover ? max(rest * 0.706, sMin) : rest
         let cx0 = (sub[0] + sub[2]) / 2, cy0 = (sub[1] + sub[3]) / 2
         // An empty window (0 wide or high, as during layout) gives scale 0: the window then holds the whole
         // picture, so centre it rather than divide by zero into NaN.
@@ -138,19 +139,19 @@ public enum SliceFrame {
     }
 
     /// A band's single picture (kinds one, pair, layers), as the website's `bandFrame`.
-    public static func single(_ card: HomeArt.Card, w: Double, h: Double) -> SlicePlacement? {
+    public static func single(_ card: HomeArt.Card, w: Double, h: Double, hover: Bool = false) -> SlicePlacement? {
         guard let p = card.pics.first else { return nil }
         let f = card.frame
         let ss = f?.ss
-        return band(w: w, h: h, nw: p.width, nh: p.height, sub: ss ?? f?.bs, ink: f?.bink ?? f?.ink, cover: false, fill: ss != nil)
+        return band(w: w, h: h, nw: p.width, nh: p.height, sub: ss ?? f?.bs, ink: f?.bink ?? f?.ink, cover: false, fill: ss != nil, hover: hover)
     }
 
     /// One cell of the gallery card's six.
-    public static func cell(_ card: HomeArt.Card, index i: Int, w: Double, h: Double) -> SlicePlacement? {
+    public static func cell(_ card: HomeArt.Card, index i: Int, w: Double, h: Double, hover: Bool = false) -> SlicePlacement? {
         guard i < card.pics.count else { return nil }
         let p = card.pics[i], f = i < card.frames.count ? card.frames[i] : nil
         let ss = f?.ss
-        return band(w: w, h: h, nw: p.width, nh: p.height, sub: ss ?? f?.bs, ink: [0, 0, 1, 1], cover: true, fill: ss != nil)
+        return band(w: w, h: h, nw: p.width, nh: p.height, sub: ss ?? f?.bs, ink: [0, 0, 1, 1], cover: true, fill: ss != nil, hover: hover)
     }
 
     static func clamp(_ x: Double, _ lo: Double, _ hi: Double) -> Double { min(hi, max(lo, x)) }

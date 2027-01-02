@@ -35,4 +35,39 @@ final class HomeArtTests: XCTestCase {
             XCTAssertEqual(p!.y, v["y"] as! Double, accuracy: 1e-6, "card \(n)")
         }
     }
+
+    func testShippingCropsAndPointerEndpoints() throws {
+        let file = StarterTests.starter.appendingPathComponent("home-art.json")
+        let cards = try HomeArt.decode(Data(contentsOf: file)).cards
+        XCTAssertEqual(cards.map(\.number), Array(1...12))
+        for card in cards {
+            let cells = card.kind == .mosaic ? 6 : 1
+            for i in 0..<cells {
+                let rest = try XCTUnwrap(SliceFrame.book(card, index: i, w: 62, h: 240 / Double(cells)))
+                let out = try XCTUnwrap(SliceFrame.book(card, index: i, w: 62, h: 240 / Double(cells), hover: true))
+                XCTAssertTrue(out.x.isFinite && out.y.isFinite)
+                XCTAssertGreaterThanOrEqual(out.width, 62 - 1e-8)
+                XCTAssertLessThanOrEqual(out.scale, rest.scale)
+                if cells == 6 {
+                    XCTAssertEqual(out.scale * 1.3, rest.scale, accuracy: 1e-8)
+                    let tile = try XCTUnwrap(SliceFrame.cell(card, index: i, w: 32, h: 68, hover: true))
+                    XCTAssertGreaterThanOrEqual(tile.width, 32 - 1e-8)
+                    XCTAssertGreaterThanOrEqual(tile.height, 68 - 1e-8)
+                }
+            }
+        }
+        // Law and Attention once shipped without their subject boxes.
+        let law = try XCTUnwrap(cards.first { $0.number == 3 })
+        let attention = try XCTUnwrap(cards.first { $0.number == 8 })
+        XCTAssertEqual(law.frame?.ss, [0, 0.02, 1, 0.754])
+        XCTAssertEqual(attention.frame?.ss, [0.06, 0.02, 0.826, 0.62])
+        let lawOut = try XCTUnwrap(SliceFrame.book(law, w: 62, h: 400, hover: true))
+        XCTAssertEqual(lawOut.width, 62 / 0.14 * 0.4235, accuracy: 1e-6)
+        let toddler = try XCTUnwrap(cards.first { $0.number == 4 })
+        let band = try XCTUnwrap(SliceFrame.single(toddler, w: 136, h: 70))
+        let out = try XCTUnwrap(SliceFrame.single(toddler, w: 136, h: 70, hover: true))
+        XCTAssertEqual(out.scale, band.scale * 0.706, accuracy: 1e-8)
+        XCTAssertLessThanOrEqual(out.x + out.width * 0.053, 1e-6)
+        XCTAssertGreaterThanOrEqual(out.x + out.width * 0.535, 136 - 1e-6)
+    }
 }

@@ -1,7 +1,7 @@
 /// The website's vertical subjects are different from its horizontal band crops.
 /// Coordinates are fractions of the original illustration, in home-art card order.
 public extension SliceFrame {
-    static func book(_ card: HomeArt.Card, index: Int = 0, w: Double, h: Double) -> SlicePlacement? {
+    static func book(_ card: HomeArt.Card, index: Int = 0, w: Double, h: Double, hover: Bool = false) -> SlicePlacement? {
         guard card.pics.indices.contains(index), w > 0, h > 0 else { return nil }
         let pic = card.pics[index], nw = pic.width, nh = pic.height
         let n = card.number
@@ -16,7 +16,11 @@ public extension SliceFrame {
             ]
             guard tiles.indices.contains(index) else { return nil }
             let t = tiles[index]
-            let s = 1.3 * max(w / ((t[2]-t[0])*nw), h / ((t[3]-t[1])*nh))
+            let cover = max(w / ((t[2]-t[0])*nw), h / ((t[3]-t[1])*nh))
+            if hover {
+                return place(cover, (w - cover*(t[0]+t[2])*nw)/2, (h - cover*(t[1]+t[3])*nh)/2)
+            }
+            let s = 1.3 * cover
             return place(s, clamp(w/2 - s*t[4]*nw, w - s*t[2]*nw, -s*t[0]*nw),
                          clamp(h/2 - s*t[5]*nh, h - s*t[3]*nh, -s*t[1]*nh))
         }
@@ -28,7 +32,7 @@ public extension SliceFrame {
             10: [0.7249,0.2629,0.8702,0.8506], 11: [0.560,0.060,0.760,0.900],
             12: [0.170,0.340,0.330,0.960]
         ]
-        guard let v = subjects[n] else { return single(card, w: w, h: h) }
+        guard let v = subjects[n] else { return single(card, w: w, h: h, hover: hover) }
         let ink = card.frame?.ink ?? [0,0,1,1]
         let iw = ink[2] - ink[0], ih = ink[3] - ink[1]
         guard iw > 0, ih > 0 else { return nil }
@@ -36,8 +40,13 @@ public extension SliceFrame {
         let cx = clamp((v[0]+v[2])/2, ink[0]+w/(2*base*nw), ink[2]-w/(2*base*nw))
         let half = h/(2*base*nh)
         let cy = 2*half >= ih ? (ink[1]+ink[3])/2 : clamp((v[1]+v[3])/2, ink[1]+half, ink[3]-half)
-        let s = max(base * (n == 3 || n == 11 ? 0.6 : 0.85), w / (iw*nw))
-        let x = clamp(cx, ink[0]+w/(2*s*nw), ink[2]-w/(2*s*nw))
-        return place(s, w/2 - s*x*nw, h/2 - s*cy*nh + (n == 11 ? 0.08*h : 0))
+        let rest = n == 3 || n == 11 ? 0.6 : 0.85
+        let out = n == 3 ? 0.4235 : n == 11 ? 0.38 : 0.6
+        let s = max(base * (hover ? out : rest), w / (iw*nw))
+        let hx = w/(2*s*nw), hy = h/(2*s*nh)
+        var x = clamp(cx, ink[0]+hx, ink[2]-hx)
+        if hover && n == 5 { x = max(ink[0]+hx, min(x, 0.580+hx)) }
+        let y = hover ? (2*hy >= ih ? (ink[1]+ink[3])/2 : clamp(cy, ink[1]+hy, ink[3]-hy)) : cy
+        return place(s, w/2 - s*x*nw, h/2 - s*y*nh + (n == 11 ? 0.08*h : 0))
     }
 }
