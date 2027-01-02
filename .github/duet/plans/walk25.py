@@ -74,5 +74,9 @@ def figure(pad=False):   # the first diagrams of the essay, with Contents closed
     if pad: a+=[w.B("Close","cc",wait=3,settle=1.8,**Q)]
     return a+[DOWN]*(5 if pad else 4)+[SH("figure-a"),DOWN,SH("figure-b"),DOWN,SH("figure-c"),DOWN,SH("figure-d"),DOWN,SH("figure-e")]
 P["figure"]=[{"pro":[ROT("left")]+figure(),"mini":[ROT("left")]+figure(True)}]
+RP=[ROT("portrait")]   # the simulators keep the turn of the round before
+P["last"]=[{"pro":RP+gaps(False,True),"ipad":RP+gaps(True),"mini":RP+gaps(True),"duo":[DUO(180)]+RP+gaps(True)},
+ {"pro":RP+first("film-pro"),"ipad":RP+first("film-ipad"),"mini":RP+first("film-mini"),"duo":[]},
+ {"pro":[ROT("left")]+figure(),"ipad":[],"mini":[ROT("left")]+figure(True),"duo":[]}]
 P["end"]=[{"end":[]}]
 if __name__=="__main__": write(P[sys.argv[1]],sys.argv[2])
