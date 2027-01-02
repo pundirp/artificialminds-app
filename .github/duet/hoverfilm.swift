@@ -24,7 +24,7 @@ func nap(_ s: Double) async { try? await Task.sleep(nanoseconds: UInt64(s * 1e9)
 var t0 = 0.0, dir = "", filming = false, shots = 0
 func now() -> Double { (ProcessInfo.processInfo.systemUptime - t0) * 1000 }
 @MainActor func begin(_ n: String) { dir = base + "/" + n; try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true); t0 = ProcessInfo.processInfo.systemUptime; filming = true; shots = 0
-    Task { @MainActor in while filming { let ms = now(); let c = WKSnapshotConfiguration(); c.afterScreenUpdates = false; if n.hasPrefix("bar") { c.rect = CGRect(x: 0, y: 0, width: 1032, height: 300) } else if n.hasPrefix("title") { c.rect = CGRect(x: 0, y: 200, width: 1032, height: 900) }; c.snapshotWidth = NSNumber(value: n.hasPrefix("bar") ? 1032 : 860)
+    Task { @MainActor in while filming { let ms = now(); let c = WKSnapshotConfiguration(); c.afterScreenUpdates = false; if n.hasPrefix("bar") { c.rect = CGRect(x: 0, y: 0, width: 1032, height: 440) } else if n.hasPrefix("title") { c.rect = CGRect(x: 0, y: 200, width: 1032, height: 900) }; c.snapshotWidth = NSNumber(value: n.hasPrefix("bar") ? 1032 : 860)
         if let i = try? await web.takeSnapshot(configuration: c) { let d = dir, k = (ms + now()) / 2; shots += 1
             var r = NSRect(origin: .zero, size: i.size); if let g = i.cgImage(forProposedRect: &r, context: nil, hints: nil) { DispatchQueue.global().async { try? NSBitmapImageRep(cgImage: g).representation(using: .jpeg, properties: [.compressionFactor: 0.72])?.write(to: URL(fileURLWithPath: d + String(format: "/%05d.jpg", Int(k)))) } } }
         await nap(0.018) } } }
