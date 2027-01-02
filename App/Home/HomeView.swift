@@ -665,7 +665,7 @@ private struct SpringHome: View {
                     TabOfflineNotice()
                     ContinueStrip(compact: width < 740 || typeSize > .large).padding(.horizontal, width < 600 ? Layout.side : layout.margin)
                     if tucked {
-                        tab(side: false).padding(.leading, layout.margin + 18).padding(.top, 8)
+                        tab(side: false).padding(.leading, layout.margin + 18).padding(.top, 8).zIndex(1)
                     } else {
                         introduction(side: false).padding(.horizontal, layout.margin)
                     }
@@ -701,7 +701,7 @@ private struct SpringHome: View {
     private func shelf(height: CGFloat) -> some View {
         let size = layout
         return HStack(alignment: .top, spacing: 0) {
-            if tucked { tab(side: true).padding(.top, 33) }
+            if tucked { tab(side: true).padding(.top, 33).zIndex(1) }
             HStack(spacing: 0) {
                 if !tucked {
                     ScrollView {
@@ -714,7 +714,7 @@ private struct SpringHome: View {
                     Group {
                         if card.id == open {
                             ScrollView {
-                                expanded(card, room: height, side: true).frame(minHeight: height)
+                                expanded(card, room: height, side: true)
                             }
                             .scrollBounceBehavior(.basedOnSize)
                             .frame(width: size.expanded)
@@ -742,6 +742,7 @@ private struct SpringHome: View {
                              drawingHeight: side ? room * 0.58 : short ? height * 0.64 : min(510, height * 0.52),
                              room: room, margins: EdgeInsets(top: width >= 600 ? 32 : 16, leading: pad, bottom: 16, trailing: pad),
                              drag: drag, close: { toggle(card) })
+            .frame(minHeight: side ? room : nil)
             .overlay(alignment: .top) { Rectangle().fill(Theme.red).frame(height: 2).allowsHitTesting(false) }
             .overlay(alignment: .topLeading) {
                 if width >= 600 {

@@ -5,24 +5,30 @@ import AMCore
 struct IntroductionTab: View {
     var side: Bool
     var restore: () -> Void
-    @ScaledMetric(relativeTo: .footnote) private var length: CGFloat = 162
 
     var body: some View {
-        let span = min(255, max(162, length))
         Button(action: restore) {
-            ZStack {
-                Shoulder(side: side).fill(Theme.paper)
-                Shoulder(side: side).stroke(Theme.hair, lineWidth: 1)
-                SmallCapsLabel(text: "Introduction", color: Theme.ink)
-                    .fixedSize()
-                    .rotationEffect(.degrees(side ? -90 : 0))
-                    .offset(x: side ? 3 : 15, y: side ? 15 : 3)
-                HStack(spacing: 4) {
-                    ForEach(0..<3) { _ in Circle().fill(Theme.red).frame(width: 4, height: 4) }
+            TabFootprint(side: side) {
+                HStack(spacing: 12) {
+                    if !side { dots }
+                    SmallCapsLabel(text: "Introduction", color: Theme.ink)
+                        .fixedSize()
+                    if side { dots.rotationEffect(.degrees(90)) }
                 }
-                .offset(x: side ? 3 : 27 - span/2, y: side ? 27 - span/2 : 3)
+                .padding(.horizontal, 23)
+                .padding(.top, 6)
+                .frame(minWidth: 162, minHeight: 44)
+                .background {
+                    Shoulder().fill(Theme.paper)
+                    Shoulder().stroke(Theme.hair, lineWidth: 1)
+                }
+                .overlay(alignment: .bottom) {
+                    // Cover only the seam between the two shoulders.
+                    Rectangle().fill(Theme.paper).frame(height: 2)
+                        .padding(.horizontal, 1).offset(y: 1)
+                }
+                .rotationEffect(.degrees(side ? -90 : 0))
             }
-            .frame(width: side ? 44 : span, height: side ? span : 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -30,12 +36,32 @@ struct IntroductionTab: View {
         .accessibilityIdentifier("intro-restore")
     }
 
+    private var dots: some View {
+        HStack(spacing: 4) {
+            ForEach(0..<3) { _ in Circle().fill(Theme.red).frame(width: 4, height: 4) }
+        }
+    }
+
+    // Rotation changes drawing only. Reserve the turned face's actual footprint.
+    private struct TabFootprint: SwiftUI.Layout {
+        var side: Bool
+
+        func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+            let face = subviews[0].sizeThatFits(.unspecified)
+            return side ? CGSize(width: face.height, height: face.width) : face
+        }
+
+        func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+            subviews[0].place(at: CGPoint(x: bounds.midX, y: bounds.midY),
+                              anchor: .center, proposal: .unspecified)
+        }
+    }
+
     private struct Shoulder: Shape {
-        let side: Bool
         func path(in rect: CGRect) -> Path {
-            let end = side ? rect.height : rect.width
+            let end = rect.width
             func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
-                side ? CGPoint(x: y, y: x) : CGPoint(x: x, y: y)
+                CGPoint(x: x, y: y)
             }
             var p = Path()
             p.move(to: pt(0,44))
