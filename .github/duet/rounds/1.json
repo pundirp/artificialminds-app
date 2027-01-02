@@ -1,23 +1,48 @@
 {
 "pro": [
+{"do": "rotate", "to": "left", "name": "turn-left", "settle": 2, "shot": false},
 {"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
-{"do": "film", "name": "film-pro", "settle": 0.5, "shot": false},
-{"do": "launch", "name": "open", "args": [], "settle": 9, "shot": false},
-{"do": "cut", "name": "cut", "settle": 0.5, "shot": false},
-{"do": "shot", "name": "home", "settle": 1.2, "dump": true}
-],
-"ipad": [
-{"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
-{"do": "film", "name": "film-ipad", "settle": 0.5, "shot": false},
-{"do": "launch", "name": "open", "args": [], "settle": 9, "shot": false},
-{"do": "cut", "name": "cut", "settle": 0.5, "shot": false},
-{"do": "shot", "name": "home", "settle": 1.2, "dump": true}
+{"do": "launch", "name": "open", "args": [], "settle": 6, "shot": false},
+{"do": "root", "name": "root", "shot": false, "settle": 0.8},
+{"do": "tap", "name": "menu", "label": "Menu", "type": "button", "shot": false, "settle": 1.0},
+{"do": "until", "id": "tile-2a", "from": 0.62, "to": 0.4, "max": 14, "name": "menu-to-2a", "shot": false, "settle": 0.3},
+{"do": "tap", "name": "feel-open", "id": "tile-2a", "settle": 2.5, "need": true, "group": "feel", "hit": true, "shot": false},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "shot", "name": "figure-a", "settle": 1.2, "dump": true},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "shot", "name": "figure-b", "settle": 1.2, "dump": true},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "shot", "name": "figure-c", "settle": 1.2, "dump": true},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "shot", "name": "figure-d", "settle": 1.2, "dump": true},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "shot", "name": "figure-e", "settle": 1.2, "dump": true}
 ],
 "mini": [
+{"do": "rotate", "to": "left", "name": "turn-left", "settle": 2, "shot": false},
 {"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
-{"do": "film", "name": "film-mini", "settle": 0.5, "shot": false},
-{"do": "launch", "name": "open", "args": [], "settle": 9, "shot": false},
-{"do": "cut", "name": "cut", "settle": 0.5, "shot": false},
-{"do": "shot", "name": "home", "settle": 1.2, "dump": true}
+{"do": "launch", "name": "open", "args": [], "settle": 6, "shot": false},
+{"do": "root", "name": "root", "shot": false, "settle": 0.8},
+{"do": "tap", "name": "menu", "label": "Menu", "type": "button", "shot": false, "settle": 1.0},
+{"do": "until", "id": "tile-2a", "from": 0.62, "to": 0.4, "max": 14, "name": "menu-to-2a", "shot": false, "settle": 0.3},
+{"do": "tap", "name": "feel-open", "id": "tile-2a", "settle": 2.5, "need": true, "group": "feel", "hit": true, "shot": false},
+{"do": "tap", "name": "cc", "label": "Close", "type": "button", "wait": 3, "settle": 1.8, "shot": false},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "shot", "name": "figure-a", "settle": 1.2, "dump": true},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "shot", "name": "figure-b", "settle": 1.2, "dump": true},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "shot", "name": "figure-c", "settle": 1.2, "dump": true},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "shot", "name": "figure-d", "settle": 1.2, "dump": true},
+{"do": "drag", "y1": 0.72, "y2": 0.3, "seconds": 0.5, "hold": 0.05, "name": "d", "settle": 0.9, "shot": false},
+{"do": "shot", "name": "figure-e", "settle": 1.2, "dump": true}
 ]
 }

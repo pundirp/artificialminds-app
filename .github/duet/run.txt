@@ -1,8 +1,8 @@
-Walk 25: Home as it first shows, filmed on iPhone, iPad Pro and iPad mini
+Walk 25: the essay's diagrams on a turned iPhone and a turned iPad mini
 app: 4b311d1
-devices: pro ipad mini
+devices: pro mini
 commit: 4b311d11737baaafd74f71cfd26a2cc91b3f2d9b
 site: 4eb11f324f234fb903644d9e7c7226aa665d9ca1
 wait: 10
 where: mac
-try: 040211
+try: 040400

@@ -68,5 +68,11 @@ FILM=lambda n: [{"do":"film","name":n,"settle":.5,"shot":False}]
 CUT=[{"do":"cut","name":"cut","settle":.5,"shot":False}]
 first=lambda n: [w.FRESH]+FILM(n)+[w.LAUNCH("open",settle=9,shot=False)]+CUT+[SH("home")]   # does Home draw its slices from the top down as it first shows?
 P["film"]=[{"pro":first("film-pro"),"ipad":first("film-ipad"),"mini":first("film-mini")}]
+def figure(pad=False):   # the first diagrams of the essay, with Contents closed
+    DOWN=w.DOWN("d",**Q)
+    a=[w.FRESH,w.LAUNCH("open",settle=6,shot=False)]+w.newmenu(w.OPENP("2a","feel",**Q))
+    if pad: a+=[w.B("Close","cc",wait=3,settle=1.8,**Q)]
+    return a+[DOWN]*(5 if pad else 4)+[SH("figure-a"),DOWN,SH("figure-b"),DOWN,SH("figure-c"),DOWN,SH("figure-d"),DOWN,SH("figure-e")]
+P["figure"]=[{"pro":[ROT("left")]+figure(),"mini":[ROT("left")]+figure(True)}]
 P["end"]=[{"end":[]}]
 if __name__=="__main__": write(P[sys.argv[1]],sys.argv[2])
