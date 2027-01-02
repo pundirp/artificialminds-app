@@ -18,17 +18,18 @@ struct HomeView: View {
 struct HomeIntro: View {
     var copy: HomeCopy
     var large = false
+    var compact = false
     var headingSize: CGFloat = 26
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: compact ? 7 : 12) {
             Text(copy.heading)
                 .font(Theme.serif(headingSize, relativeTo: .title))
                 .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
                 .padding(.trailing, 40)
-            if large { Spacer(minLength: 16) }
+            if large && !compact { Spacer(minLength: 16) }
             ForEach(copy.intro, id: \.self) { p in
-                Text(p).font(Theme.serif(17)).lineSpacing(17 * 0.5 - 4).foregroundStyle(Theme.inkSoft)
+                Text(p).font(Theme.serif(compact ? 15 : 17)).lineSpacing(compact ? 1 : 4.5).foregroundStyle(Theme.inkSoft)
             }
         }
         // The introduction grows no further than XXXL, as the bands do: at AX1 it still took about two screens of the
@@ -87,6 +88,14 @@ func monthLine(_ d: PieceDate?) -> String? {
     return "\(months[d.month - 1]) \(d.year)"
 }
 
+private struct FoldPress: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.background {
+            Theme.ink.opacity(configuration.isPressed ? 0.06 : 0).padding(.horizontal, -10)
+        }
+    }
+}
+
 /// The selected card keeps its place. Selecting it again folds it. Read enters the article.
 struct OpenCardPanel: View {
     @Environment(AppModel.self) private var model
@@ -136,7 +145,7 @@ struct OpenCardPanel: View {
 
     @ViewBuilder private func drawing(_ art: HomeArt.Card?) -> some View {
         if let art, !art.pics.isEmpty {
-            ArtDrawing(card: art)
+            ArtDrawing(card: art, playOnOpen: model.tab == .home && model.readerPath.isEmpty && model.openHomeCard == card.id)
                 .frame(maxWidth: drawingHeight * CGFloat(art.far > 0 ? art.far : 1.5))
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityHidden(true)
@@ -154,7 +163,7 @@ struct OpenCardPanel: View {
                 .padding(.bottom, titleSize * 0.375)
                 .frame(minHeight: 44).contentShape(Rectangle())
         }
-            .buttonStyle(.plain).multilineTextAlignment(.leading)
+            .buttonStyle(FoldPress()).multilineTextAlignment(.leading)
             .accessibilityIdentifier("open-card-title")
             .font(Theme.serif(titleSize, relativeTo: .title2))
             .lineSpacing(titleSize * 0.12)
@@ -167,14 +176,21 @@ struct OpenCardPanel: View {
                 .contentShape(Rectangle()).onTapGesture { drag.tap { close() } }
                 .modifier(OpeningWords())
         }
-        foot(art).padding(.top, 10).modifier(OpeningWords())
+        foot(art).padding(.top, 10)
+            .background {
+                Button { drag.tap { close() } } label: {
+                    Color.clear.contentShape(Rectangle())
+                }
+                .buttonStyle(.plain).accessibilityHidden(true)
+            }
+            .modifier(OpeningWords())
     }
 
     /// The date and the minutes at the left, Read at the right end of the same line. "Open the gallery" is longer and
     /// keeps a line of its own, as Read does where large text leaves no room for both.
     @ViewBuilder private func foot(_ art: HomeArt.Card?) -> some View {
         if let when = whenLine(art) {
-            let date = Text(when).font(Theme.serif(16)).foregroundStyle(Theme.grey).accessibilityIdentifier("open-card-date")
+            let date = Text(when).font(Theme.serif(16)).foregroundStyle(Theme.grey).accessibilityIdentifier("open-card-date").allowsHitTesting(false)
             let stacked = VStack(alignment: .leading, spacing: 6) { date; wayIn }
             if card.opensGallery {
                 stacked
@@ -316,6 +332,7 @@ func closedTitle(_ card: HomeCard, _ art: HomeArt.Card?) -> String {
 /// size up to the largest standard size (XXXL) and stop there, so at the accessibility sizes a title still wraps by
 /// whole words beside its slice instead of being cut to "3 Who…" (blind A24).
 struct BandRow: View {
+    @Environment(\.springHighlight) private var highlighted
     @Environment(AppModel.self) private var model
     var card: HomeCard
     var height: CGFloat
@@ -365,15 +382,15 @@ struct BandRow: View {
     private func words(_ art: HomeArt.Card?) -> some View {
         HStack(alignment: .top, spacing: 0) {
             if numbered {
-                Text(card.number).font(Theme.serif(titleSize)).frame(width: 42)
+                Text(card.number).font(Theme.serif(titleSize)).foregroundStyle(highlighted ? Theme.red : Theme.ink).frame(width: 42)
             }
             VStack(alignment: .leading, spacing: 3) {
                 Text(closedTitle(card, art))
                     .font(Theme.serif(titleSize).leading(.tight))
-                    .foregroundStyle(isOpen ? Theme.red : Theme.ink)
+                    .foregroundStyle(isOpen || highlighted ? Theme.red : Theme.ink)
                     .accessibilityIdentifier("band-title-\(card.number)")
                 if numbered, let date = art?.when ?? monthLine(card.piece.date) {
-                    SmallCapsLabel(text: date)
+                    SmallCapsLabel(text: date, color: highlighted ? Theme.red : Theme.grey)
                 }
             }
             .fixedSize(horizontal: false, vertical: true)
@@ -417,7 +434,7 @@ struct BandRow: View {
         .clipped()
         .mask(alignment: .top) {
             Rectangle().frame(height: unrolled ? rowHeight : 0)
-                .animation(.timingCurve(0.2, 0.7, 0.2, 1, duration: HomeMotion.unroll).delay(unrollDelay), value: unrolled)
+                .animation(.timingCurve(0.2, 0.7, 0.1, 1, duration: HomeMotion.unroll).delay(unrollDelay), value: unrolled)
         }
         .accessibilityHidden(true)
     }
@@ -425,6 +442,7 @@ struct BandRow: View {
 
 /// The slice of a band: one picture placed as the website's frameB places it, or the gallery's six cells.
 struct ArtSlice: View {
+    @Environment(\.springZoom) private var zoom
     var card: HomeArt.Card
 
     var body: some View {
@@ -435,7 +453,7 @@ struct ArtSlice: View {
                 let cw = max(1, (w - CGFloat(n - 1)) / CGFloat(max(1, n)))
                 HStack(spacing: 1) {
                     ForEach(0..<n, id: \.self) { i in
-                        PlacedPicture(pic: card.pics[i], placement: SliceFrame.cell(card, index: i, w: Double(cw), h: Double(h)),
+                        PlacedPicture(pic: card.pics[i], placement: SliceFrame.cell(card, index: i, w: Double(cw), h: Double(h), hover: zoom),
                                       box: CGSize(width: cw, height: h))
                             .clipped()
                     }
@@ -443,7 +461,7 @@ struct ArtSlice: View {
                 .background(Theme.paper)
             } else {
                 PlacedPicture(pic: card.pics[0], second: card.kind == .layers && card.pics.count > 1 ? card.pics[1] : nil,
-                              placement: SliceFrame.single(card, w: Double(w), h: Double(h)), clip: card.frame?.bclip,
+                              placement: SliceFrame.single(card, w: Double(w), h: Double(h), hover: zoom), clip: card.frame?.bclip,
                               box: CGSize(width: w, height: h))
                     .clipped()
             }
@@ -499,36 +517,29 @@ struct ArtDrawing: View {
     /// The card's motion plays while the card is open (the website's CardFX).
     var playOnOpen = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// A card's motion plays for 30 seconds after the card opens, then holds still, so an open card does not keep
-    /// the screen and the GPU busy without end and nothing moves for long with no way to stop it (WCAG 2.2.2;
-    /// App Review audit, item 12). Under `-uiTesting`, 8 seconds: a motion that never ends keeps the app from
-    /// going idle, and every UI query waits for idle (sitting 6, run 1 timed out).
+    @Environment(\.scenePhase) private var phase
+    @State private var visible = false
     @State private var testTimeUp = false
-    private var playing: Bool { playOnOpen && !testTimeUp }
+    private var playing: Bool { playOnOpen && visible && phase == .active && !testTimeUp }
 
     var body: some View {
         let far = CGFloat(card.far > 0 ? card.far : 1.5)
         Color.clear
-            .task {
-                try? await Task.sleep(for: .seconds(AppModel.uiTesting ? 8 : 30))
+            .onScrollVisibilityChange(threshold: 0.01) { visible = $0 }
+            .task(id: card.address) {
+                // Only automation needs the view to become idle for UI queries.
+                guard AppModel.uiTesting else { return }
+                testTimeUp = false
+                do { try await Task.sleep(for: .seconds(8)) } catch { return }
                 testTimeUp = true
             }
             .aspectRatio(far, contentMode: .fit)
             .overlay {
                 GeometryReader { g in
-                    let w = g.size.width, h = g.size.height
+                    let h = g.size.height
                     switch card.kind {
                     case .mosaic where card.pics.count >= 5:
-                        let cw = (w - 4) / 3, ch = (h - 4) / 3
-                        ZStack(alignment: .topLeading) {
-                            tile(0).frame(width: cw * 2 + 2, height: ch * 2 + 2)
-                            tile(1).frame(width: cw, height: ch * 2 + 2).offset(x: cw * 2 + 4)
-                            tile(2).frame(width: cw, height: ch).offset(y: ch * 2 + 4)
-                            tile(3).frame(width: cw, height: ch).offset(x: cw + 2, y: ch * 2 + 4)
-                            tile(4).frame(width: cw, height: ch).offset(x: cw * 2 + 4, y: ch * 2 + 4)
-                        }
-                        .frame(width: w, height: h, alignment: .topLeading)
-                        .background(Theme.paper)
+                        GalleryTurn(card: card, playing: playing && !reduceMotion)
                     case .pair where card.pics.count >= 2:
                         HStack(spacing: 0) {
                             StoredImage(url: card.pics[0].url, tint: .clear, contentMode: .fit, alt: card.pics[0].alt).frame(width: h, height: h)
@@ -563,9 +574,54 @@ struct ArtDrawing: View {
             .accessibilityIgnoresInvertColors()
     }
 
-    private func tile(_ i: Int) -> some View {
-        StoredImage(url: card.pics[i].url, tint: (Color(css: card.pics[i].tint) ?? Theme.tint).opacity(0.25), alt: "")
+}
+
+/// Five visible windows and one waiting picture. Move the windows, keeping each
+/// image at its natural aspect ratio throughout the change of size.
+private struct GalleryTurn: View {
+    let card: HomeArt.Card
+    let playing: Bool
+    @State private var turn = 0
+
+    var body: some View {
+        GeometryReader { frame in
+            let w = max(0, (frame.size.width-4)/3), h = max(0, (frame.size.height-4)/3)
+            let slots = [
+                CGRect(x: 0, y: 0, width: 2*w+2, height: 2*h+2),
+                CGRect(x: 2*w+4, y: 0, width: w, height: 2*h+2),
+                CGRect(x: 0, y: 2*h+4, width: w, height: h),
+                CGRect(x: w+2, y: 2*h+4, width: w, height: h),
+                CGRect(x: 2*w+4, y: 2*h+4, width: w, height: h)
+            ]
+            ZStack(alignment: .topLeading) {
+                ForEach(0..<min(6, card.pics.count), id: \.self) { index in
+                    let station = (index + turn) % 6
+                    let rect = slots[min(station, 4)]
+                    let pic = card.pics[index]
+                    StoredImage(url: pic.url, tint: (Color(css: pic.tint) ?? Theme.tint).opacity(0.25),
+                                contentMode: .fill, alt: "")
+                        .frame(width: rect.width, height: rect.height)
+                        .clipped()
+                        .offset(x: rect.minX, y: rect.minY)
+                        .animation(station > 0 && station < 5 ? Theme.change(2) : nil, value: turn)
+                        .opacity(station < 5 ? 1 : 0)
+                        .animation(.easeInOut(duration: 1.2), value: turn)
+                }
+            }
+            .frame(width: frame.size.width, height: frame.size.height, alignment: .topLeading)
+            .background(Theme.paper)
             .clipped()
+        }
+        .task(id: playing) {
+            guard playing, card.pics.count >= 6 else { return }
+            do {
+                try await Task.sleep(for: .seconds(HomeMotion.open))
+                while !Task.isCancelled {
+                    turn = (turn+1) % 6
+                    try await Task.sleep(for: .seconds(Double.random(in: 14...18)))
+                }
+            } catch { return }
+        }
     }
 }
 
@@ -587,6 +643,7 @@ private struct SpringHome: View {
     let height: CGFloat
     @AppStorage("introDismissed") private var introDismissed = false
     @State private var unrolled = false
+    @State private var arrival: Date?
     @State private var drag = DragGuard()
     @State private var list = ListHandle()
 
@@ -605,7 +662,7 @@ private struct SpringHome: View {
                     TabOfflineNotice()
                     ContinueStrip(compact: false)
                     GeometryReader { g in
-                        shelf(height: max(380, g.size.height))
+                        shelf(height: max(1, g.size.height))
                     }
                 }
                 .padding(.horizontal, layout.margin)
@@ -615,6 +672,7 @@ private struct SpringHome: View {
             }
         }
         .onAppear { unrolled = true }
+        .onChange(of: tucked) { _, value in arrival = value ? Date() : nil }
         .onChange(of: model.backToTop) { _, r in
             guard r.tab == .home else { return }
             if r.collapse { model.openHomeCard = nil }
@@ -625,22 +683,16 @@ private struct SpringHome: View {
         }
     }
 
-    private func introduction(side: Bool) -> some View {
-        HomeIntro(copy: model.index?.home ?? .fallback, large: side,
-                  headingSize: height >= 760 && width >= 700 && layout.introduction >= 340 ? 40 : 26)
+    private func introduction(side: Bool, compact: Bool = false) -> some View {
+        HomeIntro(copy: model.index?.home ?? .fallback, large: side, compact: compact,
+                  headingSize: compact ? 22 : height >= 760 && width >= 700 && layout.introduction >= 340 ? 40 : 26)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, side ? 18 : 10)
             .padding(.vertical, 16)
             .overlay(alignment: .topTrailing) {
-                Button { introDismissed = true } label: {
-                    ZStack {
-                        ForEach([-45, 45], id: \.self) { angle in
-                            Capsule().fill(Theme.red).frame(width: 20, height: 1.5).rotationEffect(.degrees(Double(angle)))
-                        }
-                    }
-                    .frame(width: 44, height: 44).contentShape(Rectangle())
+                SpringClose {
+                    withAnimation(reduceMotion ? nil : Theme.change(HomeMotion.open)) { introDismissed = true }
                 }
-                .buttonStyle(.plain)
                 .padding(.trailing, side ? 6 : 0).padding(.top, side ? 6 : 10)
                 .accessibilityLabel(Words.close)
                 .accessibilityIdentifier("intro-close")
@@ -648,10 +700,12 @@ private struct SpringHome: View {
     }
 
     private func tab(side: Bool) -> some View {
-        IntroductionTab(side: side) {
-            model.openHomeCard = nil
-            model.homeTopCard = nil
-            introDismissed = false
+        IntroductionTab(side: side, arrival: arrival) {
+            withAnimation(reduceMotion ? nil : Theme.change(HomeMotion.open)) {
+                model.openHomeCard = nil
+                model.homeTopCard = nil
+                introDismissed = false
+            }
             if !side { list.go(to: .top, .atOnce) }
         }
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
@@ -705,7 +759,7 @@ private struct SpringHome: View {
             HStack(spacing: 0) {
                 if !tucked {
                     ScrollView {
-                        introduction(side: true).frame(minHeight: height)
+                        introduction(side: true, compact: height < 505).frame(minHeight: height, alignment: .top)
                     }
                     .scrollBounceBehavior(.basedOnSize)
                     .frame(width: size.introduction)
@@ -720,9 +774,9 @@ private struct SpringHome: View {
                             .frame(width: size.expanded)
                         } else {
                             Button { toggle(card) } label: {
-                                BookSpine(card: card, width: size.book, height: height)
+                                BookSpine(unrolled: unrolled || reduceMotion, card: card, width: size.book, height: height)
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(SpringCardStyle())
                             .accessibilityIdentifier("band-\(card.number)")
                         }
                     }
@@ -773,7 +827,7 @@ private struct SpringHome: View {
             BandRow(card: card, height: bandHeight, sliceWidth: slice, titleSize: title, numbered: width >= 600,
                     unrolled: unrolled || reduceMotion, unrollDelay: HomeMotion.unrollDelay(index: i), rowWidth: layout.deck)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(SpringCardStyle())
         .accessibilityIdentifier("band-\(card.number)")
     }
 
