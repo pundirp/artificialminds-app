@@ -1,8 +1,8 @@
-Every screen upright: iPhone, iPad Pro, iPad mini, the open Duo
+Every screen on its side: iPhone, iPad Pro, iPad mini, the open Duo
 app: 4b311d1
 devices: pro ipad mini duo
 commit: 4b311d11737baaafd74f71cfd26a2cc91b3f2d9b
 site: 4eb11f324f234fb903644d9e7c7226aa665d9ca1
 wait: 10
 where: mac
-try: 034029
+try: 034828

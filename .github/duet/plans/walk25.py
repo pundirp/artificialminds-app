@@ -26,11 +26,11 @@ def walk(wide,pad,side,phone=False,parts="abcde"):
         a+=[tab("Latest"),SH("latest"),HAS("l-first",idhas="latest-",first=True),END("q",5),SH("latest-foot"),tab("Latest",settle=2.2),HAS("l-again",idhas="latest-",first=True),SH("latest-tab-again",.2)]
         a+=[tab("Experiments"),SH("experiments"),HAS("e-first",id="experiment-mirror-search"),END("q",4),SH("experiments-foot"),HAS("e-foot",id="experiment-mirror-search"),tab("Experiments",settle=2.2),HAS("e-again",id="experiment-mirror-search"),SH("experiments-tab-again",.2)]
         a+=[w.T("xp",id="experiment-mirror-search",wait=3,settle=4,**Q),SH("experiment"),DOWN,DOWN,SH("experiment-down"),w.B("Close","c",wait=3,settle=1.5,**Q)]
-        a+=[tab("Gallery",settle=3.5),SH("gallery"),HAS("g-first",label="Still Point Gallery"),w.T("about",label="About Still Point",type="button",wait=2,settle=1.6,**Q),SH("gallery-about"),w.T("about2",label="About Still Point",type="button",wait=2,settle=1.6,**Q)]
+        a+=[tab("Gallery",settle=3.5),SH("gallery"),HAS("g-first",label="Still Point Gallery"),w.T("about",label="About Still Point",type="button",wait=2,settle=1.6,**Q),SH("gallery-story"),w.T("about2",label="About Still Point",type="button",wait=2,settle=1.6,**Q)]
         a+=[DOWN,DOWN,SH("gallery-down",2.5),HAS("g-down",label="Still Point Gallery"),tab("Gallery",settle=2.2),HAS("g-again",label="Still Point Gallery"),SH("gallery-tab-again",.2),w.T("logo3",id="bar-title",wait=2,settle=1.5,**Q)]
     if "c" in parts:
         a+=[tab("Gallery",settle=2.5),{"do":"until","label":"Held Up to the Window","type":"button","name":"pic","max":8,"from":.7,"to":.35,"shot":False},w.T("pict",label="Held Up to the Window",type="button",wait=3,settle=3,**Q),SH("picture"),w.T("note",id="viewer-about",wait=2,settle=1.5,**Q),SH("picture-note"),w.T("more",label="More",wait=2,settle=1.5,**Q),SH("picture-more"),w.XY(.5,.3,"off",settle=1.2,**Q)]
-        a+=[w.B("Picture 4","n",wait=2,settle=1.5,**Q),w.B("Picture 5","n",wait=2,settle=2.2,**Q),SH("picture-wide"),w.T("vc",id="viewer-close",wait=3,settle=1.5,**Q)]
+        a+=[w.T("n1",has="Next picture, 4",wait=2,settle=1.5,**Q),w.T("n2",has="Next picture, 5",wait=2,settle=2.2,**Q),SH("picture-wide"),w.T("vc",id="viewer-close",wait=3,settle=1.5,**Q)]
     if "d" in parts:
         a+=w.newmenu(w.OPENP("2a","feel",**Q))+[SH("essay",3),HAS("r-contents",label="Contents",type="button"),HAS("r-list",id="contents-list")]
         COL={"do":"drag","x1":.14,"x2":.14,"y1":.8,"y2":.25,"seconds":.4,"hold":.05,"name":"col","settle":1.0,"shot":False}

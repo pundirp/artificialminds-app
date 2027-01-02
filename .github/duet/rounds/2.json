@@ -1,5 +1,6 @@
 {
 "pro": [
+{"do": "rotate", "to": "left", "name": "turn-left", "settle": 2, "shot": false},
 {"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
 {"do": "launch", "name": "open", "args": [], "settle": 6, "shot": false},
 {"do": "root", "name": "root", "shot": false, "settle": 0.8},
@@ -69,6 +70,7 @@
 {"do": "root", "name": "root", "shot": false, "settle": 0.8}
 ],
 "ipad": [
+{"do": "rotate", "to": "left", "name": "turn-left", "settle": 2, "shot": false},
 {"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
 {"do": "launch", "name": "open", "args": [], "settle": 6, "shot": false},
 {"do": "root", "name": "root", "shot": false, "settle": 0.8},
@@ -140,6 +142,7 @@
 {"do": "root", "name": "root", "shot": false, "settle": 0.8}
 ],
 "mini": [
+{"do": "rotate", "to": "left", "name": "turn-left", "settle": 2, "shot": false},
 {"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
 {"do": "launch", "name": "open", "args": [], "settle": 6, "shot": false},
 {"do": "root", "name": "root", "shot": false, "settle": 0.8},
@@ -212,6 +215,7 @@
 ],
 "duo": [
 {"do": "duo", "degrees": 180, "name": "hinge-180", "settle": 1.5, "shot": true},
+{"do": "rotate", "to": "left", "name": "turn-left", "settle": 2, "shot": false},
 {"do": "swap", "to": "this", "fresh": true, "name": "swap-this", "shot": false, "settle": 1.5},
 {"do": "launch", "name": "open", "args": [], "settle": 6, "shot": false},
 {"do": "root", "name": "root", "shot": false, "settle": 0.8},
