@@ -1,8 +1,8 @@
-Walk 26: website cards that need a second film
+Walk 26: first arrival, iPad on its side, second tries
 app: 4b311d1
 devices: pro ipad
 commit: 4b311d11737baaafd74f71cfd26a2cc91b3f2d9b
 site: e738d3e57e59a2661ff88809dd710eda83aa821d
 wait: 10
 where: mac
-try: 065413
+try: 070311

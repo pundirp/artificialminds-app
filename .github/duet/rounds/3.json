@@ -1,0 +1,27 @@
+{
+"ipad": [
+{"do": "rotate", "to": "left", "name": "turn-left", "settle": 2, "shot": false},
+{"do": "f-browse", "name": "b2"},
+{"do": "f-arrive", "name": "fl-webarrside", "web": true, "n": 4, "secs": 4.5},
+{"do": "f-browse", "name": "b2"},
+{"do": "f-card", "name": "fl-webside-01", "n": 1, "next": 2, "web": true, "columns": true, "secs": 7, "after": 4},
+{"do": "f-card", "name": "fl-webside-02", "n": 2, "next": 3, "web": true, "columns": true, "secs": 7, "after": 4},
+{"do": "f-card", "name": "fl-webside-03", "n": 3, "next": 4, "web": true, "columns": true, "secs": 7, "after": 4},
+{"do": "f-card", "name": "fl-webside-04", "n": 4, "next": 5, "web": true, "columns": true, "secs": 7, "after": 4},
+{"do": "f-card", "name": "fl-webside-05", "n": 5, "next": 6, "web": true, "columns": true, "secs": 7, "after": 4},
+{"do": "f-card", "name": "fl-webside-06", "n": 6, "next": 7, "web": true, "columns": true, "secs": 7, "after": 4},
+{"do": "f-card", "name": "fl-webside-07", "n": 7, "next": 8, "web": true, "columns": true, "secs": 7, "after": 4},
+{"do": "f-card", "name": "fl-webside-08", "n": 8, "next": 9, "web": true, "columns": true, "secs": 7, "after": 4},
+{"do": "f-card", "name": "fl-webside-09", "n": 9, "next": 10, "web": true, "columns": true, "secs": 7, "after": 4},
+{"do": "f-card", "name": "fl-webside-10", "n": 10, "next": 11, "web": true, "columns": true, "secs": 7, "after": 4},
+{"do": "f-card", "name": "fl-webside-11", "n": 11, "next": 12, "web": true, "columns": true, "secs": 7, "after": 4},
+{"do": "f-card", "name": "fl-webside-12", "n": 12, "next": 11, "web": true, "columns": true, "secs": 7, "after": 4},
+{"do": "rotate", "to": "portrait", "name": "turn-portrait", "settle": 2, "shot": false}
+],
+"pro": [
+{"do": "f-browse", "name": "b"},
+{"do": "f-card", "name": "fl-webagain-01", "n": 1, "next": 2, "web": true, "columns": false, "secs": 12},
+{"do": "f-card", "name": "fl-webagain-07", "n": 7, "next": 8, "web": true, "columns": false, "secs": 12},
+{"do": "f-card", "name": "fl-webagain-02", "n": 2, "next": 3, "web": true, "columns": false, "secs": 12}
+]
+}
