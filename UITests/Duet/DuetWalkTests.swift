@@ -887,7 +887,16 @@ final class DuetWalkTests: XCTestCase {
             let turned = XCUIDevice.shared.orientation.isLandscape
             if turned && !duoOpen { return XCUIScreen.main.screenshot().image }
             if turned, duoOpen {   // the screen that is lit, whole
-                return XCUIScreen.screens.map { $0.screenshot().image }.max { $0.size.width * $0.size.height * $0.scale * $0.scale < $1.size.width * $1.size.height * $1.scale * $1.scale } ?? app.screenshot().image
+                var best: UIImage?
+                var most: CGFloat = 0
+                for one in XCUIScreen.screens {
+                    let img: UIImage = one.screenshot().image
+                    let wide: CGFloat = img.size.width * img.scale
+                    let high: CGFloat = img.size.height * img.scale
+                    let many: CGFloat = wide * high
+                    if many > most { most = many; best = img }
+                }
+                return best ?? app.screenshot().image
             }
             return app.windows.firstMatch.exists ? app.screenshot().image : XCUIScreen.main.screenshot().image
         }
