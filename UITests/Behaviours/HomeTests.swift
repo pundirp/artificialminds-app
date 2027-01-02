@@ -14,9 +14,8 @@ final class HomeTests: FingerCase {
         XCTAssertFalse(app.readerLogo.exists, "quick taps on cards open no essay")
         let read = openCard(essay)
         oneCardIsOpen(of: all, "after a tap on another card")
-        let words = any("open-card-line")
-        bring(words, "the open card's words")
-        tap(words, "the open card's words")
+        bring(read, "the open card's Read button")
+        tap(read, "the open card's Read button")
         pageShown(essay)
         // The page's title is in two parts.
         let title = pageWordsInSight().map { $0.label.trimmingCharacters(in: .whitespaces) }.contains { $0.count > 12 && essay.title.hasPrefix($0) }
@@ -25,10 +24,11 @@ final class HomeTests: FingerCase {
         appears(read, "the open card, after a swipe back")
     }
 
-    /// On a phone an open card is no closed one. An iPad marks it in its list.
+    /// Every device replaces exactly one closed card with its expanded contents.
     private func oneCardIsOpen(of all: Set<String>, _ when: String, line: UInt = #line) {
-        let chosen = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND selected == true"))
-        until("one card is open \(when)", line: line) { isPad ? chosen.count == 1 : all.count - cards().count == 1 }
+        until("one card is open \(when)", line: line) {
+            all.subtracting(cards()).count == 1 && app.buttons.matching(identifier: "open-card-read").count == 1
+        }
     }
 
     /// What the open card says under its words: the month that the website gives this essay, and the minutes counted from its page.
@@ -47,12 +47,12 @@ final class HomeTests: FingerCase {
         until("\(essay.title): its drawing stands over the title, there is \(look(part).ink) ink", within: 4, line: line) { look(part).ink > 0.03 }
     }
 
-    /// The picture, the title, the date, the empty space beside the date and Read: each opens the essay. The words do in the
-    /// test above. The card has its drawing and its own date, is grey under a finger, and one that scrolls over it opens nothing.
+    /// Retain the existing test identifier. Spring folds anywhere except Read.
+    /// All tap locations, the press shade and the scroll guard are exercised.
     func testAnyPartOfTheOpenCardOpensTheEssay() throws {
         launch()
-        let essay = Essay.talkingMachine, title = app.buttons["Read"].firstMatch, date = any("open-card-date"), read = openCard(essay)
-        for part in ["the picture", "the title", "the date", "the space beside the date", "Read"] {
+        let essay = Essay.talkingMachine, title = any("open-card-title"), date = any("open-card-date"), read = openCard(essay)
+        for part in ["the picture", "the title", "the summary", "the date", "the space beside the date", "Read"] {
             bring(read, "the open card's last line")
             if part == "the picture" {
                 theDrawingIsThere(over: bring(title, "the open card's title"), essay)
@@ -65,13 +65,20 @@ final class HomeTests: FingerCase {
             switch part {
             case "the picture": tapOver(title, up: t.height / 2 + 60, part)
             case "the title": tap(title, part)
+            case "the summary": tap(any("open-card-line"), part)
             case "the date": tap(date, part)
             case "the space beside the date": tapOver(read, left: r.width / 2 + (r.minX - d.maxX) / 2, part)
             default: tap(read, part)
             }
-            pageShown(essay)
-            leaveTheReader()
-            appears(read, "the open card again")
+            if part == "Read" {
+                pageShown(essay)
+                leaveTheReader()
+                appears(read, "the open card again")
+            } else {
+                goes(read, "the card folds when tapping " + part)
+                XCTAssertFalse(app.readerLogo.exists, "folding opens no essay")
+                openCard(essay)
+            }
         }
 
         bring(title, "the open card's title")
@@ -86,8 +93,8 @@ final class HomeTests: FingerCase {
         say("the card's margin: \(film.map(shade))")
         XCTAssertGreaterThan(shade(film[0]), 246, "no grey is left after the fingers that scrolled")
         XCTAssertTrue(film.contains { (225...246).contains(shade($0)) }, "the card is grey under a finger")
-        pageShown(essay)
-        leaveTheReader()
+        goes(read, "the card folds on release")
+        XCTAssertFalse(app.readerLogo.exists, "a press on the title folds in place")
         let gallery = app.buttons.matching(NSPredicate(format: "identifier == 'open-card-read' AND label BEGINSWITH 'Open the gallery'")).firstMatch
         bring(any("band-1"), "the Gallery's card")
         tap(any("band-1"), "the Gallery's card")
@@ -103,7 +110,7 @@ final class HomeTests: FingerCase {
             let card = card(essay), room = readable, tall = bring(card, "the card of \(essay.title)").height
             stand(card, at: room.maxY - tall - 34, "the card of \(essay.title)")
             tap(card, "the card of \(essay.title), low on the screen")
-            let read = readOfCard(essay), title = app.buttons["Read"].firstMatch
+            let read = readOfCard(essay), title = any("open-card-title")
             appears(read, "the open card's Read")
             // The list goes on by itself until the card is in sight.
             until("the card is in sight, Read stands at \(read.frame)", within: 4) { read.frame.maxY <= room.maxY + 1 }
@@ -126,19 +133,38 @@ final class HomeTests: FingerCase {
         let titles = everything().filter { $0.id.hasPrefix("band-") && !$0.id.hasPrefix("band-title-") }
         XCTAssertEqual(Set(titles.map(\.id)).count, Essay.all.count + 1, "a card for each essay and the Gallery")
         XCTAssertTrue(titles.allSatisfy { $0.label.count > 3 }, "each card has its title: \(titles.map(\.label))")
-        guard !isPad else { return XCTAssertTrue(any("open-card-read").exists, "an iPad shows the first card beside the list, with its way in") }
+        XCTAssertFalse(any("open-card-read").exists, "Home starts without an extra panel")
         XCTAssertGreaterThanOrEqual(min(close.frame.width, close.frame.height), 43.5, "Close is a finger's size")
-        // That start told the app that this is a first visit, which no tap can change. The next ones tell it nothing.
+        let tab = any("intro-restore")
+        // The fresh launch sets a command-line default. Exercise durable writes without that override.
         launch(.keeping)
-        if close.exists {
-            tap(close, "Close beside the introduction")
-            goes(words, "the introduction, after Close")
-        }
+        if tab.exists { tap(tab, "restore the introduction before testing Close") }
+        appears(close, "Close before explicit dismissal")
+        tap(close, "Close beside the introduction")
+        goes(words, "the introduction, after Close")
+        appears(tab, "the way back after Close")
+        XCTAssertGreaterThanOrEqual(min(tab.frame.width, tab.frame.height), 43.5)
+        turn(.landscapeLeft)
+        appears(tab, "the tab after a turn")
+        XCTAssertFalse(words.exists, "turning does not reset Close")
+        turn(.portrait)
         launch(.keeping)
+        appears(tab, "the tab after restarting")
         XCTAssertFalse(words.exists, "the introduction stays closed at the next start")
+        tap(tab, "restore the introduction")
+        appears(words, "the restored introduction")
+        goes(tab, "the tab while the introduction is open")
+        launch(.keeping)
+        appears(words, "the explicit restoration survives a restart")
+        openCard(.likelyStory)
+        goes(words, "an open card temporarily tucks the introduction away")
+        bring(tab, "the tab beside the open deck")
+        tap(tab, "restore and close the card")
+        appears(words, "the introduction after restoring from an article")
+        goes(any("open-card-read"), "restoring closes the article")
     }
 
-    /// A turn and the turn back leave Home where it stood. Beside a list a tap on the open card moves nothing, and another card starts at its top.
+    /// A turn and the turn back leave Home where it stood. A switched card replaces the previous one in place.
     func testHomeStandsWhereItWasAfterATurn() throws {
         launch()
         openCard(.likelyStory)
@@ -157,20 +183,19 @@ final class HomeTests: FingerCase {
             XCTAssertFalse(isInReach(first), "Home is not back at its top")
             return try aPhoneKeepsItsPlaceTurnAfterTurn()
         }
-        XCTAssertTrue(card(.likelyStory).isSelected, "the card that was open is still open")
-
-        let strip = app.buttons["continue-reading"].firstMatch, beside = app.scrollViews.containing(.button, identifier: "continue-reading").firstMatch
-        bring(card(.talkingMachine), "another card")
-        tap(card(.talkingMachine), "another card")
-        appears(strip, "the strip over the open card")
-        let top = atRest(strip).minY, room = beside.frame.intersection(window)
-        drag(-0.12 * room.height, in: room)
-        let moved = atRest(strip).minY
-        say("the open card beside the list went from \(top) to \(moved)")
-        tap(card(.talkingMachine), "the open card, in the list")
-        XCTAssertEqual(atRest(strip).minY, moved, accuracy: 3, "a tap on the card that is open moves nothing")
-        tap(card(.law), "a third card")
-        XCTAssertEqual(atRest(strip).minY, top, accuracy: 3, "a card newly chosen starts at its top")
+        appears(readOfCard(.likelyStory), "the open article survives both turns")
+        let all = cards().union(["band-5"])
+        openCard(.talkingMachine)
+        goes(readOfCard(.likelyStory), "the previous card after switching")
+        oneCardIsOpen(of: all, "after switching to another article")
+        let close = any("card-close")
+        bring(close, "the open drawing")
+        tap(close, "fold the article in place")
+        goes(any("open-card-read"), "the open card after folding")
+        XCTAssertEqual(cards(), all, "all cards are back in the deck")
+        openCard(.law)
+        oneCardIsOpen(of: all, "after choosing the third article")
+        XCTAssertTrue(isInReach(any("card-close")), "the new article starts with its picture in view")
         theClockOverTheListIsRemembered()
     }
 
@@ -261,26 +286,30 @@ final class HomeTests: FingerCase {
             settledLook(readable)
             let way = byTab ? "Home tab" : "logo"
             say("round \(round), \(way), delay \(visit.delay) ms, low card \(visit.low != nil), first \(topCard())")
+            if byTab, let low = visit.low {
+                appears(readOfCard(low), "reselecting Home preserves the open card")
+                XCTAssertTrue(isInReach(any("intro-restore")), "the tab comes back to the top")
+                tap(app.buttons["bar-title"].firstMatch, "fold the card with the logo")
+            }
             until("round \(round), \(way): the introduction is at its original height after turning there and back") {
                 words.exists && abs(words.frame.minY - top) <= 3
             }
         }
     }
 
-    /// The same on an iPad: the list of cards beside the open one. Only on its side is it longer than the screen on every iPad.
+    /// Check the clock over portrait rows, before and after a turn into books.
     private func theClockOverTheListIsRemembered() {
         launch(.keeping)
-        turn(.landscapeLeft)
         drag(-0.6 * readable.height, x: any("band-3").frame.midX)
         settledLook(readable)
         let card = topCard()
         XCTAssertFalse(["band-1", "none"].contains(card), "a finger has gone down the list, to \(card)")
-        // On its side an iPad may have the column of tabs under the clock itself, so the finger goes to the clock's band over the list.
+        // Exercise the scrolling rows. Landscape books all fit at once.
         let over = any("band-3")
         tapOver(over, up: over.frame.midY - window.minY - 8, "the clock's band, over the list")
         until("a tap on the clock goes to the list's top, it is at \(topCard())") { topCard() == "band-1" }
-        turn(.portrait)
         turn(.landscapeLeft)
+        turn(.portrait)
         settledLook(readable)
         XCTAssertEqual(topCard(), "band-1", "the list is at its top after a turn there and back")
         quitAndComeBack()
@@ -290,9 +319,9 @@ final class HomeTests: FingerCase {
 
         drag(-0.6 * readable.height, x: any("band-3").frame.midX)
         settledLook(readable)
-        XCTAssertFalse(["band-1", "none"].contains(topCard()), "the split list has moved away from the top")
-        tap(tab("Home"), "the selected Home tab beside the list")
-        until("the selected tab returns the split list to the top") { topCard() == "band-1" }
+        XCTAssertFalse(["band-1", "none"].contains(topCard()), "the list has moved away from the top")
+        tap(app.buttons["bar-title"].firstMatch, "the Home logo")
+        until("the logo returns the list to the top") { topCard() == "band-1" }
     }
 
     /// The logo in the reader's bar goes Home in one step from the second article, with every card closed. Home's name then juggles its dots
@@ -382,8 +411,8 @@ final class HomeTests: FingerCase {
         homeIsFresh("from an experiment")
 
         openCard(.talkingMachine)
-        openEssay(.likelyStory)
-        tap(app.readerLogo, "the logo over an essay from Latest")
+        if isPad { openFromTheMenu(.likelyStory) } else { openEssay(.likelyStory) }
+        tap(app.readerLogo, "the logo over an essay reached from outside the deck")
         homeIsFresh("from an essay in Latest, with a card left open on Home")
 
         searchInFull(for: "toddler")

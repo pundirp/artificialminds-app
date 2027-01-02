@@ -88,7 +88,13 @@ class FingerCase: XCTestCase {
         } else { app.launch() }
         // What the app brings back, or was asked for, may stand over the tabs.
         if start != .comingBack, address == nil, !more.contains("-uiTestingWidgets") {
-            XCTAssertTrue(comes(within: 60) { tab("Home").exists }, "the app did not come up with its Home tab", file: file, line: line)
+            if isPad {
+                XCTAssertTrue(comes(within: 60) { any("band-1").exists }, "Home did not load its cards", file: file, line: line)
+                XCTAssertFalse(app.tabBars.firstMatch.exists, "the tablet has no tabs", file: file, line: line)
+                XCTAssertFalse(app.outlines.firstMatch.exists, "the tablet has no sidebar", file: file, line: line)
+            } else {
+                XCTAssertTrue(comes(within: 60) { tab("Home").exists }, "the app did not come up with its Home tab", file: file, line: line)
+            }
             settledLook(window, most: 1.5)
             keepTheWindowWhole("at the start", file: file, line: line)
             if state == "turned" { turn(.landscapeLeft, file: file, line: line) }

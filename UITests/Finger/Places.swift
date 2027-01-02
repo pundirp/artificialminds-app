@@ -101,12 +101,11 @@ extension FingerCase {
         let top = any("band-1")
         until("\(what): Home's first card is on the screen and nothing covers it", file: file, line: line) { isInReach(top) }
         settledLook(readable)
-        XCTAssertTrue(tab("Home").isSelected, "\(what): it leads to the Home tab", file: file, line: line)
+        if isPad { XCTAssertFalse(app.tabBars.firstMatch.exists, file: file, line: line) }
+        else { XCTAssertTrue(tab("Home").isSelected, "\(what): it leads to the Home tab", file: file, line: line) }
         XCTAssertEqual(app.webViews.count, 0, "\(what): no article is left under Home", file: file, line: line)
         XCTAssertFalse(app.textFields["search-field"].exists, "\(what): no search comes back", file: file, line: line)
-        // An iPad always shows a card beside the list: the first one, when the reader has chosen none.
-        if isPad { XCTAssertTrue(top.isSelected, "\(what): the first card shows beside the list, as on a new Home", file: file, line: line) }
-        else { XCTAssertFalse(any("open-card-read").exists, "\(what): no card stands open", file: file, line: line) }
+        XCTAssertFalse(any("open-card-read").exists, "\(what): no card stands open", file: file, line: line)
     }
 
     // MARK: Pages

@@ -1,12 +1,12 @@
 { "product": "app", "area": "Home", "order": 1,
   "behaviours": [
     { "id": "home-card-opens-essay",
-      "says": "A tap on a closed card opens it in its place and closes the open one, a tap on its words opens the essay, and a swipe back returns to the open card.",
+      "says": "A tap on a closed card opens it in its place and closes the open one, Read opens the essay, and a swipe back returns to the open card.",
       "tests": [
         {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/HomeTests/testACardOpensAndItsWordsOpenTheEssay", "places": ["iPhone SE", "iPad Pro 13-inch"]},
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/HomeTests/testACardOpensAndItsWordsOpenTheEssay", "places": ["iPhone Duo folded", "iPad Pro 13-inch, turned"]} ] },
     { "id": "home-any-part-of-the-card",
-      "says": "Any part of the open card opens its essay, its last line holds the date, the minutes and Read, and a finger that scrolls over it opens nothing.",
+      "says": "The open card folds in place and Read opens its essay, its last line holds the date, the minutes and Read, and a finger that scrolls over it opens nothing.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/HomeTests/testAnyPartOfTheOpenCardOpensTheEssay", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "home-low-card-in-sight",
@@ -14,7 +14,7 @@
       "tests": [
         {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/HomeTests/testALowCardOpensWholeAndInSight", "places": ["iPhone SE"]} ] },
     { "id": "home-introduction",
-      "says": "A first visit has the introduction until it is closed, and every piece has its card and title.",
+      "says": "The introduction remembers dismissal and restoration across turns and restarts. Every piece has its card and title.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/HomeTests/testAFirstVisitHasTheIntroductionUntilItIsClosed", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "home-turn-on-the-way",
@@ -22,7 +22,7 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/HomeTests/testHomeStaysAtTheTopWhenTurnedOnTheWay", "places": ["iPhone SE", "iPhone Duo folded"]} ] },
     { "id": "home-turn-keeps-place",
-      "says": "Home stands where it was after a turn, and beside the list a newly chosen card starts at its top.",
+      "says": "Home stands where it was after a turn, and a newly chosen card opens in place with its drawing in view.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/HomeTests/testHomeStandsWhereItWasAfterATurn", "places": ["iPhone SE", "iPhone Duo folded", "iPad mini"]} ] }
   ] }
