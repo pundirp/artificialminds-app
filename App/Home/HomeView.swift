@@ -145,7 +145,9 @@ struct OpenCardPanel: View {
 
     @ViewBuilder private func drawing(_ art: HomeArt.Card?) -> some View {
         if let art, !art.pics.isEmpty {
-            ArtDrawing(card: art, playOnOpen: model.tab == .home && model.readerPath.isEmpty && model.openHomeCard == card.id)
+            ArtDrawing(card: art, playOnOpen: model.tab == .home && model.readerPath.isEmpty
+                       && model.openHomeCard == card.id && !model.showSearch && !model.showSettings
+                       && model.presentedExperiment == nil && model.presentedPicture == nil)
                 .frame(maxWidth: drawingHeight * CGFloat(art.far > 0 ? art.far : 1.5))
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityHidden(true)
@@ -652,7 +654,7 @@ private struct SpringHome: View {
     private var bandHeight: CGFloat { model.homeArt.bandHeight(width: width) }
     private var layout: HomeGeometry {
         HomeGeometry(width: width, height: height, count: cards.count, largeText: typeSize > .large,
-                     tucked: tucked, selected: open != nil)
+                     tucked: tucked, selected: open != nil, folder: !model.usesPhoneTabs)
     }
 
     var body: some View {
@@ -718,10 +720,10 @@ private struct SpringHome: View {
                     Color.clear.frame(height: 0).id(BackToTop.anchor)
                     TabOfflineNotice()
                     ContinueStrip(compact: width < 740 || typeSize > .large).padding(.horizontal, width < 600 ? Layout.side : layout.margin)
-                    if tucked {
-                        tab(side: false).padding(.leading, layout.margin + 18).padding(.top, 8).zIndex(1)
-                    } else {
+                    if !tucked {
                         introduction(side: false).padding(.horizontal, layout.margin)
+                    } else if !model.usesPhoneTabs {
+                        tab(side: false).padding(.leading, layout.margin + 18).padding(.top, 8).zIndex(1)
                     }
                     VStack(spacing: 0) {
                         ForEach(Array(cards.enumerated()), id: \.element.id) { i, card in
@@ -745,9 +747,12 @@ private struct SpringHome: View {
             }
             .modifier(NoteHomeTop(cards: cards, list: list))
             .task(id: width) {
-                guard let id = model.homeTopCard ?? open else { return }
+                // A nil anchor means the reader chose the top, even with a low article open.
+                let id = model.homeTopCard
                 await Task.yield()
-                if !Task.isCancelled && id == (model.homeTopCard ?? open) { proxy.scrollTo(id, anchor: .top) }
+                guard !Task.isCancelled, id == model.homeTopCard else { return }
+                if let id { proxy.scrollTo(id, anchor: .top) }
+                else { proxy.scrollTo(BackToTop.anchor, anchor: .top) }
             }
         }
     }
@@ -755,7 +760,7 @@ private struct SpringHome: View {
     private func shelf(height: CGFloat) -> some View {
         let size = layout
         return HStack(alignment: .top, spacing: 0) {
-            if tucked { tab(side: true).padding(.top, 33).zIndex(1) }
+            if tucked && !model.usesPhoneTabs { tab(side: true).padding(.top, 33).zIndex(1) }
             HStack(spacing: 0) {
                 if !tucked {
                     ScrollView {

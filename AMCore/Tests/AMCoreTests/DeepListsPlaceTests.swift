@@ -217,20 +217,23 @@ final class DeepListsTests: XCTestCase {
     func testLayoutChoicesAreMonotonicInWidth() {
         var lastCols = 0, lastNav = -1, lastHome = -1, lastBand = 0.0
         func navRank(_ n: Layout.Navigation) -> Int { [Layout.Navigation.tabBar, .rail, .sidebar].firstIndex(of: n)! }
-        func homeRank(_ h: Layout.Home) -> Int { [Layout.Home.bands, .split, .columns].firstIndex(of: h)! }
+        func homeRank(_ width: Double) -> Int {
+            HomeGeometry(width: width, height: 720, count: 12, largeText: false,
+                         tucked: false, selected: false).columns ? 1 : 0
+        }
         for i in -100...40000 {
             let w = Double(i) * 0.1
             let cols = Layout.galleryColumns(width: w)
             XCTAssertGreaterThanOrEqual(cols, lastCols, "at \(w)")
             if w < 1100 { XCTAssertEqual(cols % 2, 0, "an even number of columns at \(w)") }
             XCTAssertGreaterThanOrEqual(navRank(Layout.navigation(width: w)), lastNav, "at \(w)")
-            XCTAssertGreaterThanOrEqual(homeRank(Layout.home(width: w)), lastHome, "at \(w)")
+            XCTAssertGreaterThanOrEqual(homeRank(w), lastHome, "at \(w)")
             XCTAssertGreaterThanOrEqual(Layout.bandHeight(width: w), lastBand, "at \(w)")
-            lastCols = cols; lastNav = navRank(Layout.navigation(width: w)); lastHome = homeRank(Layout.home(width: w)); lastBand = Layout.bandHeight(width: w)
+            lastCols = cols; lastNav = navRank(Layout.navigation(width: w)); lastHome = homeRank(w); lastBand = Layout.bandHeight(width: w)
         }
         XCTAssertEqual([599.999, 600, 1099.999, 1100].map { Layout.galleryColumns(width: $0) }, [2, 4, 4, 5])
         XCTAssertEqual([999.999, 1000, 1499.999, 1500].map { Layout.navigation(width: $0) }, [.tabBar, .rail, .rail, .sidebar])
-        XCTAssertEqual([599.999, 600, 999.999, 1000].map { Layout.home(width: $0) }, [.bands, .split, .split, .columns])
+        XCTAssertEqual([599.999, 600, 886.999, 887, 999.999, 1000].map(homeRank), [0, 0, 0, 1, 1, 1])
         for w in [Double.nan, .infinity, -.infinity] {
             XCTAssertTrue([2, 4, 5].contains(Layout.galleryColumns(width: w)))
             XCTAssertTrue((62...92).contains(Layout.bandHeight(width: w)))

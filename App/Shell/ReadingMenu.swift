@@ -134,6 +134,9 @@ struct BarBack: View {
 }
 
 struct ReadingBar: View {
+    @Environment(\.isHomeTab) private var onHome
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage("introDismissed") private var introDismissed = false
     @Environment(AppModel.self) private var model
     /// Set over the tabs, in the reader: one page back, as the edge swipe, Escape and VoiceOver's scrub go.
     var back: (() -> Void)? = nil
@@ -155,6 +158,8 @@ struct ReadingBar: View {
     @State private var searchPlays = 0
 
     var body: some View {
+        let canRestore = model.usesPhoneTabs && onHome && back == nil && model.tab == .home
+            && (introDismissed || model.openHomeCard != nil)
         let offersTop = top      // read here, so that the sheet never opens with the answer of the time before
         HStack(spacing: 0) {
             if let back, arrow { BarBack(action: back) }
@@ -206,7 +211,17 @@ struct ReadingBar: View {
             }, settings: {
                 afterClose = { if back == nil { model.showSettings = true } else { model.readerSettings = true } }
                 menu = false
-            }, toTop: offersTop ? {
+            }, restoreIntro: canRestore ? {
+                afterClose = {
+                    withAnimation(reduceMotion ? nil : Theme.change(HomeMotion.open)) {
+                        model.openHomeCard = nil
+                        model.homeTopCard = nil
+                        introDismissed = false
+                        model.backToTop = BackToTop(tab: .home, count: model.backToTop.count + 1, collapse: true)
+                    }
+                }
+                menu = false
+            } : nil, toTop: offersTop ? {
                 afterClose = { ReaderTop.scroll() }
                 if back == nil { afterClose = { model.backToTop = BackToTop(tab: .gallery, count: model.backToTop.count + 1) } }
                 menu = false
@@ -255,6 +270,7 @@ private struct ReadingMenu: View {
     /// A result: its address, a line of the gallery's introduction, whether it is a place in a page, and the search that found it.
     var destination: (URL, String?, Bool, String, Bool) -> Void
     var settings: () -> Void
+    var restoreIntro: (() -> Void)?
     /// On an article, an experiment or the Still Point collection, and there more than one screen down (the owner, 23 December 2026).
     var toTop: (() -> Void)?
     /// None where the open page has no contents, and on the tabs.
@@ -324,9 +340,12 @@ private struct ReadingMenu: View {
     /// What can be done, in the website's order, with Settings, which the app has of its own, at the end, and a line under it.
     private var actions: some View {
         VStack(spacing: 0) {
+            if let restoreIntro {
+                row("am-home", Words.showIntroduction, id: "menu-introduction", first: true, action: restoreIntro)
+            }
             if let toTop { row("am-back-short", Words.topOfPage, id: "menu-top", first: true, turned: 90, action: toTop) }
             if let contents { row("am-contents", Words.contents, id: "menu-contents", first: toTop == nil, action: contents) }
-            row("am-site-map", "Full site map", id: "menu-map", first: toTop == nil && contents == nil, action: openMap)
+            row("am-site-map", "Full site map", id: "menu-map", first: restoreIntro == nil && toTop == nil && contents == nil, action: openMap)
             if !onAbout { row("am-about", "About Artificial Minds", id: "menu-about", action: openAbout) }
             if let stillPoint { row("am-gallery", "About Still Point", id: "menu-still-point", action: stillPoint) }
             row("am-settings", Words.settings, id: "menu-settings", action: settings)

@@ -1,21 +1,8 @@
 /// Layouts follow the window's width only (technical design, section 12; mock README rounds 7 and 8).
 public enum Layout {
     public enum Navigation: Sendable, Equatable { case tabBar, rail, sidebar }
-    public enum Home: Sendable, Equatable {
-        /// Under 600: the website's bands in a rounded card.
-        case bands
-        /// 600 to 999: the list at the left, the open card beside it.
-        case split
-        /// 1000 and up: the same list and card, drawn larger (the website's columns until 22 December 2026).
-        case columns
-    }
-
     public static func navigation(width: Double) -> Navigation {
         width < 1000 ? .tabBar : width < 1500 ? .rail : .sidebar
-    }
-
-    public static func home(width: Double) -> Home {
-        width < 600 ? .bands : width < 1000 ? .split : .columns
     }
 
     /// Gallery columns: an even number up to 1100 so the Duo's fold falls between two.
@@ -28,15 +15,9 @@ public enum Layout {
         min(92, max(62, width * 0.174))
     }
 
-    /// Bands in the list beside the open card are a little taller (mock, round 7).
-    public static let splitBandHeight = 86.0
-    /// From 1000 points (the largest iPad), so the list with its titles fills the height beside the open card.
-    public static let wideBandHeight = 96.0
     /// The share of the band the picture takes: `--pr` and, for the gallery's six, `--pr1`.
     public static let picturePerBand = 1.95
     public static let galleryPicturesPerBand = 3.68
-    public static let splitPicturePerBand = 1.3
-    public static let splitGalleryPicturePerBand = 2.2
     /// Side margin of tab screens (`--side`).
     public static let side = 22.0
     /// Body text of app screens: at least 15 points (mock README 33).

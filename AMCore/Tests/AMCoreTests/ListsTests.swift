@@ -54,9 +54,34 @@ final class ListsTests: XCTestCase {
     }
 
     func testLayoutsAndGrid() {
-        XCTAssertEqual(Layout.home(width: 402), .bands)
-        XCTAssertEqual(Layout.home(width: 820), .split)
-        XCTAssertEqual(Layout.home(width: 1280), .columns)
+        for (w,h,books) in [(375.0,667.0,false), (402,874,false), (440,956,false),
+                            (874,402,false), (820,1180,false), (1280,800,true),
+                            (1133,630,true), (1366,960,true), (3200,1150,true)] {
+            for (tucked, selected) in [(false,false), (true,false), (true,true)] {
+                let deck = HomeGeometry(width: w, height: h, count: 12, largeText: false,
+                                        tucked: tucked, selected: selected)
+                XCTAssertEqual(deck.columns, books)
+                XCTAssertEqual(deck.deck + 2 * deck.margin, w, accuracy: 0.001)
+                if books {
+                    let closed = deck.book * (selected ? 11 : 12)
+                    let open = selected ? deck.expanded : 0
+                    XCTAssertEqual(closed + open + deck.introduction, deck.deck, accuracy: 0.001)
+                    XCTAssertGreaterThanOrEqual(deck.book, 45)
+                    if selected { XCTAssertGreaterThanOrEqual(open, 300) }
+                    if tucked { XCTAssertEqual(deck.introduction, 44) }
+                }
+            }
+        }
+        for selected in [false, true] {
+            let duo = HomeGeometry(width: 1040, height: 720, count: 12, largeText: false,
+                                   tucked: true, selected: selected, folder: false)
+            XCTAssertTrue(duo.columns)
+            XCTAssertEqual(duo.introduction, 0)
+            let used = selected ? 11 * duo.book + duo.expanded : 12 * duo.book
+            XCTAssertEqual(used, duo.deck, accuracy: 0.001)
+        }
+        XCTAssertFalse(HomeGeometry(width: 1366, height: 960, count: 12, largeText: true,
+                                    tucked: true, selected: true).columns)
         XCTAssertEqual(Layout.navigation(width: 951), .tabBar)
         XCTAssertEqual(Layout.navigation(width: 1280), .rail)
         XCTAssertEqual(Layout.navigation(width: 1500), .sidebar)

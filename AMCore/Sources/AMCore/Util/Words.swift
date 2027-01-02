@@ -16,6 +16,7 @@ public enum Words {
     public static func minutes(_ n: Int) -> String { "\(n)\u{00A0}min" }
     /// The Menu, in the website's own words (owner, 22 and 23 December 2026).
     public static let articles = "Articles"
+    public static let showIntroduction = "Show introduction"
     public static let topOfPage = "Top of page"
     public static let loadMore = "Load more"
     public static let openGallery = "Open the gallery"
