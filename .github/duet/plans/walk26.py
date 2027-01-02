@@ -17,8 +17,9 @@ P["web"]=[{k:[HOST("motion","full"),F("browse","b")]+cards("web",range(1,7),web=
 # the iPad on its side; the first arrival; the finger on an open card; a second and third try of Still Point
 ARR=lambda n: F("arrive","fl-webarr"+n,web=True,n=4,secs=4.5)
 TAB=lambda l: {"do":"tap","label":l,"type":"button","name":l,"settle":1.5,"shot":False}
-P["more"]=[{k:[HOST("motion","full"),F("browse","b")]+cards("web",[2,4],web=True,after=5) for k in ("pro","ipad")},
- {"pro":START+[F("first","fl-first",n=4),READY(),GO("go",4)]+[ARR("")]+START+[F("press","fl-press",y=.45)]+cards("again",[1,1],secs=22),
+LAST=[2,4]
+P["last"]=[{k:[HOST("motion","full"),F("browse","b")]+cards("web",LAST,web=True,after=5) for k in ("pro","ipad")},{"end":[]}]
+P["more"]=[{"pro":START+[F("first","fl-first",n=4),READY(),GO("go",4)]+[ARR("")]+START+[F("press","fl-press",y=.45)]+cards("again",[1,1],secs=22),
  "ipad":START+[F("first","fl-first",n=3),READY(),GO("go",3),ARR("")]+START+[F("hover","fl-hov",cards=[1,2,5,12],x=.457,y=.038)]+cards("again",[1,1],secs=22)+cards("app",[12],after=5)},
  {"ipad":[ROT("left")]+START+cards("appside",range(1,13),secs=7,after=4)+[ROT("portrait")],"pro":cards("again2",[1,7,2],secs=12)},
  {"ipad":[ROT("left"),F("browse","b2"),ARR("side")]+[F("browse","b2")]+cards("webside",range(1,13),web=True,columns=True,secs=7,after=4)+[ROT("portrait")],"pro":[F("browse","b")]+cards("webagain",[1,7,2],web=True,secs=12)},
