@@ -56,7 +56,7 @@ for k in $KEYS; do
     [ -f "$f" ] || continue
     b="$(basename "$f" .mp4)"; "$W/shift" "$f" "$OUT/$k/${b#private-}-moves" | sed "s/^/$k ${b#private-}: /"; rm -f "$f"
   done
-  run=0; for f in "$OUT/$k/"fl-*.mp4; do [ -f "$f" ] && { b="$(basename "$f" .mp4)"; ( "$W/frames" "$f" "$OUT/$k/s-$b" "${LONG:-1600}" | sed "s/^/$k $b: /"; rm -f "$f" ) & run=$((run + 1)); [ $((run % 4)) = 0 ] && wait; }; done; wait
+  run=0; for f in "$OUT/$k/"fl-*.mp4; do [ -f "$f" ] && { b="$(basename "$f" .mp4)"; ( for t in 1 2 3; do "$W/frames" "$f" "$OUT/$k/s-$b" "${LONG:-1600}" 2>&1 | tail -2 | cut -c1-200 | sed "s/^/$k $b: /"; [ -s "$OUT/$k/s-$b.csv" ] && break; echo "$k $b: try $t gave no film, free $(df -h . | tail -1 | awk '{print $4}'), source $(stat -f %z "$f") bytes"; rm -f "$OUT/$k/s-$b.mp4"; sleep 3; done; [ -s "$OUT/$k/s-$b.csv" ] && rm -f "$f" ) & run=$((run + 1)); [ $((run % 4)) = 0 ] && wait; }; done; wait
   for f in "$OUT/$k/"op-*.mp4; do [ -f "$f" ] && { b="$(basename "$f" .mp4)"; "$W/frames" "$f" "$OUT/$k/s-$b" | sed "s/^/$k $b: /"; rm -f "$f"; }; done
   for f in "$OUT/$k/"still-*.mp4; do [ -f "$f" ] && { b="$(basename "$f" .mp4)"; "$W/shift" "$f" "$OUT/$k/$b-moves" | sed "s/^/$k $b: /"; }; done
   [ -f "$OUT/$k/log.txt" ] && { python3 -I .github/duet/scrub.py "$OUT/$k/log.txt" > "$W/tmp.txt"; mv "$W/tmp.txt" "$OUT/$k/log.txt"; }
@@ -70,5 +70,5 @@ cat "$W"/*/mirror.log 2> /dev/null | grep -oE '"(GET|HEAD) [^"]*" [0-9]+' | sort
 S="$PWD/duet-out/seal-$N"; mkdir -p "$S"
 tar -C "$PWD/duet-out" -czf "$W/round.tgz" "round-$N" && openssl smime -encrypt -aes256 -binary -outform DER -in "$W/round.tgz" -out "$W/round.sealed" .github/duet/lists.pem && split -b 40m "$W/round.sealed" "$S/sealed-"
 echo "DUET sealed: $(ls "$S" | wc -l | tr -d ' ') pieces, $(stat -f %z "$W/round.sealed") bytes"; rm -rf "$W/round.tgz" "$W/round.sealed" "$OUT"
-echo "DUET round $N took $(( $(date +%s) - T0 )) s"
+echo "DUET free $(df -h . | tail -1 | awk '{print $4}')"; echo "DUET round $N took $(( $(date +%s) - T0 )) s"
 exit 0
