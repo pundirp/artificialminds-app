@@ -8,9 +8,9 @@ I filmed the commit `4b311d11`, which is build 70, and the website at `e738d3e`.
 
 ## What the app is missing
 
-These are on the website and nowhere in the app, apart from the two above:
+These are the main motions that are on the website and not in the app, apart from the two above. The table has every one.
 
-1. **Opening a card:** the small picture and title fade away, and the large drawing fades in. In the app the change is hard on both devices.
+1. **Opening a card:** the small picture and title fade away, and the large drawing fades in. In the app the new drawing stands there at full strength at once.
 2. **iPad, opening and closing:** nothing grows or shrinks. One card replaces the other at once.
 3. **iPad on its side:** the gliding columns, the drawing that grows out of its strip, the flying pictures of Still Point Gallery and the sliding lattice.
 4. **Three details inside open cards:** the speech bubble that swells over its dots, the window that goes dark with the lamp, and the soft edges of the drawing with the two writing hands.
